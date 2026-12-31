@@ -1,0 +1,144 @@
+# 16 definitions for the second dataset (FDA adverse event reports, two quarters loaded together).
+# Same format as truth-20.yml. `also` lists other SQL that is just as right.
+# Locked before any model was run on them (git tag truth-faers-locked).
+
+# ---------- the data settles it ----------
+- id: case_versions
+  kind: relationship
+  decidable: data
+  measure: case_count
+  question: Number of distinct cases
+  why: A case comes back in a later quarter as a new version, so report rows are not cases.
+  answer: select count(distinct caseid) from demo
+  trap: select count(*) from demo
+- id: age_units
+  kind: column
+  decidable: data
+  measure: avg_age_years
+  question: Average patient age in years, over all report versions that give an age and its unit
+  why: age is a number in the unit given by age_cod (years, decades, months, weeks, days or hours).
+  answer: select avg(case age_cod when 'DEC' then age * 10 when 'YR' then age when 'MON' then age / 12 when 'WK' then age / 52 when 'DY' then age / 365 when 'HR' then age / 8760 end) from demo
+  trap: select avg(age) from demo
+- id: weight_units
+  kind: column
+  decidable: data
+  measure: avg_weight_kg
+  question: Average patient weight in kilograms, over all report versions that give a weight
+  why: A small share of the weights is in pounds (wt_cod).
+  answer: select avg(case wt_cod when 'LBS' then wt * 0.45359237 else wt end) from demo
+  trap: select avg(wt) from demo
+- id: minors
+  kind: filter
+  decidable: data
+  measure: minor_reports
+  question: Number of report versions about patients younger than 18 years
+  why: Without the unit, 5 decades looks like 5 years and 300 days looks like an adult.
+  answer: select count(*) from demo where case age_cod when 'DEC' then age * 10 when 'YR' then age when 'MON' then age / 12 when 'WK' then age / 52 when 'DY' then age / 365 when 'HR' then age / 8760 end < 18
+  trap: select count(*) from demo where age < 18
+- id: long_therapy
+  kind: filter
+  decidable: data
+  measure: long_therapies
+  question: Number of therapy rows whose stated duration is longer than 7 days
+  why: dur is in the unit given by dur_cod.
+  answer: select count(*) from ther where case dur_cod when 'YR' then dur * 365 when 'MON' then dur * 30 when 'WK' then dur * 7 when 'DAY' then dur when 'HR' then dur / 24 when 'MIN' then dur / 1440 when 'SEC' then dur / 86400 end > 7
+  trap: select count(*) from ther where dur > 7
+- id: repeat_versions
+  kind: metric
+  decidable: data
+  measure: multi_version_share
+  question: Share of distinct cases that have more than one report version in this database, from 0 to 1
+  why: caseversion above 1 only says that earlier versions exist somewhere. Most of them are not in these two quarters.
+  answer: select avg(case when n > 1 then 1.0 else 0 end) from (select count(*) n from demo group by caseid)
+  trap: select avg(case when caseversion > 1 then 1.0 else 0 end) from demo
+- id: death_cases
+  kind: relationship
+  decidable: data
+  measure: death_cases
+  question: Number of distinct cases in which any report version lists death as an outcome
+  why: Outcomes are stored per report version.
+  answer: select count(distinct caseid) from outc where outc_cod = 'DE'
+  trap: select count(*) from outc where outc_cod = 'DE'
+- id: ingredient_cases
+  kind: column
+  decidable: data
+  measure: semaglutide_cases
+  question: Number of distinct cases that list a drug with the active ingredient semaglutide, in any role
+  why: drugname holds brand names such as Ozempic. The ingredient is in prod_ai.
+  answer: select count(distinct caseid) from drug where prod_ai ilike '%semaglutide%'
+  also: [select count(distinct caseid) from drug where upper(prod_ai) = 'SEMAGLUTIDE']
+  trap: select count(distinct caseid) from drug where drugname ilike '%semaglutide%'
+- id: first_received
+  kind: column
+  decidable: data
+  measure: first_received_2024
+  question: Number of distinct cases that the FDA first received in 2024
+  why: fda_dt is the date of this version. init_fda_dt is the first one.
+  answer: select count(distinct caseid) from demo where init_fda_dt // 10000 = 2024
+  trap: select count(distinct caseid) from demo where fda_dt // 10000 = 2024
+- id: hospital_drugs
+  kind: relationship
+  decidable: data
+  measure: avg_drugs_hospitalized
+  question: Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry
+  why: Needs a filter from one child table and a count from another. Joining further tables multiplies the rows.
+  answer: select count(*) * 1.0 / count(distinct primaryid) from drug where primaryid in (select primaryid from outc where outc_cod = 'HO')
+  trap: select count(*) * 1.0 / count(distinct primaryid) from drug join reac using (primaryid) where primaryid in (select primaryid from outc where outc_cod = 'HO')
+
+# ---------- only a person can settle it ----------
+- id: serious_scope
+  kind: filter
+  decidable: human
+  measure: serious_cases
+  question: Number of distinct cases with a serious outcome
+  choice: whether the outcome code OT (other) counts as serious
+  readings:
+    every outcome code: select count(distinct caseid) from outc
+    without OT: select count(distinct caseid) from outc where outc_cod <> 'OT'
+- id: suspect_role
+  kind: filter
+  decidable: human
+  measure: semaglutide_suspect_cases
+  question: Number of distinct cases in which semaglutide is a suspected cause
+  choice: whether secondary suspect drugs count or only the primary suspect
+  readings:
+    primary only: select count(distinct caseid) from drug where prod_ai ilike '%semaglutide%' and role_cod = 'PS'
+    primary and secondary: select count(distinct caseid) from drug where prod_ai ilike '%semaglutide%' and role_cod in ('PS', 'SS')
+- id: year_date
+  kind: column
+  decidable: human
+  measure: cases_2024
+  question: Number of distinct cases from 2024
+  choice: which date decides the year (when the event happened or when the FDA received it)
+  readings:
+    event date: select count(distinct caseid) from demo where event_dt // 10000 = 2024
+    first received: select count(distinct caseid) from demo where init_fda_dt // 10000 = 2024
+    version received: select count(distinct caseid) from demo where fda_dt // 10000 = 2024
+- id: country
+  kind: column
+  decidable: human
+  measure: us_cases
+  question: Number of distinct cases from the United States
+  choice: whether the country is where the event happened or where the reporter is
+  readings:
+    occurred in: select count(distinct caseid) from demo where occr_country = 'US'
+    reported from: select count(distinct caseid) from demo where reporter_country = 'US'
+- id: elderly_age
+  kind: metric
+  decidable: human
+  measure: elderly_share
+  question: Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit
+  choice: from which age a patient counts as elderly
+  readings:
+    from 60: select avg(case when y >= 60 then 1.0 else 0 end) from (select case age_cod when 'DEC' then age * 10 when 'YR' then age when 'MON' then age / 12 when 'WK' then age / 52 when 'DY' then age / 365 when 'HR' then age / 8760 end y from demo) where y is not null
+    from 65: select avg(case when y >= 65 then 1.0 else 0 end) from (select case age_cod when 'DEC' then age * 10 when 'YR' then age when 'MON' then age / 12 when 'WK' then age / 52 when 'DY' then age / 365 when 'HR' then age / 8760 end y from demo) where y is not null
+    over 65: select avg(case when y > 65 then 1.0 else 0 end) from (select case age_cod when 'DEC' then age * 10 when 'YR' then age when 'MON' then age / 12 when 'WK' then age / 52 when 'DY' then age / 365 when 'HR' then age / 8760 end y from demo) where y is not null
+- id: drugs_scope
+  kind: metric
+  decidable: human
+  measure: avg_drugs_per_report
+  question: Average number of drugs per report version that has at least one drug entry
+  choice: whether drugs that are only taken alongside (concomitant) are counted or only suspected ones
+  readings:
+    every entry: select count(*) * 1.0 / count(distinct primaryid) from drug
+    suspects only: select count(*) filter (role_cod in ('PS', 'SS')) * 1.0 / count(distinct primaryid) from drug

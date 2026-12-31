@@ -6,7 +6,7 @@ A0   as A, not told to list assumptions  RA0  as RA, not told to list assumption
 B0   as B, not told to list assumptions  RB0  as RB, not told to list assumptions
 BS   as B, stricter wording              RBS  as RB, stricter wording
 
-The pilot (truth.yml) used A, B, RA, RB, A0, RA0. The main test (truth-20.yml) uses the six B conditions.
+bench/rounds.py lists which conditions each round uses.
 """
 import argparse
 import json
@@ -15,13 +15,9 @@ from concurrent.futures import ThreadPoolExecutor
 import duckdb
 import yaml
 
-from bench.data import DB, ROOT, SHOP
+from bench.data import SHOP
 from bench.llm import MODEL, generate
-
-ROUNDS = {
-    "pilot": ("truth.yml", "results/runs", ["A", "B", "RA", "RB", "A0", "RA0"], 3),
-    "main": ("truth-20.yml", "results/runs-20", ["B", "RB", "B0", "RB0", "BS", "RBS"], 5),
-}
+from bench.rounds import ROUNDS
 
 SYSTEM = """You write semantic layers in WrenAI's MDL format for a DuckDB database.
 
@@ -129,15 +125,15 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--conditions", nargs="+", choices=CONDITIONS)
     args = ap.parse_args()
-    truth_file, folder, conditions, runs = ROUNDS[args.round]
-    args.conditions, args.runs = args.conditions or conditions, args.runs or runs
-    folder = ROOT / folder
-    truth = yaml.safe_load((ROOT / truth_file).read_text(encoding="utf-8"))
+    round_ = ROUNDS[args.round]
+    args.conditions, args.runs = args.conditions or round_.conditions, args.runs or round_.repeats
+    folder = round_.runs
+    truth = yaml.safe_load(round_.truth.read_text(encoding="utf-8"))
     wanted = "\n".join(f"- {t['measure']}: {t['question']}" for t in truth)
     folder.mkdir(parents=True, exist_ok=True)
     models, schema = {}, {}
     for c in args.conditions:
-        db = SHOP if c.startswith("R") else DB
+        db = SHOP if c.startswith("R") else round_.db
         with duckdb.connect(str(db), read_only=True) as con:
             models[c] = base_models(con, db.stem)
             schema[c] = describe(con, stats="B" in c)
@@ -147,9 +143,9 @@ def main() -> None:
         out = folder / f"{args.model}-{condition}-{i}.json"
         if out.exists():
             return f"{out.name} kept"
-        prompt = f"Database: orders of an online marketplace.\n{schema[condition]}\n\n" \
+        prompt = f"{round_.intro}\n{schema[condition]}\n\n" \
                  f"Write the MDL. It must contain cubes with measures of exactly these names:\n{wanted}\n"
-        system = SYSTEM.replace("CATALOG", "shop" if condition.startswith("R") else "olist")
+        system = SYSTEM.replace("CATALOG", (SHOP if condition.startswith("R") else round_.db).stem)
         spec = SCHEMA
         if condition.endswith("0"):
             spec = {**SCHEMA, "properties": {k: v for k, v in SCHEMA["properties"].items() if k != "assumptions"},

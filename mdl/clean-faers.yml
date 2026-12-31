@@ -1,0 +1,313 @@
+# One correct MDL that covers all 16 definitions in truth-faers.yml. Shows the task can be done.
+models:
+- name: demo
+  table_reference:
+    catalog: reports
+    schema: main
+    table: demo
+  primary_key: primaryid
+  columns:
+  - name: quarter
+    type: VARCHAR
+  - name: primaryid
+    type: BIGINT
+  - name: caseid
+    type: BIGINT
+  - name: caseversion
+    type: BIGINT
+  - name: i_f_code
+    type: VARCHAR
+  - name: event_dt
+    type: BIGINT
+  - name: mfr_dt
+    type: BIGINT
+  - name: init_fda_dt
+    type: BIGINT
+  - name: fda_dt
+    type: BIGINT
+  - name: rept_cod
+    type: VARCHAR
+  - name: auth_num
+    type: VARCHAR
+  - name: mfr_num
+    type: VARCHAR
+  - name: mfr_sndr
+    type: VARCHAR
+  - name: lit_ref
+    type: VARCHAR
+  - name: age
+    type: DOUBLE
+  - name: age_cod
+    type: VARCHAR
+  - name: age_grp
+    type: VARCHAR
+  - name: sex
+    type: VARCHAR
+  - name: e_sub
+    type: VARCHAR
+  - name: wt
+    type: DOUBLE
+  - name: wt_cod
+    type: VARCHAR
+  - name: rept_dt
+    type: BIGINT
+  - name: to_mfr
+    type: VARCHAR
+  - name: occp_cod
+    type: VARCHAR
+  - name: reporter_country
+    type: VARCHAR
+  - name: occr_country
+    type: VARCHAR
+  - name: age_years
+    type: DOUBLE
+    is_calculated: true
+    expression: CASE age_cod WHEN 'DEC' THEN age * 10 WHEN 'YR' THEN age WHEN 'MON' THEN age / 12 WHEN 'WK' THEN age / 52 WHEN 'DY' THEN age / 365 WHEN 'HR' THEN age / 8760 END
+- name: drug
+  table_reference:
+    catalog: reports
+    schema: main
+    table: drug
+  primary_key:
+  - primaryid
+  - drug_seq
+  columns:
+  - name: quarter
+    type: VARCHAR
+  - name: primaryid
+    type: BIGINT
+  - name: caseid
+    type: BIGINT
+  - name: drug_seq
+    type: BIGINT
+  - name: role_cod
+    type: VARCHAR
+  - name: drugname
+    type: VARCHAR
+  - name: prod_ai
+    type: VARCHAR
+  - name: val_vbm
+    type: VARCHAR
+  - name: route
+    type: VARCHAR
+  - name: dose_vbm
+    type: VARCHAR
+  - name: cum_dose_chr
+    type: VARCHAR
+  - name: cum_dose_unit
+    type: VARCHAR
+  - name: dechal
+    type: VARCHAR
+  - name: rechal
+    type: VARCHAR
+  - name: lot_num
+    type: VARCHAR
+  - name: exp_dt
+    type: VARCHAR
+  - name: nda_num
+    type: VARCHAR
+  - name: dose_amt
+    type: VARCHAR
+  - name: dose_unit
+    type: VARCHAR
+  - name: dose_form
+    type: VARCHAR
+  - name: dose_freq
+    type: VARCHAR
+- name: reac
+  table_reference:
+    catalog: reports
+    schema: main
+    table: reac
+  columns:
+  - name: quarter
+    type: VARCHAR
+  - name: primaryid
+    type: BIGINT
+  - name: caseid
+    type: BIGINT
+  - name: pt
+    type: VARCHAR
+  - name: drug_rec_act
+    type: VARCHAR
+- name: outc
+  table_reference:
+    catalog: reports
+    schema: main
+    table: outc
+  primary_key:
+  - primaryid
+  - outc_cod
+  columns:
+  - name: quarter
+    type: VARCHAR
+  - name: primaryid
+    type: BIGINT
+  - name: caseid
+    type: BIGINT
+  - name: outc_cod
+    type: VARCHAR
+- name: ther
+  table_reference:
+    catalog: reports
+    schema: main
+    table: ther
+  columns:
+  - name: quarter
+    type: VARCHAR
+  - name: primaryid
+    type: BIGINT
+  - name: caseid
+    type: BIGINT
+  - name: dsg_drug_seq
+    type: BIGINT
+  - name: start_dt
+    type: BIGINT
+  - name: end_dt
+    type: BIGINT
+  - name: dur
+    type: DOUBLE
+  - name: dur_cod
+    type: VARCHAR
+  - name: dur_days
+    type: DOUBLE
+    is_calculated: true
+    expression: CASE dur_cod WHEN 'YR' THEN dur * 365 WHEN 'MON' THEN dur * 30 WHEN 'WK' THEN dur * 7 WHEN 'DAY' THEN dur WHEN 'HR' THEN dur / 24 WHEN 'MIN' THEN dur / 1440 WHEN 'SEC' THEN dur / 86400 END
+- name: indi
+  table_reference:
+    catalog: reports
+    schema: main
+    table: indi
+  columns:
+  - name: quarter
+    type: VARCHAR
+  - name: primaryid
+    type: BIGINT
+  - name: caseid
+    type: BIGINT
+  - name: indi_drug_seq
+    type: BIGINT
+  - name: indi_pt
+    type: VARCHAR
+- name: rpsr
+  table_reference:
+    catalog: reports
+    schema: main
+    table: rpsr
+  columns:
+  - name: quarter
+    type: VARCHAR
+  - name: primaryid
+    type: BIGINT
+  - name: caseid
+    type: BIGINT
+  - name: rpsr_cod
+    type: VARCHAR
+- name: cases
+  ref_sql: SELECT caseid, COUNT(*) AS versions FROM reports.main.demo GROUP BY 1
+  primary_key: caseid
+  columns:
+  - name: caseid
+    type: BIGINT
+  - name: versions
+    type: BIGINT
+- name: hospital_drugs
+  ref_sql: SELECT primaryid, COUNT(*) AS entries FROM reports.main.drug WHERE primaryid IN (SELECT primaryid FROM reports.main.outc WHERE outc_cod = 'HO') GROUP BY 1
+  primary_key: primaryid
+  columns:
+  - name: primaryid
+    type: BIGINT
+  - name: entries
+    type: BIGINT
+relationships: []
+cubes:
+- name: demo_kpi
+  base_object: demo
+  measures:
+  - name: case_count
+    expression: COUNT(DISTINCT caseid)
+    type: BIGINT
+  - name: avg_age_years
+    expression: AVG(age_years)
+    type: DOUBLE
+  - name: avg_weight_kg
+    expression: AVG(CASE WHEN wt_cod = 'LBS' THEN wt * 0.45359237 ELSE wt END)
+    type: DOUBLE
+  - name: minor_reports
+    expression: SUM(CASE WHEN age_years < 18 THEN 1 ELSE 0 END)
+    type: BIGINT
+  - name: first_received_2024
+    expression: COUNT(DISTINCT CASE WHEN init_fda_dt BETWEEN 20240000 AND 20249999 THEN caseid END)
+    type: BIGINT
+  - name: cases_2024
+    expression: COUNT(DISTINCT CASE WHEN event_dt BETWEEN 20240000 AND 20249999 THEN caseid END)
+    type: BIGINT
+  - name: us_cases
+    expression: COUNT(DISTINCT CASE WHEN occr_country = 'US' THEN caseid END)
+    type: BIGINT
+  - name: elderly_share
+    expression: AVG(CASE WHEN age_years IS NULL THEN NULL WHEN age_years >= 65 THEN 1.0 ELSE 0.0 END)
+    type: DOUBLE
+  dimensions:
+  - name: sex
+    expression: sex
+    type: VARCHAR
+- name: drug_kpi
+  base_object: drug
+  measures:
+  - name: semaglutide_cases
+    expression: COUNT(DISTINCT CASE WHEN LOWER(prod_ai) LIKE '%semaglutide%' THEN caseid END)
+    type: BIGINT
+  - name: semaglutide_suspect_cases
+    expression: COUNT(DISTINCT CASE WHEN LOWER(prod_ai) LIKE '%semaglutide%' AND role_cod = 'PS' THEN caseid END)
+    type: BIGINT
+  - name: avg_drugs_per_report
+    expression: CAST(COUNT(*) AS DOUBLE) / COUNT(DISTINCT primaryid)
+    type: DOUBLE
+  dimensions:
+  - name: role_cod
+    expression: role_cod
+    type: VARCHAR
+- name: outc_kpi
+  base_object: outc
+  measures:
+  - name: death_cases
+    expression: COUNT(DISTINCT CASE WHEN outc_cod = 'DE' THEN caseid END)
+    type: BIGINT
+  - name: serious_cases
+    expression: COUNT(DISTINCT caseid)
+    type: BIGINT
+  dimensions:
+  - name: outc_cod
+    expression: outc_cod
+    type: VARCHAR
+- name: ther_kpi
+  base_object: ther
+  measures:
+  - name: long_therapies
+    expression: SUM(CASE WHEN dur_days > 7 THEN 1 ELSE 0 END)
+    type: BIGINT
+  dimensions:
+  - name: dur_cod
+    expression: dur_cod
+    type: VARCHAR
+- name: case_kpi
+  base_object: cases
+  measures:
+  - name: multi_version_share
+    expression: AVG(CASE WHEN versions > 1 THEN 1.0 ELSE 0.0 END)
+    type: DOUBLE
+  dimensions:
+  - name: versions
+    expression: versions
+    type: VARCHAR
+- name: hospital_kpi
+  base_object: hospital_drugs
+  measures:
+  - name: avg_drugs_hospitalized
+    expression: AVG(entries)
+    type: DOUBLE
+  dimensions:
+  - name: entries
+    expression: entries
+    type: VARCHAR

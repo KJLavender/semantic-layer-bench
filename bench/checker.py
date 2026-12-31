@@ -18,7 +18,7 @@ import duckdb
 import sqlglot
 from sqlglot import exp
 
-from bench.data import DB, SHOP
+from bench.data import DB, REPORTS, SHOP
 
 MIN_MATCH = 0.5  # below this share of matching keys a join is reported
 
@@ -228,7 +228,7 @@ def added_columns(node: exp.Expression) -> Iterator[exp.Expression]:
 
 def check(mdl: dict) -> list[Finding]:
     with duckdb.connect() as con:
-        for db in (DB, SHOP):
+        for db in filter(Path.exists, (DB, SHOP, REPORTS)):
             con.execute(f"attach '{db.as_posix()}' as {db.stem} (read_only)")
         return Checker(mdl, con).run()
 

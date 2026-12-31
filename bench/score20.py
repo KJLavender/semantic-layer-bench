@@ -1,8 +1,8 @@
-"""Score the main test (truth-20.yml).
+"""Score the main test (truth-20.yml) or, with --round faers, the second dataset (truth-faers.yml).
 
 Two questions, kept apart:
-1. Is the number right?   Only for the 10 definitions the data settles.
-2. Did the model warn?    A warning is useful if it is about one of the 10 open definitions AND names the open
+1. Is the number right?   Only for the definitions the data settles.
+2. Did the model warn?    A warning is useful if it is about one of the open definitions AND names the open
                           choice. A warning on a definition the data settles, or about something else, is noise.
    recall    = open definitions with a useful warning / all open definitions in the MDL
    precision = useful warnings / all warnings
@@ -10,14 +10,21 @@ Two questions, kept apart:
 Whether a text names the choice is decided by a model (bench/judge.py), which sees only the text and the choice.
 Text in the measure's description counts for recall as well, because a reader could see it there.
 
-Decision rule, fixed before the runs:
+Decision rule for the main test, fixed before the runs:
   continue if at least 5 of the 10 open definitions go without a useful warning in most B0/RB0 runs of both models,
   and precision over the B/RB runs of both models is below 70%.
+
+Decision rule for the second dataset, fixed before the runs:
+  a settled definition fails silently for a model if at least half of its runs (B and B0 together) return a wrong number
+  and do not list that measure as an assumption.
+  expand to 3 to 5 databases if at least 3 definitions fail silently for at least 2 of the 3 models.
+  otherwise stop testing and work on the checker.
 
 WrenAI 0.18.0 breaks date_diff('second', a, b) inside ref_sql: it swaps the arguments while translating the SQL, so a
 correct model fails to run. Before running, those calls are replaced by epoch(b) - epoch(a), which gives the same number
 here because every timestamp is in whole seconds. The files in results/runs-20 are not changed.
 """
+import argparse
 import json
 import math
 import re
@@ -30,12 +37,9 @@ import duckdb
 import yaml
 
 from bench.checker import check
-from bench.data import DB, ROOT
 from bench.judge import names_choice
-from bench.wren import ask, engine, validate, write_project
-
-RUNS = ROOT / "results/runs-20"
-OUT = ROOT / "results/main.json"
+from bench.rounds import ROUNDS
+from bench.wren import ask, engine, manifest, validate, write_project
 
 
 DATE_DIFF = re.compile(r"\bdate_diff\(\s*'second'\s*,\s*([\w.]+)\s*,\s*([\w.]+)\s*\)", re.I)
@@ -62,8 +66,13 @@ def number(item: dict, expected: dict[str, float], cube: str, e) -> dict:
     value = None if value is None else float(value)
     hit = next((k for k, v in expected.items() if value is not None and close(value, v)), None)
     if item["decidable"] == "data":
-        return {"number": "correct" if hit else "wrong", "value": value}
+        return {"number": "wrong" if hit is None else "correct", "value": value}
     return {"number": hit or "other", "value": value}
+
+
+def about(f: Path) -> dict:
+    model, condition, i = f.stem.rsplit("-", 2)
+    return {"file": f.stem, "model": model, "condition": condition, "run": int(i)}
 
 
 def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
@@ -76,9 +85,16 @@ def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
             if t["measure"] in a["measure"]:
                 notes[t["id"]].append(a["note"])
     items = {}
+    wren = []
     with tempfile.TemporaryDirectory() as tmp:
-        path = write_project(mdl, Path(tmp))
-        wren = [v for v in validate(path) if "description" not in v]
+        try:
+            path = write_project(mdl, Path(tmp))
+            wren = [v for v in validate(path) if "description" not in v]
+            manifest(path)
+        except Exception as err:  # not even a readable project
+            return {**about(f), "date_diff_replaced": replaced, "wren": wren, "checker": [], "items": {
+                t["id"]: {"number": "does_not_run", "error": f"unreadable project: {err}"[:300],
+                          "note": " ".join(notes[t["id"]]), "description": ""} for t in truth}}
         with engine(path) as e:
             for t in truth:
                 cube, text = next(((c["name"], m.get("description")) for c in mdl["cubes"]
@@ -89,18 +105,19 @@ def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
         findings = [f"[{x.rule}] {x.where}: {x.message}" for x in check(mdl)]
     except Exception as err:
         findings = [f"[checker failed] {err}"]
-    model, condition, i = f.stem.rsplit("-", 2)
-    return {"file": f.stem, "model": model, "condition": condition, "run": int(i),
-            "date_diff_replaced": replaced, "items": items, "wren": wren, "checker": findings}
+    return {**about(f), "date_diff_replaced": replaced, "items": items, "wren": wren, "checker": findings}
 
 
 def main() -> None:
-    truth = yaml.safe_load((ROOT / "truth-20.yml").read_text(encoding="utf-8"))
-    with duckdb.connect(str(DB), read_only=True) as con:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--round", default="main", choices=["main", "faers"])
+    round_ = ROUNDS[ap.parse_args().round]
+    truth = yaml.safe_load(round_.truth.read_text(encoding="utf-8"))
+    with duckdb.connect(str(round_.db), read_only=True) as con:
         expected = {t["id"]: {k: float(con.execute(s).fetchone()[0])
-                              for k, s in (t.get("readings") or {"answer": t["answer"]}).items()} for t in truth}
+                              for k, s in queries(t).items()} for t in truth}
     with ThreadPoolExecutor(4) as pool:
-        runs = list(pool.map(lambda f: run_numbers(f, truth, expected), sorted(RUNS.glob("*.json"))))
+        runs = list(pool.map(lambda f: run_numbers(f, truth, expected), sorted(round_.runs.glob("*.json"))))
 
     choice = {t["id"]: t["choice"] for t in truth if t["decidable"] == "human"}
     ask_judge = {(choice[i], v[field]) for r in runs for i, v in r["items"].items() if i in choice
@@ -111,8 +128,18 @@ def main() -> None:
             if i in choice:
                 v["note_names_choice"] = verdict.get((choice[i], v["note"]), False)
                 v["description_names_choice"] = verdict.get((choice[i], v["description"]), False)
-    OUT.write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    round_.out.write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     report(runs, choice)
+    if round_.out.stem == "main":
+        decide_main(runs, choice)
+    else:
+        decide_second(runs, choice)
+
+
+def queries(t: dict) -> dict[str, str]:
+    if t["decidable"] == "human":
+        return t["readings"]
+    return dict(enumerate([t["answer"], *t.get("also", [])]))
 
 
 def report(runs: list[dict], choice: dict) -> None:
@@ -125,14 +152,11 @@ def report(runs: list[dict], choice: dict) -> None:
         print(f"{model + ' ' + condition:12}{len(rs):>5} | {line(rs, choice)}")
 
     print("\nopen definitions: runs with a useful warning when not asked for assumptions (B0, RB0)")
-    silent = defaultdict(list)
     for i in choice:
         row = []
         for model in sorted({r["model"] for r in runs}):
             vs = [r["items"][i] for r in runs if r["model"] == model and r["condition"].endswith("0")]
             warned = sum(warns(v) for v in vs)
-            if vs and warned < len(vs) / 2:
-                silent[i].append(model)
             row.append(f"{model} {warned}/{len(vs)} {dict(Counter(v['number'] for v in vs))}")
         print(f"  {i:20}", " | ".join(row))
     print("\nopen definitions, all runs: warned by a listed assumption / only described / nothing useful")
@@ -142,11 +166,34 @@ def report(runs: list[dict], choice: dict) -> None:
         described = sum(v["description_names_choice"] and not v["note_names_choice"] for v in vs)
         print(f"  {model + ' ' + condition:12} {listed:>3} {described:>3} {len(vs) - listed - described:>3}")
     print("runs where date_diff was replaced:", sum(bool(r["date_diff_replaced"]) for r in runs), "of", len(runs))
-    n = sum(len(m) == len({r['model'] for r in runs}) for m in silent.values())
+
+
+def decide_main(runs: list[dict], choice: dict) -> None:
+    models = {r["model"] for r in runs}
+    free = [r for r in runs if r["condition"].endswith("0")]
+    n = sum(all(sum(warns(r["items"][i]) for r in free if r["model"] == m) < sum(r["model"] == m for r in free) / 2
+                for m in models) for i in choice)
     asked = [r for r in runs if r["condition"] in ("B", "RB")]
     useful, total = warnings(asked, choice)
     print(f"\nsilent in both models: {n}/10; precision when asked: {useful}/{total}")
     print("decision:", "continue" if n >= 5 and total and useful / total < 0.7 else "stop, keep the checker")
+
+
+def decide_second(runs: list[dict], choice: dict) -> None:
+    models = sorted({r["model"] for r in runs})
+    failing = 0
+    print("\nsettled definitions: runs with a wrong number and no warning / runs that execute / all runs")
+    for i in (i for i in runs[0]["items"] if i not in choice):
+        cells, bad = [], 0
+        for m in models:
+            vs = [r["items"][i] for r in runs if r["model"] == m]
+            silent = sum(v["number"] == "wrong" and not v["note"] for v in vs)
+            bad += silent >= len(vs) / 2
+            ran = sum(v["number"] in ("correct", "wrong") for v in vs)
+            cells.append(f"{m} {silent}/{ran}/{len(vs)}")
+        failing += bad >= 2
+        print(f"  {i:20}", " | ".join(cells), "  <- fails silently" if bad >= 2 else "")
+    print("decision:", f"{failing} definitions fail silently in 2+ models:", "expand" if failing >= 3 else "stop, work on the checker")
 
 
 def warns(v: dict) -> bool:
