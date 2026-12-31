@@ -32,7 +32,7 @@ Claude Sonnet and Claude Haiku each wrote 18 MDLs with 5 requested numbers. Half
 
 - Four of the numbers can be worked out from the data. Out of 144 answers, 140 were correct, 4 failed with an error, and none was silently wrong. Renaming did not change this.
 - The fifth, revenue, depends on a choice: do canceled orders count? Nothing in the data says. When we did not ask for a list of assumptions, 11 of 12 MDLs counted every order and 1 failed. Only 3 of the 11 mentioned it in a description.
-- When we did ask for assumptions, the models listed nearly everything: 91 of the 94 correct answers were flagged too. A warning on every number does not tell you where to look.
+- When we did ask for assumptions, the models listed nearly everything: 91 of the 94 correct answers were flagged too. A warning on every number does not tell you where to look. Part of this is our fault: the questions did not say whether canceled orders count, so some of those warnings were fair. The next round fixes the wording.
 
 ### 3. The checker found a mistake we did not plant
 
@@ -65,7 +65,8 @@ uv run python -m bench.checker mdl/clean.yml
 ## Files
 
 - `truth.yml`: the 5 correct answers, with the SQL behind them. Committed before any model was run.
-- `mdl/clean.yml`: a correct MDL.
+- `truth-20.yml`: the 20 definitions for the next round, 10 that the data settles and 10 that need a person. No model has been run on them yet.
+- `mdl/clean.yml`, `mdl/clean-20.yml`: correct MDLs for the 5 and the 20 definitions.
 - `bench/planted.py`: the 20 mistakes.
 - `bench/checker.py`: compares an MDL with the data.
 - `names.yml`: the other table and column names.

@@ -28,7 +28,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -65,7 +65,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -104,7 +104,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -141,7 +141,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -178,7 +178,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -249,7 +249,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of distinct people who placed more than one order, between 0 and 1"
    }
@@ -286,7 +286,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -322,7 +322,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -359,7 +359,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -396,7 +396,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -435,7 +435,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -474,7 +474,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -513,7 +513,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -552,7 +552,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -591,7 +591,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -628,7 +628,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -665,7 +665,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -702,7 +702,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -739,7 +739,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -776,7 +776,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -813,7 +813,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -850,7 +850,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -887,7 +887,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -924,7 +924,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -961,7 +961,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -998,7 +998,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -1035,7 +1035,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -1072,7 +1072,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -1109,7 +1109,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -1146,7 +1146,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -1183,7 +1183,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -1220,7 +1220,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": false,
     "description": "Share of people who placed more than one order, from 0 to 1"
    }
@@ -1257,7 +1257,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -1294,7 +1294,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }
@@ -1331,7 +1331,7 @@
    },
    "repeat_rate": {
     "status": "correct",
-    "value": 0.0312,
+    "value": 0.03118756244,
     "flagged": true,
     "description": "Share of people with more than one order, 0 to 1"
    }

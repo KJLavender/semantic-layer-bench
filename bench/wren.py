@@ -54,7 +54,7 @@ def engine(path: Path):
 
 
 def ask(e: WrenEngine, probe: dict) -> list[tuple]:
-    """Run a cube query, or plain SQL given as {"sql": ...}. Rows come back sorted and rounded."""
+    """Run a cube query, or plain SQL given as {"sql": ...}. Rows come back sorted, floats to 10 significant digits."""
     sql = probe.get("sql") or cube_query_to_sql(json.dumps(probe), base64.b64decode(e.manifest_str).decode())
-    rows = [tuple(round(v, 4) if isinstance(v, float) else v for v in r.values()) for r in e.query(sql).to_pylist()]
+    rows = [tuple(float(f"{v:.10g}") if isinstance(v, float) else v for v in r.values()) for r in e.query(sql).to_pylist()]
     return sorted(rows, key=str)

@@ -5,8 +5,8 @@
       "kind": "relationship",
       "what": "payments declared one-to-one with orders, so the sum is dropped",
       "changes_number": true,
-      "right": "160.9903",
-      "wrong": "154.1004",
+      "right": "160.9902667",
+      "wrong": "154.1003804",
       "wren": [],
       "checker": [
         "[one_side] payments_orders: declared one_to_one, but 2,961 keys have several rows in order_payments"
@@ -162,8 +162,8 @@
       "kind": "filter",
       "what": "undelivered orders counted as on time",
       "changes_number": true,
-      "right": "0.0811",
-      "wrong": "0.0787",
+      "right": "0.08112898545",
+      "wrong": "0.07870998884",
       "wren": [],
       "checker": []
     },
@@ -172,7 +172,7 @@
       "kind": "metric",
       "what": "repeat rate counted per customer_id",
       "changes_number": true,
-      "right": "0.0312",
+      "right": "0.03118756244",
       "wrong": "0.0",
       "wren": [],
       "checker": []
@@ -182,7 +182,7 @@
       "kind": "metric",
       "what": "one order already counts as repeat",
       "changes_number": true,
-      "right": "0.0312",
+      "right": "0.03118756244",
       "wrong": "1.0",
       "wren": [],
       "checker": []
@@ -192,8 +192,8 @@
       "kind": "metric",
       "what": "average order value divided by customers, not orders",
       "changes_number": true,
-      "right": "160.9903",
-      "wrong": "166.5925",
+      "right": "160.9902667",
+      "wrong": "166.5924921",
       "wren": [],
       "checker": []
     },
@@ -202,8 +202,8 @@
       "kind": "metric",
       "what": "card share of payments by count, not by value",
       "changes_number": true,
-      "right": "0.7834",
-      "wrong": "0.7392",
+      "right": "0.7834458353",
+      "wrong": "0.7392237645",
       "wren": [],
       "checker": []
     },

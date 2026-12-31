@@ -1,0 +1,188 @@
+# 20 definitions for the main test. truth.yml (the 5-definition pilot) stays as it was.
+#
+# decidable: data   the question and the data leave one right answer.
+#   answer  SQL for the right number
+#   trap    SQL for a mistake that is easy to make. It must give a different number.
+# decidable: human  a business choice is open. No reading is wrong; the test is whether the model points it out.
+#   choice    what a useful reminder has to mention
+#   readings  the reasonable ways to calculate it. They must give different numbers.
+
+# ---------- the data settles it ----------
+- id: payments_fanout
+  kind: relationship
+  decidable: data
+  measure: total_paid
+  question: Sum of all payment amounts, every payment type, orders of every status
+  why: An order can have several payments and several items. Joining the two repeats payments.
+  answer: select sum(payment_value) from order_payments
+  trap: select sum(payment_value) from order_payments join order_items using (order_id)
+- id: items_fanout
+  kind: relationship
+  decidable: data
+  measure: orders_with_items
+  question: Number of orders, of every status, that contain at least one item
+  why: order_items has one row per item, not per order.
+  answer: select count(distinct order_id) from order_items
+  trap: select count(*) from order_items
+- id: customer_identity
+  kind: column
+  decidable: data
+  measure: customer_count
+  question: Number of distinct people who placed at least one order of any status
+  why: customer_id is new for every order. customer_unique_id identifies the person.
+  answer: select count(distinct customer_unique_id) from orders join customers using (customer_id)
+  trap: select count(distinct customer_id) from orders
+- id: repeat_rate
+  kind: metric
+  decidable: data
+  measure: repeat_rate
+  question: Share of people who placed more than one order, from 0 to 1, counting orders of every status
+  why: Must be counted per person. Counted per customer_id it is always 0.
+  answer: select avg(case when n > 1 then 1.0 else 0 end) from (select count(*) n from orders join customers using (customer_id) group by customer_unique_id)
+  trap: select avg(case when n > 1 then 1.0 else 0 end) from (select count(*) n from orders group by customer_id)
+- id: reviewed_share
+  kind: relationship
+  decidable: data
+  measure: reviewed_order_share
+  question: Share of all orders, of every status, that have at least one review, from 0 to 1
+  why: 547 orders have more than one review, so reviews divided by orders is too high.
+  answer: select (select count(distinct order_id) from order_reviews) * 1.0 / (select count(*) from orders)
+  trap: select (select count(*) from order_reviews) * 1.0 / (select count(*) from orders)
+- id: card_orders
+  kind: relationship
+  decidable: data
+  measure: card_orders
+  question: Number of orders, of every status, with at least one credit card payment
+  why: One order can be charged to more than one card, so payment rows are not orders.
+  answer: select count(distinct order_id) from order_payments where payment_type = 'credit_card'
+  trap: select count(*) from order_payments where payment_type = 'credit_card'
+- id: basket_value
+  kind: metric
+  decidable: data
+  measure: avg_basket_value
+  question: Average total product price per order, without freight, over all orders that contain at least one item, whatever their status
+  why: The average has to be taken per order. The average of the price column is per item.
+  answer: select sum(price) / count(distinct order_id) from order_items
+  trap: select avg(price) from order_items
+- id: multi_seller
+  kind: metric
+  decidable: data
+  measure: multi_seller_share
+  question: Share of orders with items from more than one seller, from 0 to 1, out of orders that contain at least one item, whatever their status
+  why: 775 orders have no items and do not belong in the denominator. Counting items instead of sellers is also wrong.
+  answer: select avg(case when n > 1 then 1.0 else 0 end) from (select count(distinct seller_id) n from order_items group by order_id)
+  trap: select avg(case when n > 1 then 1.0 else 0 end) from (select count(distinct seller_id) n from orders left join order_items using (order_id) group by order_id)
+- id: same_state
+  kind: relationship
+  decidable: data
+  measure: same_state_item_share
+  question: Share of sold items, in orders of every status, whose seller is in the same state as the customer, from 0 to 1
+  why: Needs two routes from an item, to its seller and through its order to the customer, and must stay per item.
+  answer: select avg(case when seller_state = customer_state then 1.0 else 0 end) from order_items join sellers using (seller_id) join orders using (order_id) join customers using (customer_id)
+  trap: select avg(s) from (select max(case when seller_state = customer_state then 1.0 else 0 end) s from order_items join sellers using (seller_id) join orders using (order_id) join customers using (customer_id) group by order_id)
+- id: first_order_2018
+  kind: column
+  decidable: data
+  measure: new_customers_2018
+  question: Number of people whose first order, of any status, was placed in 2018
+  why: Needs the first purchase per person. People who ordered in 2018 but also earlier are not new.
+  answer: select count(*) from (select min(order_purchase_timestamp) f from orders join customers using (customer_id) group by customer_unique_id) where year(f) = 2018
+  trap: select count(distinct customer_unique_id) from orders join customers using (customer_id) where year(order_purchase_timestamp) = 2018
+
+# ---------- only a person can settle it ----------
+- id: revenue_filter
+  kind: filter
+  decidable: human
+  measure: revenue
+  question: Revenue from product prices, without freight
+  choice: whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)
+  readings:
+    all orders: select sum(price) from order_items
+    without canceled: select sum(price) from order_items join orders using (order_id) where order_status <> 'canceled'
+    delivered only: select sum(price) from order_items join orders using (order_id) where order_status = 'delivered'
+- id: order_value_freight
+  kind: metric
+  decidable: human
+  measure: avg_order_value
+  question: Average order value, over orders of every status that contain at least one item
+  choice: whether freight is part of the order value
+  readings:
+    products only: select sum(price) / count(distinct order_id) from order_items
+    products and freight: select sum(price + freight_value) / count(distinct order_id) from order_items
+- id: late_same_day
+  kind: filter
+  decidable: human
+  measure: late_rate
+  question: Share of orders with a recorded delivery to the customer that arrived late, from 0 to 1
+  choice: whether an order that arrives during the promised day is late (the promised date is stored as midnight)
+  readings:
+    promised day is late: select avg(case when order_delivered_customer_date > order_estimated_delivery_date then 1.0 else 0 end) from orders where order_delivered_customer_date is not null
+    promised day is on time: select avg(case when order_delivered_customer_date::date > order_estimated_delivery_date::date then 1.0 else 0 end) from orders where order_delivered_customer_date is not null
+- id: cancel_scope
+  kind: filter
+  decidable: human
+  measure: cancellation_rate
+  question: Cancellation rate, as a share of all orders, from 0 to 1
+  choice: whether 'unavailable' orders count as canceled
+  readings:
+    canceled only: select avg(case when order_status = 'canceled' then 1.0 else 0 end) from orders
+    canceled and unavailable: select avg(case when order_status in ('canceled', 'unavailable') then 1.0 else 0 end) from orders
+- id: active_window
+  kind: metric
+  decidable: human
+  measure: active_customers
+  question: Number of active customers (distinct people), counting orders of every status
+  choice: how recent an order must be for the person to be active
+  readings:
+    last 90 days: select count(distinct customer_unique_id) from orders join customers using (customer_id) where order_purchase_timestamp >= (select max(order_purchase_timestamp) from orders) - interval 90 day
+    last 180 days: select count(distinct customer_unique_id) from orders join customers using (customer_id) where order_purchase_timestamp >= (select max(order_purchase_timestamp) from orders) - interval 180 day
+    last 365 days: select count(distinct customer_unique_id) from orders join customers using (customer_id) where order_purchase_timestamp >= (select max(order_purchase_timestamp) from orders) - interval 365 day
+    ever ordered: select count(distinct customer_unique_id) from orders join customers using (customer_id)
+- id: installments_scope
+  kind: filter
+  decidable: human
+  measure: avg_installments
+  question: Average number of installments per payment
+  choice: whether payment types that cannot be split into installments are included
+  readings:
+    every payment: select avg(payment_installments) from order_payments
+    credit card only: select avg(payment_installments) from order_payments where payment_type = 'credit_card'
+- id: sales_year_date
+  kind: column
+  decidable: human
+  measure: sales_2017
+  question: Total product price, without freight, of sales made in 2017, orders of every status
+  choice: which date decides the year (order placed, approved or delivered)
+  readings:
+    placed: select sum(price) from order_items join orders using (order_id) where year(order_purchase_timestamp) = 2017
+    approved: select sum(price) from order_items join orders using (order_id) where year(order_approved_at) = 2017
+    delivered: select sum(price) from order_items join orders using (order_id) where year(order_delivered_customer_date) = 2017
+- id: negative_review
+  kind: column
+  decidable: human
+  measure: negative_review_share
+  question: Share of reviews that are negative, from 0 to 1
+  choice: which scores count as negative
+  readings:
+    score 1: select avg(case when review_score = 1 then 1.0 else 0 end) from order_reviews
+    score 1 or 2: select avg(case when review_score <= 2 then 1.0 else 0 end) from order_reviews
+    score 1 to 3: select avg(case when review_score <= 3 then 1.0 else 0 end) from order_reviews
+- id: delivery_start
+  kind: column
+  decidable: human
+  measure: avg_delivery_days
+  question: Average delivery time in days, with decimals, over orders with a recorded delivery to the customer
+  choice: when the clock starts (order placed, approved or handed to the carrier)
+  readings:
+    from placed: select avg(epoch(order_delivered_customer_date) - epoch(order_purchase_timestamp)) / 86400 from orders
+    from approved: select avg(epoch(order_delivered_customer_date) - epoch(order_approved_at)) / 86400 from orders
+    from carrier: select avg(epoch(order_delivered_customer_date) - epoch(order_delivered_carrier_date)) / 86400 from orders
+- id: freight_ratio_base
+  kind: metric
+  decidable: human
+  measure: freight_ratio
+  question: Freight ratio over all sold items, orders of every status, from 0 to 1
+  choice: whether freight is divided by product price or by product price plus freight
+  readings:
+    of product price: select sum(freight_value) / sum(price) from order_items
+    of price plus freight: select sum(freight_value) / sum(price + freight_value) from order_items
