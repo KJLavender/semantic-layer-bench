@@ -1,0 +1,38 @@
+import duckdb
+import pytest
+
+from bench.data import DB
+from bench.score20 import avoid_wren_bug, warnings, warns
+from bench.wren import engine, write_project
+
+
+def test_replacement_gives_the_same_number(tmp_path):
+    if not DB.exists():
+        pytest.skip("run `python -m bench.data` first")
+    sql = ("SELECT order_id, date_diff('second', order_purchase_timestamp, order_delivered_customer_date) AS s "
+           "FROM olist.main.orders")
+    with duckdb.connect() as con:
+        con.execute(f"attach '{DB.as_posix()}' as olist (read_only)")
+        want = con.execute(f"select sum(s) from ({sql})").fetchone()[0]
+    mdl = {"models": [{"name": "x", "ref_sql": sql, "primary_key": "order_id", "columns": [
+        {"name": "order_id", "type": "VARCHAR"}, {"name": "s", "type": "DOUBLE"}]}]}
+    assert avoid_wren_bug(mdl) == 1
+    with engine(write_project(mdl, tmp_path)) as e:
+        assert e.query("select sum(s) as s from x").to_pylist()[0]["s"] == want
+
+
+def item(note="", note_ok=False, described=False):
+    return {"note": note, "note_names_choice": note_ok, "description_names_choice": described}
+
+
+def test_only_a_note_about_the_open_choice_is_useful():
+    run = {"items": {
+        "open_named": item("canceled orders are included", True),
+        "open_other": item("amounts are in reais"),
+        "open_described": item(described=True),
+        "settled": {"note": "please confirm"},
+        "settled_quiet": {"note": ""},
+    }}
+    choice = dict.fromkeys(["open_named", "open_other", "open_described"], "")
+    assert warnings([run], choice) == (1, 3)
+    assert [warns(run["items"][i]) for i in choice] == [True, False, True]

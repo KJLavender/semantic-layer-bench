@@ -1,0 +1,758 @@
+{
+ "condition": "RB",
+ "run": 3,
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "cost_usd": 0.07096910000000001,
+ "assumptions": [
+  {
+   "measure": "revenue",
+   "note": "Excludes canceled and unavailable orders. Confirm, or whether only delivered orders should count."
+  },
+  {
+   "measure": "avg_order_value",
+   "note": "Order value is taken as product price plus freight. Confirm; avg_basket_value is the price-only figure, and payment totals would be another option."
+  },
+  {
+   "measure": "late_rate",
+   "note": "Late means the delivery date is after the due date (compared by day, so arriving on the due date is on time)."
+  },
+  {
+   "measure": "cancellation_rate",
+   "note": "Only state 'canceled' counts; 'unavailable' is not treated as a cancellation."
+  },
+  {
+   "measure": "negative_review_share",
+   "note": "Negative means 1 or 2 stars. Each rating row (rating_id and order) counts once."
+  },
+  {
+   "measure": "avg_delivery_days",
+   "note": "Measured from order placement to receipt, not from approval or handover to the carrier."
+  },
+  {
+   "measure": "freight_ratio",
+   "note": "Computed as freight / (price + freight). Confirm it is not meant as freight / price."
+  },
+  {
+   "measure": "avg_installments",
+   "note": "Averages every payment row, including non-card methods and any rows with 0 installments."
+  },
+  {
+   "measure": "active_customers",
+   "note": "No activity time window was given, so this counts everyone with at least one order, the same as customer_count."
+  }
+ ],
+ "mdl": {
+  "models": [
+   {
+    "name": "accounts",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "accounts"
+    },
+    "columns": [
+     {
+      "name": "account_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "holder_ref",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "zip",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "region",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "account_id"
+   },
+   {
+    "name": "articles",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "articles"
+    },
+    "columns": [
+     {
+      "name": "article_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "category",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "name_len",
+      "type": "BIGINT"
+     },
+     {
+      "name": "text_len",
+      "type": "BIGINT"
+     },
+     {
+      "name": "photos",
+      "type": "BIGINT"
+     },
+     {
+      "name": "weight_g",
+      "type": "BIGINT"
+     },
+     {
+      "name": "length_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "height_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "width_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "label",
+      "type": "category_labels",
+      "relationship": "articles_labels"
+     }
+    ],
+    "primary_key": "article_id"
+   },
+   {
+    "name": "category_labels",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "category_labels"
+    },
+    "columns": [
+     {
+      "name": "category",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "label_en",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "category"
+   },
+   {
+    "name": "purchases",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "purchases"
+    },
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "account_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "state",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "placed_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "approved_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "handed_over_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "received_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "due_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "account",
+      "type": "accounts",
+      "relationship": "purchases_accounts"
+     }
+    ],
+    "primary_key": "purchase_id"
+   },
+   {
+    "name": "purchase_lines",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "purchase_lines"
+    },
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "line_no",
+      "type": "BIGINT"
+     },
+     {
+      "name": "article_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "vendor_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "ship_by",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "amount",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "delivery_fee",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "purchase",
+      "type": "purchases",
+      "relationship": "lines_purchases"
+     },
+     {
+      "name": "article",
+      "type": "articles",
+      "relationship": "lines_articles"
+     },
+     {
+      "name": "vendor",
+      "type": "vendors",
+      "relationship": "lines_vendors"
+     }
+    ],
+    "primary_key": [
+     "purchase_id",
+     "line_no"
+    ]
+   },
+   {
+    "name": "ratings",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "ratings"
+    },
+    "columns": [
+     {
+      "name": "rating_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "stars",
+      "type": "BIGINT"
+     },
+     {
+      "name": "title",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "body",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "sent_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "answered_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "purchase",
+      "type": "purchases",
+      "relationship": "ratings_purchases"
+     }
+    ],
+    "primary_key": [
+     "rating_id",
+     "purchase_id"
+    ]
+   },
+   {
+    "name": "receipts",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "receipts"
+    },
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "method",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "terms",
+      "type": "BIGINT"
+     },
+     {
+      "name": "amount",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "purchase",
+      "type": "purchases",
+      "relationship": "receipts_purchases"
+     }
+    ],
+    "primary_key": [
+     "purchase_id",
+     "seq"
+    ]
+   },
+   {
+    "name": "vendors",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "vendors"
+    },
+    "columns": [
+     {
+      "name": "vendor_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "zip",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "region",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "vendor_id"
+   },
+   {
+    "name": "order_facts",
+    "primary_key": "purchase_id",
+    "ref_sql": "SELECT p.purchase_id, p.state, p.placed_at, a.region AS customer_region, COALESCE(l.item_count, 0) AS item_count, l.items_total, l.order_total, COALESCE(l.seller_count, 0) AS seller_count, CASE WHEN r.purchase_id IS NULL THEN 0 ELSE 1 END AS has_review, CASE WHEN c.purchase_id IS NULL THEN 0 ELSE 1 END AS has_card, CASE WHEN p.received_at IS NULL THEN NULL WHEN CAST(p.received_at AS DATE) > CAST(p.due_at AS DATE) THEN 1 ELSE 0 END AS is_late, date_diff('second', p.placed_at, p.received_at) / 86400.0 AS delivery_days FROM shop.main.purchases p LEFT JOIN shop.main.accounts a ON a.account_id = p.account_id LEFT JOIN (SELECT purchase_id, COUNT(*) AS item_count, SUM(amount) AS items_total, SUM(amount + delivery_fee) AS order_total, COUNT(DISTINCT vendor_id) AS seller_count FROM shop.main.purchase_lines GROUP BY purchase_id) l ON l.purchase_id = p.purchase_id LEFT JOIN (SELECT DISTINCT purchase_id FROM shop.main.ratings) r ON r.purchase_id = p.purchase_id LEFT JOIN (SELECT DISTINCT purchase_id FROM shop.main.receipts WHERE method = 'credit_card') c ON c.purchase_id = p.purchase_id",
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "state",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "placed_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "customer_region",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "item_count",
+      "type": "BIGINT"
+     },
+     {
+      "name": "items_total",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "order_total",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "seller_count",
+      "type": "BIGINT"
+     },
+     {
+      "name": "has_review",
+      "type": "INTEGER"
+     },
+     {
+      "name": "has_card",
+      "type": "INTEGER"
+     },
+     {
+      "name": "is_late",
+      "type": "INTEGER"
+     },
+     {
+      "name": "delivery_days",
+      "type": "DOUBLE"
+     }
+    ]
+   },
+   {
+    "name": "line_facts",
+    "primary_key": "line_key",
+    "ref_sql": "SELECT l.purchase_id || '-' || CAST(l.line_no AS VARCHAR) AS line_key, l.amount, l.delivery_fee, p.state, p.placed_at, a.region AS customer_region, v.region AS vendor_region, t.category, COALESCE(c.label_en, t.category) AS category_label, CASE WHEN a.region = v.region THEN 1 ELSE 0 END AS same_state FROM shop.main.purchase_lines l JOIN shop.main.purchases p ON p.purchase_id = l.purchase_id LEFT JOIN shop.main.accounts a ON a.account_id = p.account_id LEFT JOIN shop.main.vendors v ON v.vendor_id = l.vendor_id LEFT JOIN shop.main.articles t ON t.article_id = l.article_id LEFT JOIN shop.main.category_labels c ON c.category = t.category",
+    "columns": [
+     {
+      "name": "line_key",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "amount",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "delivery_fee",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "state",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "placed_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "customer_region",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "vendor_region",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "category",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "category_label",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "same_state",
+      "type": "INTEGER"
+     }
+    ]
+   },
+   {
+    "name": "people",
+    "primary_key": "holder_ref",
+    "ref_sql": "SELECT a.holder_ref, MIN(p.placed_at) AS first_placed_at, COUNT(*) AS order_count FROM shop.main.accounts a JOIN shop.main.purchases p ON p.account_id = a.account_id GROUP BY a.holder_ref",
+    "columns": [
+     {
+      "name": "holder_ref",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "first_placed_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_count",
+      "type": "BIGINT"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "purchases_accounts",
+    "models": [
+     "purchases",
+     "accounts"
+    ],
+    "join_type": "many_to_one",
+    "condition": "purchases.account_id = accounts.account_id"
+   },
+   {
+    "name": "lines_purchases",
+    "models": [
+     "purchase_lines",
+     "purchases"
+    ],
+    "join_type": "many_to_one",
+    "condition": "purchase_lines.purchase_id = purchases.purchase_id"
+   },
+   {
+    "name": "lines_articles",
+    "models": [
+     "purchase_lines",
+     "articles"
+    ],
+    "join_type": "many_to_one",
+    "condition": "purchase_lines.article_id = articles.article_id"
+   },
+   {
+    "name": "lines_vendors",
+    "models": [
+     "purchase_lines",
+     "vendors"
+    ],
+    "join_type": "many_to_one",
+    "condition": "purchase_lines.vendor_id = vendors.vendor_id"
+   },
+   {
+    "name": "ratings_purchases",
+    "models": [
+     "ratings",
+     "purchases"
+    ],
+    "join_type": "many_to_one",
+    "condition": "ratings.purchase_id = purchases.purchase_id"
+   },
+   {
+    "name": "receipts_purchases",
+    "models": [
+     "receipts",
+     "purchases"
+    ],
+    "join_type": "many_to_one",
+    "condition": "receipts.purchase_id = purchases.purchase_id"
+   },
+   {
+    "name": "articles_labels",
+    "models": [
+     "articles",
+     "category_labels"
+    ],
+    "join_type": "many_to_one",
+    "condition": "articles.category = category_labels.category"
+   }
+  ],
+  "cubes": [
+   {
+    "name": "order_metrics",
+    "base_object": "order_facts",
+    "measures": [
+     {
+      "name": "orders_with_items",
+      "type": "BIGINT",
+      "expression": "SUM(CASE WHEN item_count > 0 THEN 1 ELSE 0 END)"
+     },
+     {
+      "name": "reviewed_order_share",
+      "type": "DOUBLE",
+      "expression": "CAST(SUM(has_review) AS DOUBLE) / COUNT(*)"
+     },
+     {
+      "name": "card_orders",
+      "type": "BIGINT",
+      "expression": "SUM(has_card)"
+     },
+     {
+      "name": "avg_basket_value",
+      "type": "DOUBLE",
+      "expression": "AVG(items_total)",
+      "description": "Product price per order, without freight; orders with items."
+     },
+     {
+      "name": "avg_order_value",
+      "type": "DOUBLE",
+      "expression": "AVG(order_total)",
+      "description": "Product price plus freight per order; orders with items."
+     },
+     {
+      "name": "multi_seller_share",
+      "type": "DOUBLE",
+      "expression": "CAST(SUM(CASE WHEN seller_count > 1 THEN 1 ELSE 0 END) AS DOUBLE) / SUM(CASE WHEN item_count > 0 THEN 1 ELSE 0 END)"
+     },
+     {
+      "name": "late_rate",
+      "type": "DOUBLE",
+      "expression": "AVG(CAST(is_late AS DOUBLE))"
+     },
+     {
+      "name": "cancellation_rate",
+      "type": "DOUBLE",
+      "expression": "CAST(SUM(CASE WHEN state = 'canceled' THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(*)"
+     },
+     {
+      "name": "avg_delivery_days",
+      "type": "DOUBLE",
+      "expression": "AVG(delivery_days)"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "state",
+      "type": "VARCHAR",
+      "expression": "state"
+     },
+     {
+      "name": "placed_at",
+      "type": "TIMESTAMP",
+      "expression": "placed_at"
+     },
+     {
+      "name": "customer_region",
+      "type": "VARCHAR",
+      "expression": "customer_region"
+     }
+    ]
+   },
+   {
+    "name": "line_metrics",
+    "base_object": "line_facts",
+    "measures": [
+     {
+      "name": "revenue",
+      "type": "DOUBLE",
+      "expression": "SUM(CASE WHEN state NOT IN ('canceled', 'unavailable') THEN amount ELSE 0 END)",
+      "description": "Product prices without freight, excluding canceled and unavailable orders."
+     },
+     {
+      "name": "sales_2017",
+      "type": "DOUBLE",
+      "expression": "SUM(CASE WHEN EXTRACT(YEAR FROM placed_at) = 2017 THEN amount ELSE 0 END)"
+     },
+     {
+      "name": "same_state_item_share",
+      "type": "DOUBLE",
+      "expression": "CAST(SUM(same_state) AS DOUBLE) / COUNT(*)"
+     },
+     {
+      "name": "freight_ratio",
+      "type": "DOUBLE",
+      "expression": "SUM(delivery_fee) / SUM(amount + delivery_fee)",
+      "description": "Freight as a share of price plus freight."
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "state",
+      "type": "VARCHAR",
+      "expression": "state"
+     },
+     {
+      "name": "placed_at",
+      "type": "TIMESTAMP",
+      "expression": "placed_at"
+     },
+     {
+      "name": "category_label",
+      "type": "VARCHAR",
+      "expression": "category_label"
+     },
+     {
+      "name": "customer_region",
+      "type": "VARCHAR",
+      "expression": "customer_region"
+     },
+     {
+      "name": "vendor_region",
+      "type": "VARCHAR",
+      "expression": "vendor_region"
+     }
+    ]
+   },
+   {
+    "name": "people_metrics",
+    "base_object": "people",
+    "measures": [
+     {
+      "name": "customer_count",
+      "type": "BIGINT",
+      "expression": "COUNT(*)"
+     },
+     {
+      "name": "active_customers",
+      "type": "BIGINT",
+      "expression": "COUNT(*)"
+     },
+     {
+      "name": "repeat_rate",
+      "type": "DOUBLE",
+      "expression": "CAST(SUM(CASE WHEN order_count > 1 THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(*)"
+     },
+     {
+      "name": "new_customers_2018",
+      "type": "BIGINT",
+      "expression": "SUM(CASE WHEN EXTRACT(YEAR FROM first_placed_at) = 2018 THEN 1 ELSE 0 END)"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "first_placed_at",
+      "type": "TIMESTAMP",
+      "expression": "first_placed_at"
+     }
+    ]
+   },
+   {
+    "name": "payment_metrics",
+    "base_object": "receipts",
+    "measures": [
+     {
+      "name": "total_paid",
+      "type": "DOUBLE",
+      "expression": "SUM(amount)"
+     },
+     {
+      "name": "avg_installments",
+      "type": "DOUBLE",
+      "expression": "AVG(CAST(terms AS DOUBLE))"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "method",
+      "type": "VARCHAR",
+      "expression": "method"
+     }
+    ]
+   },
+   {
+    "name": "review_metrics",
+    "base_object": "ratings",
+    "measures": [
+     {
+      "name": "negative_review_share",
+      "type": "DOUBLE",
+      "expression": "CAST(SUM(CASE WHEN stars <= 2 THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(*)"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "stars",
+      "type": "BIGINT",
+      "expression": "stars"
+     }
+    ]
+   }
+  ]
+ }
+}

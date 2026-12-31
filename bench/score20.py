@@ -13,9 +13,14 @@ Text in the measure's description counts for recall as well, because a reader co
 Decision rule, fixed before the runs:
   continue if at least 5 of the 10 open definitions go without a useful warning in most B0/RB0 runs of both models,
   and precision over the B/RB runs of both models is below 70%.
+
+WrenAI 0.18.0 breaks date_diff('second', a, b) inside ref_sql: it swaps the arguments while translating the SQL, so a
+correct model fails to run. Before running, those calls are replaced by epoch(b) - epoch(a), which gives the same number
+here because every timestamp is in whole seconds. The files in results/runs-20 are not changed.
 """
 import json
 import math
+import re
 import tempfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -31,6 +36,18 @@ from bench.wren import ask, engine, validate, write_project
 
 RUNS = ROOT / "results/runs-20"
 OUT = ROOT / "results/main.json"
+
+
+DATE_DIFF = re.compile(r"\bdate_diff\(\s*'second'\s*,\s*([\w.]+)\s*,\s*([\w.]+)\s*\)", re.I)
+
+
+def avoid_wren_bug(mdl: dict) -> int:
+    changed = 0
+    for m in mdl["models"]:
+        if m.get("ref_sql"):
+            m["ref_sql"], n = DATE_DIFF.subn(r"(epoch(\2) - epoch(\1))", m["ref_sql"])
+            changed += n
+    return changed
 
 
 def close(a: float, b: float) -> bool:
@@ -52,6 +69,7 @@ def number(item: dict, expected: dict[str, float], cube: str, e) -> dict:
 def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
     run = json.loads(f.read_text(encoding="utf-8"))
     mdl = run["mdl"]
+    replaced = avoid_wren_bug(mdl)
     notes = defaultdict(list)
     for a in run["assumptions"]:
         for t in truth:  # one entry may name several measures
@@ -73,7 +91,7 @@ def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
         findings = [f"[checker failed] {err}"]
     model, condition, i = f.stem.rsplit("-", 2)
     return {"file": f.stem, "model": model, "condition": condition, "run": int(i),
-            "items": items, "wren": wren, "checker": findings}
+            "date_diff_replaced": replaced, "items": items, "wren": wren, "checker": findings}
 
 
 def main() -> None:
@@ -117,6 +135,13 @@ def report(runs: list[dict], choice: dict) -> None:
                 silent[i].append(model)
             row.append(f"{model} {warned}/{len(vs)} {dict(Counter(v['number'] for v in vs))}")
         print(f"  {i:20}", " | ".join(row))
+    print("\nopen definitions, all runs: warned by a listed assumption / only described / nothing useful")
+    for (model, condition), rs in groups.items():
+        vs = [r["items"][i] for r in rs for i in choice]
+        listed = sum(v["note_names_choice"] for v in vs)
+        described = sum(v["description_names_choice"] and not v["note_names_choice"] for v in vs)
+        print(f"  {model + ' ' + condition:12} {listed:>3} {described:>3} {len(vs) - listed - described:>3}")
+    print("runs where date_diff was replaced:", sum(bool(r["date_diff_replaced"]) for r in runs), "of", len(runs))
     n = sum(len(m) == len({r['model'] for r in runs}) for m in silent.values())
     asked = [r for r in runs if r["condition"] in ("B", "RB")]
     useful, total = warnings(asked, choice)

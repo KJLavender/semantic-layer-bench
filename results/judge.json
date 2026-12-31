@@ -1,0 +1,2432 @@
+{
+ "d31f965ea6596e02": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "'Person' is taken as customer_unique_id, not customer_id, so one person with several customer_ids counts once. Confirm this is the intended identity.",
+  "names_choice": false
+ },
+ "bf364947a3e964c0": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A 'person' is identified by accounts.holder_ref (96,096 distinct over 99,441 accounts), so accounts sharing a holder_ref count as one customer. Confirm that holder_ref is the person identifier.",
+  "names_choice": false
+ },
+ "9f8f62c4549ffa96": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Active distinct people, counting orders of every status",
+  "names_choice": false
+ },
+ "382d1ec80fc0413d": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Active means at least one order in the period queried. With no date filter it equals customer_count. Confirm whether a fixed recency window is intended.",
+  "names_choice": true
+ },
+ "53e656d6ced4480d": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Active means at least one order in the whole data, or in the period you group by. The other reading is at least one order in a recent window, such as the last 12 months of data.",
+  "names_choice": true
+ },
+ "093aa0e7214d59c6": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Active means having placed any order in the queried period. No recency window is applied, so without a date filter it equals all customers.",
+  "names_choice": true
+ },
+ "ea4ce413d3ddcac2": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Anyone who placed an order in the period queried, or ever if no period is given. The other definition is people who ordered within a recent window, such as the last 12 months of data.",
+  "names_choice": true
+ },
+ "81dbeee6cec1e70b": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Anyone with at least one order in the period queried, which is all time if unfiltered. The other definition counts only people who ordered in a recent window, such as the last 12 months of data.",
+  "names_choice": true
+ },
+ "5a8b48714bcea978": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Anyone with at least one order in the queried period (all time if unfiltered). The alternative is only people with an order in a recent window, such as the last 12 months of data.",
+  "names_choice": true
+ },
+ "1aa77916e141a415": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Counts every person with at least one order anywhere in the data. The other reading is people who ordered within a recent window, such as the last 12 months of data.",
+  "names_choice": true
+ },
+ "aa51e36226630738": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Counts everyone who ever placed an order, over the whole data period. The other definition counts only people who ordered in a recent window, such as the last 12 months of data.",
+  "names_choice": true
+ },
+ "dcad299a8c7f6d03": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Defined identically to customer_count (any order, any status, counted per customer_unique_id). Confirm whether 'active' should require a recent order or a minimum activity window.",
+  "names_choice": true
+ },
+ "d0aa88334716a207": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Distinct people with an order in the selected period, any status",
+  "names_choice": true
+ },
+ "cb76fbdf9cfe9768": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Distinct people with at least one order in the queried period",
+  "names_choice": true
+ },
+ "ac1ce75f70c1c138": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Distinct people with at least one order of any status",
+  "names_choice": false
+ },
+ "e6785d8ac912c241": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Distinct people with orders of any status",
+  "names_choice": false
+ },
+ "bdaeede58daf9152": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "No activity time window is given, so anyone with at least one order counts. This equals customer_count.",
+  "names_choice": true
+ },
+ "e6e671e92d3a5241": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "No activity time window was given, so it equals customer_count (everyone who ever ordered). Confirm whether a recent period is intended.",
+  "names_choice": true
+ },
+ "63c973177fbc08ce": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "No activity time window was given, so this counts everyone with at least one order, the same as customer_count.",
+  "names_choice": true
+ },
+ "f14bf0c3f1c97728": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "No activity window is given, so this equals customer_count. Confirm whether a recency window was intended.",
+  "names_choice": true
+ },
+ "9b8f569eb4114cca": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "No activity window was given, so everyone with at least one order ever is active (same as customer_count). Confirm whether a recent period is intended.",
+  "names_choice": true
+ },
+ "8031043c2d0df8ed": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "No activity window was given. This counts anyone with an order in the selected period (filter or group by placed_at); without a filter it equals customer_count.",
+  "names_choice": true
+ },
+ "372d6fcfa44deca2": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "People with at least one order anywhere in the data",
+  "names_choice": true
+ },
+ "0881895a9cbcce0f": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Same person definition as customer_count (distinct holder_ref); the request defines it with every order status, so it equals customer_count. Other reading: account_id count, which gives a larger number.",
+  "names_choice": false
+ },
+ "2428c828efd8bf36": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from order placement to delivery to customer, delivered orders only",
+  "names_choice": true
+ },
+ "63dbd27ca7b2d723": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from placed_at to received_at, over orders with a recorded delivery",
+  "names_choice": true
+ },
+ "f14c6e917acceb64": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from placement to delivery to customer",
+  "names_choice": true
+ },
+ "3475955791bc7cd8": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to customer delivery",
+  "names_choice": true
+ },
+ "2f76ebad110c1304": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to customer delivery, over delivered orders",
+  "names_choice": true
+ },
+ "7efdfb3014a48903": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to customer delivery, over orders with a delivery date",
+  "names_choice": true
+ },
+ "6b49d1c13c516dfa": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to customer delivery, over orders with a recorded delivery",
+  "names_choice": true
+ },
+ "d5ed83103e11dd9e": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Chosen: days from order_purchase_timestamp to order_delivered_customer_date, with decimals. Alternative: measure from order_approved_at, which gives a shorter number.",
+  "names_choice": true
+ },
+ "996b493508a122de": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Chosen: days from placed_at to received_at (purchase to customer). Other reading: handed_over_at to received_at (carrier transit time only), which gives a shorter average.",
+  "names_choice": true
+ },
+ "065aeba44e47fae0": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Chosen: from order placement (placed_at) to receipt. Alternative: from approval or carrier handover to receipt.",
+  "names_choice": true
+ },
+ "2d18664d0aa01c15": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Days from order placement to delivery",
+  "names_choice": true
+ },
+ "804a67be869499d4": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Days from order placement to receipt",
+  "names_choice": true
+ },
+ "f9982a60b70e12cc": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Days from purchase to delivery to the customer",
+  "names_choice": true
+ },
+ "bc735b41810f54be": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Days from purchase to delivery to the customer.",
+  "names_choice": true
+ },
+ "6937426edf27b0e1": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Delivery time is received_at minus placed_at in fractional days. Confirm the start point (placed_at vs approved_at or handed_over_at).",
+  "names_choice": true
+ },
+ "a4f3f3099ea98658": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Delivery time is the elapsed time from placed_at to received_at in fractional days (seconds / 86400), averaged over delivered orders.",
+  "names_choice": true
+ },
+ "1369d16a13d87626": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Delivery time runs from order_purchase_timestamp to order_delivered_customer_date, in fractional days, over delivered orders only.",
+  "names_choice": true
+ },
+ "fdc5dd17572ce6be": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Fractional days from order_purchase_timestamp to order_delivered_customer_date, over delivered orders only. Confirm purchase timestamp is the start point rather than approval date.",
+  "names_choice": true
+ },
+ "25b7d5e5b7b9fb7a": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from order placement to customer receipt, not from approval or carrier handover.",
+  "names_choice": true
+ },
+ "2a44bec3e82d480a": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from order placement to delivery to the customer. The other definition starts at approval or at handover to the carrier.",
+  "names_choice": true
+ },
+ "24aaf1aa6a76245b": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from order placement to receipt by the customer, not from approval or carrier handover.",
+  "names_choice": true
+ },
+ "ab3714b0e64addfb": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from order placement to receipt by the customer. The other definition starts at approval or at handover to the carrier.",
+  "names_choice": true
+ },
+ "8377c7fd91cc93d0": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from order placement to receipt by the customer. The other reading starts when the order is handed over to the carrier.",
+  "names_choice": true
+ },
+ "7283502f471df542": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from order placement to receipt, not from approval or handover to the carrier.",
+  "names_choice": true
+ },
+ "4916949799f2a437": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from placed_at to received_at. Confirm the start point is not approval or carrier handover.",
+  "names_choice": true
+ },
+ "21d51aef7ac91ab3": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from purchase time to delivery to the customer. Confirm the start point (purchase, approval or carrier handover).",
+  "names_choice": true
+ },
+ "1f50bd6c960fddf6": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from purchase to delivery to the customer. Confirm the start point, as approval or carrier handover are alternatives.",
+  "names_choice": true
+ },
+ "4b48035dacecee96": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from purchase to delivery to the customer. The alternative starts at order approval or at handover to the carrier.",
+  "names_choice": true
+ },
+ "aaf014a94db5773f": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from purchase to delivery to the customer. The other definition starts at order approval or at handover to the carrier.",
+  "names_choice": true
+ },
+ "50cf79d9bdc8dd2d": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from purchase to delivery to the customer. The other reading starts at order approval or at the handover to the carrier.",
+  "names_choice": true
+ },
+ "8ba0d206a7f08f80": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from the purchase time, not from approval or handover to the carrier.",
+  "names_choice": true
+ },
+ "b0536db3b2d85bf1": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from the purchase timestamp to delivery to the customer, not from approval or carrier handover.",
+  "names_choice": true
+ },
+ "a88b44331f20093a": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Chosen: only state 'canceled'. Alternative: also count 'unavailable' orders as cancelled.",
+  "names_choice": true
+ },
+ "05bccc6bf15ab952": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Chosen: only state = 'canceled' over all orders. Other reading: 'canceled' plus 'unavailable', since both end without delivery; this gives a larger number.",
+  "names_choice": true
+ },
+ "07c06dcc2a741820": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Chosen: share of orders with status 'canceled' only. Alternative: include status 'unavailable' as well, which would give a higher number.",
+  "names_choice": true
+ },
+ "431828964a0f1cfc": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only state 'canceled'. Confirm whether 'unavailable' should also count.",
+  "names_choice": true
+ },
+ "838402996c808cec": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only status 'canceled'. The alternative also counts 'unavailable' orders.",
+  "names_choice": true
+ },
+ "2eb243aa7896d74b": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only status 'canceled'. The other definition also counts 'unavailable' orders.",
+  "names_choice": true
+ },
+ "8da84718d4bf6150": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only order_status = 'canceled' counts. 'unavailable' (609 orders) is excluded. Confirm whether it should also count as cancelled.",
+  "names_choice": true
+ },
+ "66d13a4c6b57e671": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only order_status = 'canceled' is counted. The 'unavailable' status (609 orders) is excluded. Confirm whether it should count.",
+  "names_choice": true
+ },
+ "ec56d60fab1bcd57": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state 'canceled' counts, not 'unavailable'.",
+  "names_choice": true
+ },
+ "d312f486fb38eb26": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state 'canceled' counts. 'unavailable' orders are excluded. Confirm.",
+  "names_choice": true
+ },
+ "87805676c1621417": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state 'canceled' counts. Confirm whether 'unavailable' orders should count too.",
+  "names_choice": true
+ },
+ "153cd9e6d495038d": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state 'canceled' counts. The other definition also counts 'unavailable' orders.",
+  "names_choice": true
+ },
+ "dd7788d190ceeaa2": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state 'canceled' counts. The other reading also counts 'unavailable' orders.",
+  "names_choice": true
+ },
+ "7a1ff4ac3d7e8391": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state 'canceled' counts; 'unavailable' is not treated as a cancellation.",
+  "names_choice": true
+ },
+ "dbc2e870cf06bd4d": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state = 'canceled' is counted. The 'unavailable' status is excluded. Confirm this.",
+  "names_choice": true
+ },
+ "a2f210b748206c11": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only status 'canceled' counts, not 'unavailable'. Confirm.",
+  "names_choice": true
+ },
+ "5e6918d55aae7320": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only status 'canceled' counts. Confirm whether 'unavailable' orders should count too.",
+  "names_choice": true
+ },
+ "7ac4505d54b765ae": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only status 'canceled' counts. Confirm whether 'unavailable' should also count.",
+  "names_choice": true
+ },
+ "566117a476c39535": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only status 'canceled' counts. Confirm whether 'unavailable' should count as well.",
+  "names_choice": true
+ },
+ "a01414afca8482e5": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only status 'canceled' counts. Confirm whether 'unavailable' should count too.",
+  "names_choice": true
+ },
+ "186609d78473c652": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only status 'canceled' counts. The other definition also counts 'unavailable' orders.",
+  "names_choice": true
+ },
+ "fd45c273d4809940": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only status 'canceled' counts. The other definition also counts 'unavailable'.",
+  "names_choice": true
+ },
+ "acc216e3d7597994": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Share of all orders with state canceled",
+  "names_choice": true
+ },
+ "c99d733d216a9f29": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Share of all orders with status canceled",
+  "names_choice": true
+ },
+ "342a2f1aef37fe23": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "An order counts as delivered to the customer when received_at is not null. It is late when received_at is after due_at. Confirm that due_at is the promised delivery date.",
+  "names_choice": true
+ },
+ "08fafc56ad7249e5": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "An order is late only if its delivery date is after the due date; arriving any time on the due date is on time. Orders with a recorded delivery are counted whatever their state.",
+  "names_choice": true
+ },
+ "33bb4aeba2a568be": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Chosen: delivered calendar date (to the customer) is after the estimated delivery calendar date. Alternative: compare full timestamps, which would count same-day deliveries after midnight as late and give a higher number.",
+  "names_choice": true
+ },
+ "77bae9b04b04e6a8": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Chosen: late means received on a later calendar day than due_at. Alternative: received_at later than the due_at timestamp, which also counts deliveries during the due day.",
+  "names_choice": true
+ },
+ "bc58f8003fab3d24": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered after the due date (compared by calendar day)",
+  "names_choice": true
+ },
+ "c0caa5145ba64f8f": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered after the due date, among orders with a recorded delivery",
+  "names_choice": true
+ },
+ "171025290a96b498": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered after the estimated date (calendar days), out of orders with a recorded delivery",
+  "names_choice": true
+ },
+ "80c302f0b5c3ccf3": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered after the estimated date, among orders with a recorded delivery",
+  "names_choice": true
+ },
+ "33324d026b447a92": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered after the estimated delivery date (compared by calendar day)",
+  "names_choice": true
+ },
+ "8a2fe748d9ec6f9b": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered after the estimated delivery date, compared by calendar day",
+  "names_choice": true
+ },
+ "681c7647a0cdcce4": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered after the estimated delivery date, compared by calendar day.",
+  "names_choice": true
+ },
+ "a65e8c72e1ce669d": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered on a later calendar day than estimated",
+  "names_choice": true
+ },
+ "2c016720869bffd7": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered on a later calendar day than the due date",
+  "names_choice": true
+ },
+ "a12e3a3e1cc77be0": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means delivered on a calendar day after the estimated date",
+  "names_choice": true
+ },
+ "adc5c45c7d557564": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means delivered on a calendar day after the estimated date. The other reading compares full timestamps, so a delivery during the estimated day counts as late when the estimate is at midnight.",
+  "names_choice": true
+ },
+ "bbca758a018746ad": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means delivered on a later calendar day than estimated",
+  "names_choice": true
+ },
+ "263e3bfba27df478": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means delivered on a later calendar day than the estimated date, so delivery on the estimated day is on time.",
+  "names_choice": true
+ },
+ "b13a23b1b9bf45af": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means delivered on a later calendar day than the estimated date. The other definition compares full timestamps, so a delivery during the estimated day counts as late.",
+  "names_choice": true
+ },
+ "32b2267881c294d9": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means delivery date after the due date",
+  "names_choice": true
+ },
+ "4f429e77d5da8829": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means order_delivered_customer_date is strictly after order_estimated_delivery_date, compared at timestamp precision. Denominator is orders with a recorded customer delivery date.",
+  "names_choice": true
+ },
+ "b5f4ed82bb2a238c": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means received_at > due_at. Denominator is orders with a recorded received_at. Confirm the due date is the promised delivery date.",
+  "names_choice": true
+ },
+ "9e9c17d572e8ade6": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the customer delivery date falls after the estimated delivery date at calendar-day granularity. Denominator is orders with a recorded customer delivery date. Confirm the day-level comparison and the denominator.",
+  "names_choice": true
+ },
+ "18673901d0da1c12": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar date is after the due date, so delivery on the due date is on time. The other reading compares full timestamps with due_at, which counts same-day deliveries after that time as late.",
+  "names_choice": true
+ },
+ "4d387d8168f24019": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar date is after the due date. The other definition compares full timestamps, so a delivery during the due day could count as late.",
+  "names_choice": true
+ },
+ "e04065d40cf34283": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar date is after the estimated date, so delivery on the estimated day is on time.",
+  "names_choice": true
+ },
+ "7a0791c45db6118b": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar date is after the estimated date, so delivery on the estimated day is on time. Confirm.",
+  "names_choice": true
+ },
+ "5b756332599656e4": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar date is after the estimated date. The other definition compares full timestamps, so a delivery during the estimated day also counts as late.",
+  "names_choice": true
+ },
+ "8f785b0a9fa42466": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar date is after the estimated date. The other definition compares timestamps, so a delivery during the estimated day also counts as late.",
+  "names_choice": true
+ },
+ "b3006322d7c0a962": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar day is after the estimated day, so delivery on the estimated day is on time. Confirm.",
+  "names_choice": true
+ },
+ "478b8c44defbbe50": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery calendar day is after the estimated delivery day, so delivery on the estimated day is on time.",
+  "names_choice": true
+ },
+ "c0b49f4cbdc70aad": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery date is after the due date (compared by day, so arriving on the due date is on time).",
+  "names_choice": true
+ },
+ "880c7bd8384fb763": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery date is after the due date, so arriving any time on the due day is on time. The other definition compares full timestamps (received_at > due_at).",
+  "names_choice": true
+ },
+ "ddbffbf7998a6c94": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery date is after the due date, so arriving on the due day is on time. The other definition compares full timestamps (received_at > due_at), which counts due-day arrivals as late.",
+  "names_choice": true
+ },
+ "0d55a572d535ca87": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery date is after the due date. Arriving any time on the due date counts as on time.",
+  "names_choice": true
+ },
+ "88d303fa1ada6efc": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery date is after the due date. Delivery at any time on the due date counts as on time.",
+  "names_choice": true
+ },
+ "a48de27f584bdb5e": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery date is after the due date; arriving any time on the due date is on time.",
+  "names_choice": true
+ },
+ "4fdaf5418cb2f7c1": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivery date is after the estimated date, so delivery on the estimated day is on time. The alternative compares full timestamps, which counts same-day deliveries after midnight as late.",
+  "names_choice": true
+ },
+ "d6f68a869392270f": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Received on a later date than due, among delivered orders",
+  "names_choice": true
+ },
+ "010c5939e939f645": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders (received_at recorded) that arrived after due_at",
+  "names_choice": true
+ },
+ "9247ad914f6d98de": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders that arrived after due date",
+  "names_choice": false
+ },
+ "6a913bbeb5a46030": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders that arrived after due_at",
+  "names_choice": true
+ },
+ "7e5cc30cf2798801": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders that arrived after the estimated date",
+  "names_choice": false
+ },
+ "bec783d0034ac137": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders that arrived after the estimated delivery date",
+  "names_choice": false
+ },
+ "0fcb508d84f60700": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders whose customer delivery date is after the estimated date",
+  "names_choice": true
+ },
+ "c7e0cac6b7407513": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of orders with a recorded customer delivery that arrived after the estimated date",
+  "names_choice": false
+ },
+ "92b3fb273a388853": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Canceled and unavailable orders are excluded; all other states count, delivered or not. Confirm which states count as revenue.",
+  "names_choice": true
+ },
+ "51bdff104973fc2b": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Canceled and unavailable orders are excluded; all other statuses count, including ones not yet delivered. Confirm whether revenue should cover delivered orders only or every status.",
+  "names_choice": true
+ },
+ "b5ef1fb52ca6e476": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Chosen: product prices of items in orders of every status. Alternative: exclude canceled and unavailable orders, or count delivered orders only.",
+  "names_choice": true
+ },
+ "7da3366c37c13ed4": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Chosen: sum of item prices over all orders of every status. Alternative: exclude canceled and unavailable orders, which would give a lower number.",
+  "names_choice": true
+ },
+ "2feea6470eb2d9cf": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Chosen: sum of product prices (purchase_lines.amount) over orders of every status. Other reading: only delivered orders (or excluding canceled and unavailable), which gives a smaller number.",
+  "names_choice": true
+ },
+ "d74e3755f3fb5db7": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Counts item prices from orders of every status. The other reading is delivered orders only, or leaving out canceled and unavailable orders.",
+  "names_choice": true
+ },
+ "d7fcb29731c24767": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Counts item prices on orders of every status. The other definition counts only delivered orders, or excludes canceled and unavailable ones.",
+  "names_choice": true
+ },
+ "2df194a291cf1961": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Counts product prices from orders of every status. The other reading counts only delivered orders, or excludes canceled and unavailable ones.",
+  "names_choice": true
+ },
+ "4b89a63ee2152939": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Counts product prices of orders in every status. The other definition counts only delivered orders, or leaves out canceled and unavailable ones.",
+  "names_choice": true
+ },
+ "e5f0b5e3732c440b": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Counts product prices of orders in every status. The other definition leaves out canceled and unavailable orders, or counts delivered orders only.",
+  "names_choice": true
+ },
+ "a6e8c913136694b9": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes canceled and unavailable orders and counts all other states, including ones not yet delivered. Confirm which states count as revenue.",
+  "names_choice": true
+ },
+ "438f14724468452d": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes canceled and unavailable orders and counts all other statuses, including ones not yet delivered. Confirm which statuses count as revenue.",
+  "names_choice": true
+ },
+ "303a863d1cc3c5cd": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes canceled and unavailable orders and counts all other statuses, including those not yet delivered. Confirm which statuses count as revenue.",
+  "names_choice": true
+ },
+ "4647fb5c645fd366": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes canceled and unavailable orders and includes all other states, delivered or not. Confirm which states count as revenue.",
+  "names_choice": true
+ },
+ "0a7fddb73f38663f": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes canceled and unavailable orders. Confirm whether other statuses should be excluded too, for example whether only delivered orders count.",
+  "names_choice": true
+ },
+ "129735f2b8a065c5": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes canceled and unavailable orders. Confirm which statuses count as revenue, for example delivered only or all statuses.",
+  "names_choice": true
+ },
+ "df5a2ff00ab1f8d1": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes canceled and unavailable orders. Confirm, or whether only delivered orders should count.",
+  "names_choice": true
+ },
+ "0b8218350a3efc9a": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Includes item prices from orders of every status. The other definition counts only delivered orders, or excludes canceled and unavailable ones.",
+  "names_choice": true
+ },
+ "dcfb9fdb9e70830b": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Includes item prices from orders of every status. The other definition excludes canceled and unavailable orders (or counts delivered orders only).",
+  "names_choice": true
+ },
+ "78ce36d2d809a920": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Includes orders of every status, canceled and unavailable ones too. Confirm whether only delivered or non-canceled orders should count.",
+  "names_choice": true
+ },
+ "11db57747dcc0892": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "No status filter is applied, so canceled and unavailable items are included. Confirm.",
+  "names_choice": true
+ },
+ "e8208b8ee46b1b86": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "No status filter is applied, so canceled and unavailable orders are included in revenue. sales_2017 uses the purchase-timestamp year of the order. Confirm whether revenue should exclude canceled orders.",
+  "names_choice": true
+ },
+ "75fb1249a9fea90a": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices of all items without freight, all statuses",
+  "names_choice": true
+ },
+ "b90fa59e418cee48": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices without freight",
+  "names_choice": false
+ },
+ "daab212948e35fbc": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices without freight, all order statuses",
+  "names_choice": true
+ },
+ "c015fa2fdf637301": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices without freight, all statuses",
+  "names_choice": true
+ },
+ "1dd9b6d66f9b9acf": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices without freight, excluding canceled and unavailable orders",
+  "names_choice": true
+ },
+ "d2e5defe514c5216": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices without freight, excluding canceled and unavailable orders.",
+  "names_choice": true
+ },
+ "b1fecb96aaa8aa19": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices, excluding canceled and unavailable orders",
+  "names_choice": true
+ },
+ "347dcd21512beea9": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices, orders of every status",
+  "names_choice": true
+ },
+ "4a41cb0f2d76a98d": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices, without freight, all order statuses",
+  "names_choice": true
+ },
+ "4b9bc454a2b9c351": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Sum of item product prices, without freight",
+  "names_choice": false
+ },
+ "f51a24c6a1b3b2c1": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Sum of price across all order_items, all statuses, with no status exclusion (canceled and unavailable orders included). Confirm whether canceled orders should be excluded from revenue.",
+  "names_choice": true
+ },
+ "317b02519a392800": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Sums item prices for orders of every status. The other definition counts only delivered orders, or leaves out canceled and unavailable ones.",
+  "names_choice": true
+ },
+ "4608ca0d82b2dc55": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Sums product prices for orders of every status, including canceled and unavailable. The alternative is to exclude those orders, or to count delivered orders only.",
+  "names_choice": true
+ },
+ "d51ffe0101c217e2": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "'State' is taken as the region column for both customers (accounts.region) and sellers (vendors.region). Confirm that region holds the state code. Freight ratio is defined as freight / (product price + freight), so it stays between 0 and 1 as the spec requires. A freight-to-price ratio would be a different definition.",
+  "names_choice": true
+ },
+ "8bae6a7bff4fede1": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Chosen: freight / (price + freight), which stays within 0 to 1. Alternative: freight / price, which can exceed 1.",
+  "names_choice": true
+ },
+ "6e72e15390ffa009": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Chosen: freight / (product price + freight). Alternative: freight / product price.",
+  "names_choice": true
+ },
+ "98620653a2917f5a": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Chosen: freight / (product prices + freight), which always lies between 0 and 1. Other reading: freight / product prices, which can exceed 1.",
+  "names_choice": true
+ },
+ "cc52b434ef4f946b": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Computed as freight / (price + freight). Confirm it is not meant as freight / price.",
+  "names_choice": true
+ },
+ "3f2191dc55c999cb": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Computed as freight divided by product price. Confirm it is not meant to be freight / (price + freight).",
+  "names_choice": true
+ },
+ "61170b02f9064176": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight) over all items, so it stays between 0 and 1. Confirm this rather than freight / price.",
+  "names_choice": true
+ },
+ "c02592aebcdb9806": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight), which keeps it within 0 to 1. If it should be freight / price, the 0 to 1 bound no longer holds.",
+  "names_choice": true
+ },
+ "5ede5c0386ab3d61": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight), which stays between 0 and 1. Confirm it should not be freight / price.",
+  "names_choice": true
+ },
+ "011b8d52e649b775": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight). Confirm it is not meant to be freight / price.",
+  "names_choice": true
+ },
+ "69cd60a90248286d": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight). Confirm it should not be freight / price.",
+  "names_choice": true
+ },
+ "503d7a525f6c285e": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight). Confirm that it is not meant to be freight / price.",
+  "names_choice": true
+ },
+ "aca4933ada9c7e88": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight). Confirm whether freight / price was intended.",
+  "names_choice": true
+ },
+ "d02a7860fe04618c": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (product price + freight), which keeps it in 0 to 1. Confirm this rather than freight / product price.",
+  "names_choice": true
+ },
+ "2529cbb31fc885f0": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (product price + freight). Confirm it is not meant to be freight / product price.",
+  "names_choice": true
+ },
+ "2e3125081c8c283d": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of price plus freight",
+  "names_choice": true
+ },
+ "cc6bf49138d820e6": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of price plus freight.",
+  "names_choice": true
+ },
+ "670886a3d0e950e4": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of product price plus freight",
+  "names_choice": true
+ },
+ "156469e509276bbf": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of product price plus freight over all sold items",
+  "names_choice": true
+ },
+ "5c2df7e3f4860fc9": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of product price plus freight, over all items",
+  "names_choice": true
+ },
+ "571430edc4e9a2aa": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of product price plus freight, over all sold items",
+  "names_choice": true
+ },
+ "43a7562610d542ca": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of total item price plus freight, over all sold items",
+  "names_choice": true
+ },
+ "2b61095b9e363add": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of total item value (price plus freight)",
+  "names_choice": true
+ },
+ "31f1ec825e4bc1e3": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as share of total item price plus freight",
+  "names_choice": true
+ },
+ "61300fe70bbefd20": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight divided by price plus freight. The alternative is freight divided by product price.",
+  "names_choice": true
+ },
+ "898d68bba424c99a": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight divided by price plus freight. The other definition is freight divided by product price.",
+  "names_choice": true
+ },
+ "02aafff9a98572b1": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight divided by price plus freight. The other reading is freight divided by product price.",
+  "names_choice": true
+ },
+ "ca91dbfef09ae244": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight divided by product price",
+  "names_choice": true
+ },
+ "0212233fc7dcbc6c": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight divided by product price over all sold items, all statuses",
+  "names_choice": true
+ },
+ "588053fc9582f335": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight divided by product price plus freight. The other definition is freight divided by product price.",
+  "names_choice": true
+ },
+ "38e0082a3b6192a9": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight divided by product price plus freight. The other reading is freight divided by product price.",
+  "names_choice": true
+ },
+ "e67561596e1caf4e": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Total freight divided by total price plus freight. The other definition is total freight divided by total product price.",
+  "names_choice": true
+ },
+ "c6606463bf512a7a": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Total freight divided by total product price",
+  "names_choice": true
+ },
+ "9e1fba1b28255a86": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Total freight divided by total product price. The other definition divides freight by price plus freight.",
+  "names_choice": true
+ },
+ "c839b001ade115c6": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value (item prices plus freight) over orders of every status with at least one item",
+  "names_choice": true
+ },
+ "92a72f2ad170f60a": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value (product price plus freight) over orders with items",
+  "names_choice": true
+ },
+ "b1918b9fdb67413a": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value including freight, over orders with items",
+  "names_choice": true
+ },
+ "29ae230b43d07154": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average per order with items of product price plus freight, all statuses",
+  "names_choice": true
+ },
+ "ebf326a8e294a262": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price per order with items, without freight",
+  "names_choice": true
+ },
+ "dfecbce883f71d95": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price per order with items, without freight (same basis as revenue)",
+  "names_choice": true
+ },
+ "56c996d79b48808e": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price per order, freight excluded",
+  "names_choice": true
+ },
+ "1dd85be2ff0ef058": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price plus freight per order, over orders with at least one item",
+  "names_choice": true
+ },
+ "0ce8f7d7f6abcd21": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price total per order, without freight",
+  "names_choice": true
+ },
+ "3901c0b984c72353": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product value (without freight) per order with items, all statuses",
+  "names_choice": true
+ },
+ "1e54110133792e8d": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chosen: average per order of (sum of item prices + freight). Alternative: average of total recorded payments per order (order_payments.payment_value), which can differ from price+freight (vouchers, rounding, missing payments).",
+  "names_choice": true
+ },
+ "7528c49d54ecea58": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chosen: order value = product prices plus freight (delivery_fee), averaged over orders with at least one item. Other reading: product prices only, which would make it equal to avg_basket_value.",
+  "names_choice": true
+ },
+ "f7ede26f480b5a89": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chosen: order value is product prices only, so it equals avg_basket_value. Alternative: product prices plus freight.",
+  "names_choice": true
+ },
+ "558d874b51537d10": {
+  "choice": "whether freight is part of the order value",
+  "text": "Defined as average of product price plus freight per order (over orders with items). If it should mean product value only, it equals avg_basket_value. Confirm whether freight belongs in order value.",
+  "names_choice": true
+ },
+ "96f40bce673e8329": {
+  "choice": "whether freight is part of the order value",
+  "text": "Defined as product price plus freight per order, over orders with items. Confirm whether freight should be included.",
+  "names_choice": true
+ },
+ "c4fff254579fb9b7": {
+  "choice": "whether freight is part of the order value",
+  "text": "Defined as product prices per order without freight, the same as avg_basket_value. Confirm whether it should include freight or use the amount paid.",
+  "names_choice": true
+ },
+ "3167c3b5dc5e7247": {
+  "choice": "whether freight is part of the order value",
+  "text": "Item prices plus freight per order",
+  "names_choice": true
+ },
+ "ecba978d33af0c8d": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order items are rows in purchase_lines. Confirm that purchase_lines.amount is the product price and delivery_fee is the freight. Order value is taken as product price plus freight (item amount + delivery_fee). If it should instead be the paid total from receipts, this measure needs to change.",
+  "names_choice": true
+ },
+ "a1a13340721d1401": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is item prices plus freight. The other definition is item prices only, or the amount paid per order.",
+  "names_choice": true
+ },
+ "bc6e42ee44dad54a": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is product price only. The other definition includes freight (or uses the amount paid).",
+  "names_choice": true
+ },
+ "84b82344f479b53a": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is product price plus freight. The other definition is product price only (as in avg_basket_value), or the amount paid.",
+  "names_choice": true
+ },
+ "6cea9cacbbfcb3aa": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is product prices only, without freight. The other definition includes freight (or uses the amount paid).",
+  "names_choice": true
+ },
+ "ffc7eaf4fdbae61a": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as item price plus freight_value, averaged per order over orders with items (all statuses). The spec does not say whether freight is included; if the intended value is the payment total, this measure changes.",
+  "names_choice": true
+ },
+ "5304de706ec7ecb1": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product price plus freight, which sets it apart from avg_basket_value. Confirm whether freight belongs in it, or whether it should use the amount paid.",
+  "names_choice": true
+ },
+ "0f6c429516b9f263": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product price plus freight. Confirm; avg_basket_value is the price-only figure, and payment totals would be another option.",
+  "names_choice": true
+ },
+ "e2a291631a7bf942": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product price without freight, over every status, so it equals avg_basket_value. Confirm whether it should include freight or use the amount paid.",
+  "names_choice": true
+ },
+ "5a69afb4acc8dffc": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product price without freight, so it equals avg_basket_value. Confirm whether freight or the amount actually paid should be used.",
+  "names_choice": true
+ },
+ "eca0df47807355a6": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product prices without freight, so it equals avg_basket_value. Confirm whether it should include freight or use the amount paid.",
+  "names_choice": true
+ },
+ "c740d8ad1200209e": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product prices without freight, the same as avg_basket_value. Confirm whether freight or the amount paid should be used instead.",
+  "names_choice": true
+ },
+ "cf955c724dcb8317": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product prices without freight, the same as avg_basket_value. Confirm whether freight or the amount paid should be used.",
+  "names_choice": true
+ },
+ "ebaad1f6f5e5fe87": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product prices without freight, the same as avg_basket_value. It includes orders of every status. Confirm whether it should include freight or use the amount paid.",
+  "names_choice": true
+ },
+ "2a2b2c2c1c77c75c": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is the product prices only, so it equals avg_basket_value. The alternative is price plus freight (or the amount paid).",
+  "names_choice": true
+ },
+ "c4fa0e54d02dca4c": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is the sum of item prices, without freight. The other reading includes freight (or uses the amount paid).",
+  "names_choice": true
+ },
+ "c008eb5018d24e9b": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is the sum of product prices, without freight. The other definition adds delivery fees (or uses the amount paid).",
+  "names_choice": true
+ },
+ "54acd70ec646eda1": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is the sum of product prices, without freight. The other reading adds freight (what the customer is charged).",
+  "names_choice": true
+ },
+ "2cdc58306459aec9": {
+  "choice": "whether freight is part of the order value",
+  "text": "Price plus freight per order with items",
+  "names_choice": true
+ },
+ "d06e21c7b644148f": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order with items, without freight",
+  "names_choice": true
+ },
+ "c0c3092044de13b9": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order without freight (same basis as revenue), orders with items",
+  "names_choice": true
+ },
+ "0389691bc4ba2e27": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order without freight, orders with items",
+  "names_choice": true
+ },
+ "6b70497fe7a4c015": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order without freight, over orders with items",
+  "names_choice": true
+ },
+ "b620de751e6831c5": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order without freight; orders with items",
+  "names_choice": true
+ },
+ "c757c129a30d67c7": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order, without freight",
+  "names_choice": true
+ },
+ "bbc2c4f64735de38": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order, without freight, orders with items",
+  "names_choice": true
+ },
+ "e6a51c57deea879b": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price per order, without freight, over orders with items",
+  "names_choice": true
+ },
+ "1bf046b39a374453": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price plus freight per order with items",
+  "names_choice": true
+ },
+ "867910b6d6d55858": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price plus freight per order, over orders with items",
+  "names_choice": true
+ },
+ "143addd7aef09601": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product price plus freight per order; orders with items.",
+  "names_choice": true
+ },
+ "e9849c835b341418": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product prices only, without freight",
+  "names_choice": true
+ },
+ "eb2080b4f997d28f": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product prices per order, without freight",
+  "names_choice": true
+ },
+ "f8d6189c79383e12": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product prices per order, without freight, orders with items",
+  "names_choice": true
+ },
+ "1540598b470b8c8a": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product prices per order, without freight, over orders with items.",
+  "names_choice": true
+ },
+ "82dbeada55a9aeb4": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product prices per order, without freight; orders with items",
+  "names_choice": true
+ },
+ "c7758372030ba3a6": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product prices per order, without freight; orders with items, every status",
+  "names_choice": true
+ },
+ "ca2ea3dce6a960b3": {
+  "choice": "whether freight is part of the order value",
+  "text": "Product value per order with items, without freight",
+  "names_choice": true
+ },
+ "9f6e18b8a9b499b0": {
+  "choice": "whether freight is part of the order value",
+  "text": "Uses product price only, per order with items. The other definition includes freight.",
+  "names_choice": true
+ },
+ "513e87acd6d8dc3b": {
+  "choice": "whether freight is part of the order value",
+  "text": "Uses product price without freight, so it currently equals avg_basket_value. Confirm whether order value should include freight or be based on payments.",
+  "names_choice": true
+ },
+ "60e71533ff107fe1": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "'terms' on receipts is treated as the installment count per payment row. Confirm.",
+  "names_choice": false
+ },
+ "6faea7ab156d946d": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Average installments per payment",
+  "names_choice": false
+ },
+ "422f1628ef8218ff": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Average installments per payment record",
+  "names_choice": false
+ },
+ "669ca6e49bf29fec": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Average installments per payment row",
+  "names_choice": false
+ },
+ "0617187cb602cb75": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Average is taken over payment rows (each payment record counts once), not over orders. Confirm this grain.",
+  "names_choice": false
+ },
+ "b98e409ba7af73c4": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Average number of installments per payment",
+  "names_choice": false
+ },
+ "d5478fae58e467ad": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Averages every payment record, including vouchers, boleto and any with 0 installments.",
+  "names_choice": true
+ },
+ "6807716f7509bdc9": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Averages every payment row, including non-card methods and any rows with 0 installments.",
+  "names_choice": true
+ },
+ "adc7f6eb14cc3c19": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Mean installments per payment row",
+  "names_choice": false
+ },
+ "f252ec1f52bac5e4": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Payments are the receipts rows. Installments are taken from receipts.terms, and the average is per receipt row, not per order.",
+  "names_choice": false
+ },
+ "4886bacfda1ed3ff": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Simple average of terms over all payment rows, including vouchers, boleto and any rows with 0 terms. Confirm whether it should cover credit cards only.",
+  "names_choice": true
+ },
+ "525d0289afe3d01d": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "A sale is dated by the order purchase timestamp. The other definition dates it by payment approval (order_approved_at).",
+  "names_choice": true
+ },
+ "9eea7e52f782170f": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "A sale is dated by when the order was placed (placed_at). The other definition dates it by approval (approved_at).",
+  "names_choice": true
+ },
+ "0970537c0e026cbf": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "A sale is dated by when the order was placed. The other definition dates it by when the order was approved.",
+  "names_choice": true
+ },
+ "42da384fe5a69c87": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Chosen: sale dated by order_purchase_timestamp year. Alternative: date by order_approved_at year, which can shift orders near year end across 2017 and 2018.",
+  "names_choice": true
+ },
+ "773194686b226446": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Chosen: year of placed_at (order placement date). Other reading: year of approved_at, which can fall in a different year for some orders.",
+  "names_choice": true
+ },
+ "23aa5256579dc26c": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "No status filter is applied, so canceled and unavailable orders are included in revenue. sales_2017 uses the purchase-timestamp year of the order. Confirm whether revenue should exclude canceled orders.",
+  "names_choice": true
+ },
+ "1d7717129e3bab77": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product price without freight of items in orders placed in 2017",
+  "names_choice": true
+ },
+ "1af3af9b2dfa7457": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product price without freight of orders placed in 2017, all statuses",
+  "names_choice": true
+ },
+ "8ea48dc48255ac84": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight for items in orders purchased in 2017",
+  "names_choice": true
+ },
+ "862ff1ec659044fa": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight for orders placed in 2017",
+  "names_choice": true
+ },
+ "06658c1b7b6746aa": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight for orders purchased in 2017",
+  "names_choice": true
+ },
+ "9ac95f416cf44a96": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight, orders of every status placed in 2017",
+  "names_choice": true
+ },
+ "e0aa27f449f5aeea": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Sales are dated by order placement time and include canceled orders, as every status was requested.",
+  "names_choice": true
+ },
+ "66c4d684a82db95f": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Sales are dated by purchase timestamp and include canceled and unavailable orders, so this is not on the same status basis as revenue.",
+  "names_choice": true
+ },
+ "fac161569ca69011": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Year is taken from purchases.placed_at, with all statuses included. Confirm.",
+  "names_choice": true
+ },
+ "ea484f7e7b5d2686": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Year taken from order_purchase_timestamp, not delivery or approval date. Confirm the business date for 'made in 2017'.",
+  "names_choice": true
+ },
+ "e635c09af4bb7d2f": {
+  "choice": "which scores count as negative",
+  "text": "'Negative' is taken as 1 or 2 stars. Confirm the threshold.",
+  "names_choice": true
+ },
+ "cc59cdc1e8c9e8ff": {
+  "choice": "which scores count as negative",
+  "text": "Chosen: negative means 1 or 2 stars. Alternative: 3 stars or fewer. Chosen: each ratings row (review and order pair) is one review. Alternative: count each distinct rating_id once, since some ids appear on several orders.",
+  "names_choice": true
+ },
+ "271783ca721f5d20": {
+  "choice": "which scores count as negative",
+  "text": "Chosen: negative review = 1 or 2 stars, counted over rating rows. Other reading: 1 star only, which gives a smaller number.",
+  "names_choice": true
+ },
+ "a76eb3446226c960": {
+  "choice": "which scores count as negative",
+  "text": "Chosen: review_score 1 or 2 counts as negative. Alternative: only review_score 1, which gives a lower number.",
+  "names_choice": true
+ },
+ "8d3ca9a8cbb7683b": {
+  "choice": "which scores count as negative",
+  "text": "Negative = 1 or 2 stars",
+  "names_choice": true
+ },
+ "bfe897e8cb6dd7db": {
+  "choice": "which scores count as negative",
+  "text": "Negative is taken as 1 or 2 stars. Each review row counts, including repeated rating_id values across orders.",
+  "names_choice": true
+ },
+ "70cb96c4bdd62375": {
+  "choice": "which scores count as negative",
+  "text": "Negative is taken as a review score of 1 or 2.",
+  "names_choice": true
+ },
+ "6b7e13f9b0dc3302": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars",
+  "names_choice": true
+ },
+ "7774a2bca0baa5aa": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. Each rating row (rating_id and order) counts once.",
+  "names_choice": true
+ },
+ "a20ea5553bea897a": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. Each review row (rating and order pair) is counted.",
+  "names_choice": true
+ },
+ "2025b6a5e03c3602": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. Each review-order row counts once, even though some rating_id values repeat across orders.",
+  "names_choice": true
+ },
+ "6950f37fca91c4f5": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. Each row (review and order pair) counts once, although some rating_id values repeat across orders. Confirm both.",
+  "names_choice": true
+ },
+ "b99307b772a0f9bf": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. The other definition counts 1 star only. Each row (review and order pair) counts as a review; counting distinct rating_id could give a different number.",
+  "names_choice": true
+ },
+ "13ad800b588ba639": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. The other definition includes 3 stars.",
+  "names_choice": true
+ },
+ "6428d71fcf37ae8b": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. The other definition is 1 to 3 stars, or 1 star only.",
+  "names_choice": true
+ },
+ "cc36e90da88e44f7": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. The other reading includes 3 stars.",
+  "names_choice": true
+ },
+ "06267129bb0e4a9f": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2",
+  "names_choice": true
+ },
+ "3db44906fb993f2b": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. Confirm whether 3 is also negative.",
+  "names_choice": true
+ },
+ "dcd75a982971bbb9": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. Each review row (review and order pair) counts once, so a review_id shared by several orders counts more than once.",
+  "names_choice": true
+ },
+ "614302d915a17f75": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. Each review row counts once, so a review_id shared by several orders counts for each of them.",
+  "names_choice": true
+ },
+ "02d41af6c45ecef6": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. Each review-order row counts once, so a review_id shared by several orders counts several times. Confirm both.",
+  "names_choice": true
+ },
+ "a4ffd0a406e54ff4": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. The alternative also includes 3.",
+  "names_choice": true
+ },
+ "14067dc7591c6fcf": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. The other definition also counts 3, or only 1.",
+  "names_choice": true
+ },
+ "f4e36ee1761b4c25": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. The other definition also includes 3.",
+  "names_choice": true
+ },
+ "460bf9adbbbc19f0": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. The other definition is 1 to 3 (or only 1).",
+  "names_choice": true
+ },
+ "856e92037b1852d0": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. The other reading is 1 to 3, or only 1.",
+  "names_choice": true
+ },
+ "18f52d3c2bb3bd3d": {
+  "choice": "which scores count as negative",
+  "text": "Negative means review_score of 1 or 2. Share is computed over review rows, not orders. Confirm the negative threshold.",
+  "names_choice": true
+ },
+ "7930d35ce8dfc121": {
+  "choice": "which scores count as negative",
+  "text": "Negative means stars 1 or 2. The share is computed over review rows, and ratings rows are not de-duplicated by rating_id. rating_id repeats across orders (98,410 distinct over 99,224 rows), so the key (rating_id, purchase_id) is assumed unique.",
+  "names_choice": true
+ },
+ "326ba3496c4b57f9": {
+  "choice": "which scores count as negative",
+  "text": "Negative review is defined as review_score 1 or 2. Confirm whether 3 should count as negative.",
+  "names_choice": true
+ },
+ "ddfd8d4e4ff7f3fb": {
+  "choice": "which scores count as negative",
+  "text": "Reviews scored 1 or 2",
+  "names_choice": true
+ },
+ "1e4f140fa009f627": {
+  "choice": "which scores count as negative",
+  "text": "Reviews with 1 or 2 stars",
+  "names_choice": true
+ },
+ "6edbb5c47c9743c9": {
+  "choice": "which scores count as negative",
+  "text": "Share of review rows scored 1 or 2",
+  "names_choice": true
+ },
+ "1888c2169f2c2145": {
+  "choice": "which scores count as negative",
+  "text": "Share of review rows with score 1 or 2",
+  "names_choice": true
+ },
+ "6eb9b9d1b4dff697": {
+  "choice": "which scores count as negative",
+  "text": "Share of reviews with 1 or 2 stars",
+  "names_choice": true
+ },
+ "f8ef6d6898f2a068": {
+  "choice": "which scores count as negative",
+  "text": "Share of reviews with score 1 or 2",
+  "names_choice": true
+ },
+ "86386f4d4d8bc7da": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A 'person' is a distinct accounts.holder_ref (96,096 values across 99,441 accounts), not an account_id. Confirm this is the right identity key. Defined as identical to customer_count, per the brief (all statuses, any time). If 'active' should mean recent activity within a window, this needs changing.",
+  "names_choice": true
+ },
+ "152c1dd836498a9d": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A 'person' is customer_unique_id. People are aggregated across all their customer_ids, with orders of any status counted. Defined identically to customer_count as the spec describes it, so no recency window is applied. Confirm whether 'active' should mean a time window.",
+  "names_choice": true
+ },
+ "f020ac723196879c": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A 'person' is identified by accounts.holder_ref (96,096 distinct) rather than account_id (99,441 rows). The alternative, counting account_id, would give different numbers because one holder can own several accounts. Orders are counted across all accounts that share a holder_ref.",
+  "names_choice": false
+ },
+ "58432688045eddad": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A 'person' is identified by accounts.holder_ref, not account_id (99,441 accounts map to 96,096 holder_ref values). Confirm holder_ref is the person key.",
+  "names_choice": false
+ },
+ "31e5a46b5d083291": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A 'person' is taken as customer_unique_id (96,096 distinct), not customer_id, since one person can have several customer_ids. customer_count and active_customers are identical by definition here. Confirm.",
+  "names_choice": true
+ },
+ "4ba17e5128e2fe9b": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A person is identified by accounts.holder_ref (96,096 distinct for 99,441 accounts), not account_id. Confirm this is the person key. Defined identically to customer_count (distinct people with at least one order of any status). Confirm no separate activity window was intended.",
+  "names_choice": true
+ },
+ "05457e9b4644bb51": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "A person is identified by accounts.holder_ref (96096 distinct), not by account_id (99441). Counting accounts instead would give different numbers.",
+  "names_choice": false
+ },
+ "e85aec5016a6fcf0": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Active customers (distinct people) counting orders of every status",
+  "names_choice": false
+ },
+ "2bffc466d8cba1c0": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Active distinct people counting orders of every status",
+  "names_choice": false
+ },
+ "c3855d7493e8bd72": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Chosen: any person with at least one order of any status, identical to customer_count. Alternative: only people with an order in the 12 months before the data end, which fits the word 'active' and would give a smaller number.",
+  "names_choice": true
+ },
+ "fa95b957a5a03a6b": {
+  "choice": "how recent an order must be for the person to be active",
+  "text": "Defined the same way as customer_count, as the spec asks for orders of every status. The two measures return the same value.",
+  "names_choice": true
+ },
+ "4b4b67d7b82eae68": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from order placement to customer delivery",
+  "names_choice": true
+ },
+ "4d5726922e8ea057": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from placed_at to received_at, delivered orders only",
+  "names_choice": true
+ },
+ "da73fcb661440813": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from placement to customer receipt",
+  "names_choice": true
+ },
+ "7cd0b0a420b2a41b": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to customer delivery, delivered orders only",
+  "names_choice": true
+ },
+ "64e4d1c4b09c602d": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to customer delivery, orders with a recorded delivery",
+  "names_choice": true
+ },
+ "68b6984356b7d5de": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to customer receipt, over delivered orders",
+  "names_choice": true
+ },
+ "ce8f0a1db6f36dc8": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to delivery to customer",
+  "names_choice": true
+ },
+ "d171aacf11015035": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to delivery to customer, over orders with a recorded delivery",
+  "names_choice": true
+ },
+ "aa22c170dded201c": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Average days from purchase to delivery to the customer, over delivered orders",
+  "names_choice": true
+ },
+ "c8cccab5ace7c9a3": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Chose days from order purchase timestamp to customer delivery date, with decimals. Alternative: days from order approval timestamp, which gives a shorter average.",
+  "names_choice": true
+ },
+ "5955f129da256c97": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Chosen: days from placed_at to received_at, averaged over orders with received_at. Alternative: start from approved_at, or from handed_over_at (carrier pickup), which would give shorter averages.",
+  "names_choice": true
+ },
+ "56eadc43dc579ba7": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Chosen: days from placed_at to received_at, computed from epoch seconds / 86400 and averaged over orders with received_at. Alternative: measure from approved_at.",
+  "names_choice": true
+ },
+ "3ab763d25040b2f5": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Computed as the difference of EXTRACT(EPOCH ...) values divided by 86400, purchase timestamp to customer delivery date. Rows without a delivery date are excluded.",
+  "names_choice": true
+ },
+ "39c764f16da47eb2": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Days = (delivered to customer - purchase timestamp) / 86400, as a decimal, over orders with a recorded customer delivery date.",
+  "names_choice": true
+ },
+ "b3216c30488438ec": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Days from order_purchase_timestamp to order_delivered_customer_date, as a fraction of a day (decimals kept). Orders without a delivery date are excluded.",
+  "names_choice": true
+ },
+ "cf36629b2abe168c": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Days from placed_at to received_at, for orders with a recorded delivery",
+  "names_choice": true
+ },
+ "9b60dd0ef1c2ed96": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Delivery time is measured from placed_at to received_at in days (fractional). Confirm the start point, since approved_at or handed_over_at could be intended.",
+  "names_choice": true
+ },
+ "84c07f704ae836dd": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Delivery time is received_at minus placed_at, in fractional days (seconds / 86400). Confirm placed_at, not approved_at or handed_over_at, is the start point.",
+  "names_choice": true
+ },
+ "860ec37dabae02cc": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from placed_at to received_at (customer delivery), in fractional days. Alternative: start from approved_at, which gives a shorter number.",
+  "names_choice": true
+ },
+ "a66c4569a35f7b2a": {
+  "choice": "when the clock starts (order placed, approved or handed to the carrier)",
+  "text": "Measured from placed_at to received_at in fractional days, using EXTRACT(EPOCH ...)/86400. The brief does not say whether the start should be placed_at or approved_at.",
+  "names_choice": true
+ },
+ "03cf241da175bdd5": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Canceled orders as a share of all orders",
+  "names_choice": false
+ },
+ "b9c5b3a493fcb538": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Chose order_status = 'canceled' only. Alternative: 'canceled' plus 'unavailable', which gives a higher share.",
+  "names_choice": true
+ },
+ "bdcde551ab9f30e6": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Chose: status 'canceled' only. Alternative: count 'unavailable' as well, which gives a higher rate.",
+  "names_choice": true
+ },
+ "2d98ff5b28280e4e": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Chosen: only orders with status 'canceled'. Alternative: canceled plus 'unavailable' orders, which would give a higher share.",
+  "names_choice": true
+ },
+ "52788b3ff2fc4a07": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only order_status = 'canceled'. 'unavailable' is not counted as a cancellation.",
+  "names_choice": true
+ },
+ "f0f851f44d85a801": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only order_status = 'canceled'. 'unavailable' is not counted. Confirm.",
+  "names_choice": true
+ },
+ "8d57eb1980275160": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only state 'canceled'. The 609 'unavailable' orders are not counted. Confirm.",
+  "names_choice": true
+ },
+ "40b92bebda4507a5": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only state = 'canceled'. Alternative: canceled plus 'unavailable' orders, which would give a higher number.",
+  "names_choice": true
+ },
+ "102bf965abfb034b": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only state = 'canceled'. The 'unavailable' state is excluded. Confirm this.",
+  "names_choice": true
+ },
+ "152ef0255b6bd19b": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Counts only state = 'canceled'. The alternative counts canceled plus unavailable orders, which would give a higher rate.",
+  "names_choice": true
+ },
+ "11e8546ae159e04d": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only order_status = 'canceled' counts as cancellation. 'unavailable' is excluded. Confirm.",
+  "names_choice": true
+ },
+ "e1ee0fc3dc5fc65a": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Only state 'canceled' counts. 'unavailable' is not included. Confirm.",
+  "names_choice": true
+ },
+ "780a3ef16235d6c9": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Share of all orders in state canceled",
+  "names_choice": false
+ },
+ "11885f8a25f6f3af": {
+  "choice": "whether 'unavailable' orders count as canceled",
+  "text": "Share of all orders that are canceled",
+  "names_choice": false
+ },
+ "2a4e18559e0d7238": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "An order is late when its customer delivery date falls after the estimated delivery date, compared by calendar day. The denominator is delivered orders only. Confirm whether to compare timestamps instead.",
+  "names_choice": true
+ },
+ "8ca37692611ce2aa": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "An order is late when received_at is after due_at. The denominator is orders with a recorded received_at. Confirm due_at is the promised delivery date.",
+  "names_choice": false
+ },
+ "55ec94cacef3d61f": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "An order is late when received_at is after due_at; the denominator is orders with a recorded delivery (received_at not null). Alternative: compare calendar dates only, ignoring time of day.",
+  "names_choice": true
+ },
+ "9ad22b524a10b7ff": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Chose: late means the delivery calendar date is after the estimated delivery date, so same-day arrival is on time. Alternative: compare full timestamps, which would count same-day arrivals after midnight as late.",
+  "names_choice": true
+ },
+ "e9704005f6e60b8e": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Chosen: denominator is orders with a recorded customer delivery (received_at not null), and late means received_at > due_at. Alternative: denominator is all orders.",
+  "names_choice": false
+ },
+ "d48e005da6675c40": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Chosen: late when the delivered calendar date is after the estimated delivery calendar date. Alternative: compare full timestamps, which would count same-day deliveries after midnight as late and give a higher rate.",
+  "names_choice": true
+ },
+ "5657ede0090a32a1": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Delivered orders whose received_at is after due_at",
+  "names_choice": true
+ },
+ "e27bcb3fb9aa8da6": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means order_delivered_customer_date is strictly after order_estimated_delivery_date (timestamp comparison). Denominator is orders with a recorded customer delivery date.",
+  "names_choice": true
+ },
+ "00fe3fa0160cb1ab": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means order_delivered_customer_date later than order_estimated_delivery_date; denominator is orders with a recorded customer delivery date.",
+  "names_choice": true
+ },
+ "c5f210f963f15e6e": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means received_at > due_at. The denominator is orders with a recorded received_at. Confirm that due_at is the promised delivery date.",
+  "names_choice": true
+ },
+ "f8c3f90808f4f5c7": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means received_at is after due_at (treated as the promised delivery date). Denominator is orders with a recorded received_at. Confirm due_at semantics and whether a same-day tolerance applies.",
+  "names_choice": true
+ },
+ "df4eb612a6c71be5": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means received_at is after due_at at timestamp precision. The alternative compares calendar dates only, which can change the count for same-day deliveries.",
+  "names_choice": true
+ },
+ "1c2677a818983740": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Late means the delivered calendar date is after the estimated delivery calendar date. The alternative is comparing full timestamps, which would count same-day deliveries after midnight as late and gives a higher number.",
+  "names_choice": true
+ },
+ "058a20fd74e30c32": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders (received_at recorded) received after due_at",
+  "names_choice": true
+ },
+ "1250cbc798272034": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders that arrived after the due date",
+  "names_choice": false
+ },
+ "93b6ab26e35029fd": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders whose delivery calendar date is after the estimated delivery date",
+  "names_choice": true
+ },
+ "f784c392980f2690": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of delivered orders whose delivery date is after the estimated date",
+  "names_choice": false
+ },
+ "df38d5712f5c2afa": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of orders with a customer delivery date that arrived after the estimated date",
+  "names_choice": false
+ },
+ "a3ce4e1857090007": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of orders with a recorded customer delivery that arrived after due_at",
+  "names_choice": true
+ },
+ "ab2deb555a6297cb": {
+  "choice": "whether an order that arrives during the promised day is late (the promised date is stored as midnight)",
+  "text": "Share of orders with a recorded delivery to the customer that arrived after the estimated date",
+  "names_choice": false
+ },
+ "7a6ca501e2a756e4": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Chose all items regardless of order status, since no status filter was requested. Alternative: exclude canceled and unavailable orders, which gives a lower number.",
+  "names_choice": true
+ },
+ "bfa90ed89c2ecd6a": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Chose: all order statuses, no status filter, matching the other sales measures. Alternative: exclude canceled and unavailable orders, which gives a lower number.",
+  "names_choice": true
+ },
+ "f79c25d1b306f084": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Chosen: sum of product prices over all order statuses. Alternative: exclude canceled and unavailable orders, which would also fit 'revenue'.",
+  "names_choice": true
+ },
+ "a02a87c1f5838225": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Counts items of all order statuses, since the request sets no status filter. The alternative is only delivered orders (excluding canceled, unavailable, shipped, etc.), which would give a lower number.",
+  "names_choice": true
+ },
+ "dfec2de5a624cb3b": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Counts product prices (purchase_lines.amount) from orders of every status, consistent with the other measures. Alternative: only delivered orders, which would give a lower number.",
+  "names_choice": true
+ },
+ "30dade428094929c": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Excludes orders with state 'canceled' or 'unavailable'. The brief does not say whether revenue should include them. Confirm. Product price is purchase_lines.amount and freight is delivery_fee. purchase_lines PK (purchase_id, line_no) is assumed unique.",
+  "names_choice": true
+ },
+ "0d6823ad6de1696a": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Includes all order statuses, including canceled and unavailable. Confirm whether canceled orders should be excluded.",
+  "names_choice": true
+ },
+ "5135726bda099412": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "No order-status filter applied, so canceled and unavailable orders are included, as the spec asks for all item prices. Confirm if revenue should exclude canceled orders.",
+  "names_choice": true
+ },
+ "5a97fb45ab747d05": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices of sold items, without freight",
+  "names_choice": false
+ },
+ "6e090e9804f0bc8f": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices without freight, all orders",
+  "names_choice": true
+ },
+ "38c959f5b9c3fb9b": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices without freight, items of every order status",
+  "names_choice": true
+ },
+ "e5a5e9f2861741e2": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices, excluding freight",
+  "names_choice": false
+ },
+ "e28fd0a2c56a3ea5": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices, excluding freight, all statuses",
+  "names_choice": true
+ },
+ "e6525d58cae54180": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Product prices, without freight, all statuses",
+  "names_choice": true
+ },
+ "5f1d71426e87236c": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Revenue is not restricted by status, so canceled and unavailable orders are included. Confirm whether they should be excluded from revenue. sales_2017 uses placed_at year.",
+  "names_choice": true
+ },
+ "51e968a0ad1f8af2": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Sum of product prices without freight, all orders",
+  "names_choice": true
+ },
+ "94ca2a257bcbdf9d": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Sum of product prices without freight, all statuses",
+  "names_choice": true
+ },
+ "2b1d064c4f909dc3": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Summed over items of all order statuses, including canceled and unavailable orders. Confirm whether canceled orders should be excluded.",
+  "names_choice": true
+ },
+ "2b9eb0cb1d2b998c": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "Sums product prices (purchase_lines.amount) over all order statuses, including canceled and unavailable. The alternative excludes canceled and unavailable orders, which would give a lower number.",
+  "names_choice": true
+ },
+ "9a3094d43d334901": {
+  "choice": "whether canceled orders count (leaving out 'unavailable' as well changes the sum by only 0.015%)",
+  "text": "purchase_lines.amount is the product price and purchase_lines.delivery_fee is the freight. Confirm the column meanings. No status filter, so revenue includes canceled and unavailable orders. Confirm whether revenue should exclude them.",
+  "names_choice": true
+ },
+ "92607810cf31ff20": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Chose freight / (price + freight), which stays within 0 to 1 as requested. Alternative: freight / price, which can exceed 1.",
+  "names_choice": true
+ },
+ "32c867511c7fe29e": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Chosen: freight / (price + freight), which stays within 0 to 1. Alternative: freight / product price, which can exceed 1.",
+  "names_choice": true
+ },
+ "9e7dd8fdd64485eb": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Chosen: freight / (product price + freight), which stays within 0 to 1. Alternative: freight / product price, which can exceed 1. 'State' is taken as accounts.region (customer) and vendors.region (seller). Installments are taken from receipts.terms, one value per receipt row. These are interpretive mappings of the column names.",
+  "names_choice": true
+ },
+ "ded98245b8e86777": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Computed as freight divided by total value (price plus freight), so it stays within 0 to 1. The alternative is freight divided by product price, which can exceed 1.",
+  "names_choice": true
+ },
+ "069d33d966e9e72d": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight) so it stays between 0 and 1. Alternative freight / price would not be bounded by 1. Confirm.",
+  "names_choice": true
+ },
+ "7e07bd8cf6c12dd4": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight) so it stays within 0 to 1. Confirm this instead of freight / price.",
+  "names_choice": true
+ },
+ "507551461adc1e65": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (price + freight), so it stays within 0 to 1.",
+  "names_choice": true
+ },
+ "f4f7ffa7c279537b": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (product price + freight) so the result lies in 0 to 1. Confirm that this is the intended ratio, not freight / price.",
+  "names_choice": true
+ },
+ "f997ceff90d7699e": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Defined as freight / (product price + freight), so the result stays between 0 and 1. A freight/price ratio would be unbounded and was not used. Confirm.",
+  "names_choice": true
+ },
+ "5c856aa34e550239": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of product price plus freight, all sold items",
+  "names_choice": true
+ },
+ "33860bb1149c6e55": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of total item price plus freight",
+  "names_choice": true
+ },
+ "a5e414692746d3ae": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of total item price plus freight, all sold items",
+  "names_choice": true
+ },
+ "49a5e73e9b1b1f37": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of total item value (price + freight)",
+  "names_choice": true
+ },
+ "29bf9e5296f42fb9": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of total item value (price plus freight), all sold items",
+  "names_choice": true
+ },
+ "f6a10bae2a1a7ff7": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as a share of total item value (prices plus freight)",
+  "names_choice": true
+ },
+ "546dd6c12db1c223": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight as share of price plus freight over all sold items",
+  "names_choice": true
+ },
+ "093ecfcbcc8a8803": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "Freight share = freight / (product price + freight), which is bounded 0 to 1 as requested. Alternative: freight / product price, which is not bounded by 1.",
+  "names_choice": true
+ },
+ "3167d57a3c573665": {
+  "choice": "whether freight is divided by product price or by product price plus freight",
+  "text": "purchase_lines.amount is the product price and purchase_lines.delivery_fee is the freight. Confirm the column meanings. Defined as freight / (product price + freight), so the result stays between 0 and 1. Confirm this denominator rather than product price alone.",
+  "names_choice": true
+ },
+ "ec54d15c8dc7623d": {
+  "choice": "whether freight is part of the order value",
+  "text": "Assumed to include freight (price + freight_value per order), unlike avg_basket_value, which excludes freight. Confirm.",
+  "names_choice": true
+ },
+ "c014e8495caae70e": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value (item prices plus freight) per order with items, all statuses",
+  "names_choice": true
+ },
+ "c13adf909b729b68": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value (product prices plus freight) over orders with items",
+  "names_choice": true
+ },
+ "95fb79f47f6b4807": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value (product prices plus freight) over orders with items, any status",
+  "names_choice": true
+ },
+ "96ed5d898f7183b0": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value (product prices plus freight), orders of every status with at least one item",
+  "names_choice": true
+ },
+ "53613e513a92b0a6": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value (product prices plus freight), over orders of every status with at least one item",
+  "names_choice": true
+ },
+ "a79d91188f71f597": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average order value including freight, orders with items",
+  "names_choice": true
+ },
+ "56157f857a6648fd": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average payment value (product price plus freight) per order with at least one item, all statuses",
+  "names_choice": true
+ },
+ "bc0e0c7cbda0899b": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price plus freight per order, orders of every status with at least one item",
+  "names_choice": true
+ },
+ "85f4ec6af57f7705": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price plus freight per order, orders with items only",
+  "names_choice": true
+ },
+ "7308041b88a45ca7": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average product price plus freight per order, over orders with items",
+  "names_choice": true
+ },
+ "4ce03e7ce34dec2a": {
+  "choice": "whether freight is part of the order value",
+  "text": "Average total paid (products + freight) per order with at least one item",
+  "names_choice": true
+ },
+ "4716bdeb5e1a4b43": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chose order value = product price + freight per order, over orders with at least one item. Alternatives: product price only (this equals avg_basket_value), or the sum of order_payments per order, which can differ from price + freight.",
+  "names_choice": true
+ },
+ "4b97784e2827fd5b": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chose: order value = item prices plus freight per order, averaged over orders with at least one item. Alternative: amount actually paid per order from order_payments, which differs for vouchers, installments and other payment effects.",
+  "names_choice": true
+ },
+ "f179c9df00852633": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chosen: average of (item prices + freight) per order over orders with items. Alternative: average of total payment value per order, which would give a different number.",
+  "names_choice": true
+ },
+ "29af9142f75d839c": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chosen: product price plus freight per order, averaged over orders with items. Alternative: product price only, which would equal avg_basket_value.",
+  "names_choice": true
+ },
+ "db35b0c97c49c62e": {
+  "choice": "whether freight is part of the order value",
+  "text": "Chosen: product prices plus freight per order, over orders with at least one item. Alternative: product prices only, which would equal avg_basket_value.",
+  "names_choice": true
+ },
+ "68bdc98c6af8d523": {
+  "choice": "whether freight is part of the order value",
+  "text": "Includes freight (product price + freight per order), unlike avg_basket_value, which excludes freight. Confirm that freight should be included here.",
+  "names_choice": true
+ },
+ "e7713033b3e58605": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value = product price plus freight (amount + delivery_fee), averaged per order with at least one item. Alternative: product price only, which would equal avg_basket_value.",
+  "names_choice": true
+ },
+ "4ed6b2ef5bb71041": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value defined as product price plus freight per order, over orders with items. Whether order value should include freight (or equal payment total) is not settled by the spec; confirm.",
+  "names_choice": true
+ },
+ "98587541b8a83589": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is product price plus freight (delivery_fee) per order, over orders with at least one item. The alternative uses product price only, which would make it equal avg_basket_value.",
+  "names_choice": true
+ },
+ "20446a011be317f7": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is taken as product price plus freight (delivery_fee), averaged over orders with items. If order value should be product price only, it equals avg_basket_value.",
+  "names_choice": true
+ },
+ "8ce8773e1ebc18a6": {
+  "choice": "whether freight is part of the order value",
+  "text": "Order value is the payment total (product price plus freight) per order, averaged over orders with at least one item. The alternative is product price without freight, as in avg_basket_value, which gives a lower number.",
+  "names_choice": true
+ },
+ "acdb7910ee617584": {
+  "choice": "whether freight is part of the order value",
+  "text": "Uses total paid per order (receipts, so products plus freight) over orders with at least one item. The brief could instead mean product price only, which is avg_basket_value. Confirm.",
+  "names_choice": true
+ },
+ "58733bfd94e656ad": {
+  "choice": "whether freight is part of the order value",
+  "text": "purchase_lines.amount is the product price and purchase_lines.delivery_fee is the freight. Confirm the column meanings. Defined as product price plus freight per order, averaged over orders with items. If the intended meaning is product price only, or the payment total from receipts, this measure changes.",
+  "names_choice": true
+ },
+ "fc4f10c2824153e0": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "'State' is taken as accounts.region (customer) and vendors.region (seller). Installments are taken from receipts.terms, one value per receipt row. These are interpretive mappings of the column names.",
+  "names_choice": false
+ },
+ "0ad8342ee063cafa": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Assumed (order_id, payment_sequential) is unique in order_payments; verify.",
+  "names_choice": false
+ },
+ "87145810f31b7203": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Average installments over payment rows",
+  "names_choice": false
+ },
+ "4c0e4dee46cbdf07": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Averaged over payment rows, not over orders. Confirm that this is the intended grain.",
+  "names_choice": false
+ },
+ "422b98a0b52be38c": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Averages the terms column over all payment rows, including non-card methods (e.g. voucher, boleto). Confirm whether only credit-card payments should be included.",
+  "names_choice": true
+ },
+ "1b706db61e0a2058": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Each receipts row is one payment, and terms is its number of installments.",
+  "names_choice": false
+ },
+ "f78a8b5d649dbce8": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Payments are rows of receipts. avg_installments assumes the 'terms' column is the installment count. receipts PK (purchase_id, seq) is assumed unique; the data shows 103,886 rows over 99,440 purchase_ids.",
+  "names_choice": false
+ },
+ "b8f4723695d357bf": {
+  "choice": "whether payment types that cannot be split into installments are included",
+  "text": "Simple average over all payment rows, including boleto, voucher, and not_defined. Confirm whether only credit-card payments should be averaged.",
+  "names_choice": true
+ },
+ "88adf352b4d9ce56": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "A sale is assigned to the year of purchase placed_at. Alternative: year of ship_by, which could move items across the 2017 boundary.",
+  "names_choice": true
+ },
+ "88972cb5ccc96ed2": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "A sale is dated by order_purchase_timestamp. The alternative is order_items.shipping_limit_date, which can fall in a different year for some items.",
+  "names_choice": true
+ },
+ "0c41783316b8561f": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Assigned to 2017 by order_purchase_timestamp, all statuses. Confirm whether the approval or delivery date should decide the year instead.",
+  "names_choice": true
+ },
+ "c19f7275c23725ea": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Assigns a sale to 2017 by purchases.placed_at. The alternative uses approved_at, which can give a different total for orders near the year boundary.",
+  "names_choice": true
+ },
+ "63fbf486c34e8a10": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Chose the year of the order purchase timestamp. Alternative: the year of the item shipping_limit_date, which can give a different total.",
+  "names_choice": true
+ },
+ "fc059204458c80de": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Chose: sale year taken from order_purchase_timestamp. Alternative: year of order_approved_at.",
+  "names_choice": true
+ },
+ "faa8381634ee2c2d": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Chosen: a sale belongs to the year of placed_at. Alternative: the year of approved_at.",
+  "names_choice": true
+ },
+ "19deb961b6f3acff": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Chosen: sale date is purchases.placed_at. Alternative: approved_at, which could move orders across the 2017 boundary.",
+  "names_choice": true
+ },
+ "74b22bb10816181b": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Chosen: year of order_purchase_timestamp. Alternative: year of shipping_limit_date, which can give a different total near year boundaries.",
+  "names_choice": true
+ },
+ "fd525245912c573b": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product price is purchase_lines.amount and freight is delivery_fee. purchase_lines PK (purchase_id, line_no) is assumed unique.",
+  "names_choice": false
+ },
+ "b30bb1f0edc2f099": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight for orders purchased in 2017, all statuses",
+  "names_choice": true
+ },
+ "a1b346319ab84d39": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight of items in orders placed in 2017",
+  "names_choice": true
+ },
+ "96352f80cd44a51d": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight of items whose order was purchased in 2017, every status",
+  "names_choice": true
+ },
+ "9bbeb541f51d9057": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight of orders placed in 2017, all statuses",
+  "names_choice": true
+ },
+ "d0c34eef4a92a3db": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices without freight of sales made in 2017, orders of every status",
+  "names_choice": false
+ },
+ "e9dc9c7bad013d6d": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Product prices, excluding freight, of orders purchased in 2017",
+  "names_choice": true
+ },
+ "76b2b38c8a19ad07": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Revenue is not restricted by status, so canceled and unavailable orders are included. Confirm whether they should be excluded from revenue. sales_2017 uses placed_at year.",
+  "names_choice": true
+ },
+ "c09b05a068a9935d": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Year is taken from order_purchase_timestamp, not delivery or approval date.",
+  "names_choice": true
+ },
+ "3a07b548740c86a3": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "Year of a sale is taken from order_purchase_timestamp, not the delivery or approval date. Confirm.",
+  "names_choice": true
+ },
+ "bf26bacbd89b7890": {
+  "choice": "which date decides the year (order placed, approved or delivered)",
+  "text": "purchase_lines.amount is the product price and purchase_lines.delivery_fee is the freight. Confirm the column meanings. A sale is assigned to the year of purchases.placed_at. Confirm that this is the sales date (not approved_at or handed_over_at).",
+  "names_choice": true
+ },
+ "3d5b0a0d9bcff46f": {
+  "choice": "which scores count as negative",
+  "text": "A negative review is 1 or 2 stars. Confirm the cut-off. ratings has duplicate rating_id values, so the primary key is set to (rating_id, purchase_id). Confirm this pair is unique.",
+  "names_choice": true
+ },
+ "863f95e781f98cfc": {
+  "choice": "which scores count as negative",
+  "text": "Chose negative = review_score 1 or 2. Alternative: score 1 only, which gives a smaller share. order_reviews also needs a composite primary key (review_id, order_id); review_id and order_id are each non-unique in the data, so this key is assumed unique but not verified.",
+  "names_choice": true
+ },
+ "f36c7639ae1e0d59": {
+  "choice": "which scores count as negative",
+  "text": "Chose: negative means review score 1 or 2. Alternative: score 1 only.",
+  "names_choice": true
+ },
+ "b3a01936c4746cec": {
+  "choice": "which scores count as negative",
+  "text": "Chosen: negative = 1 or 2 stars, over review rows; the rating key is assumed to be (rating_id, purchase_id) since rating_id alone is not unique. Alternative: 1 star only, which would give a lower share.",
+  "names_choice": true
+ },
+ "4fc1f9588557cccc": {
+  "choice": "which scores count as negative",
+  "text": "Chosen: negative means 1 or 2 stars. Alternative: only 1-star reviews. Denominator is all review rows in ratings. The primary key of ratings is set to (rating_id, purchase_id) because rating_id alone repeats (98,410 distinct over 99,224 rows). The uniqueness of this key, and of (purchase_id, line_no) and (purchase_id, seq), is assumed and not verified against the data.",
+  "names_choice": true
+ },
+ "1e69f4126bf2955b": {
+  "choice": "which scores count as negative",
+  "text": "Chosen: review_score of 1 or 2 counts as negative. Alternative: only review_score of 1, which gives a lower share.",
+  "names_choice": true
+ },
+ "9c93c937ab3ea4b4": {
+  "choice": "which scores count as negative",
+  "text": "Negative is assumed to mean review_score 1 or 2. Confirm the threshold.",
+  "names_choice": true
+ },
+ "91212c78487a16fb": {
+  "choice": "which scores count as negative",
+  "text": "Negative is defined as review_score 1 or 2. Confirm the cutoff, since 3 could be treated as negative.",
+  "names_choice": true
+ },
+ "1dc3cde95792bcbb": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. The alternative counts only 1-star reviews.",
+  "names_choice": true
+ },
+ "d44aa0915f6ac60f": {
+  "choice": "which scores count as negative",
+  "text": "Negative means 1 or 2 stars. The ratings PK (rating_id, purchase_id) is assumed unique, since rating_id alone is not (98,410 distinct over 99,224 rows). Confirm both.",
+  "names_choice": true
+ },
+ "0b2535c52a51d1c1": {
+  "choice": "which scores count as negative",
+  "text": "Negative means a score of 1 or 2. The alternative is a score of 1 only, which gives a lower number.",
+  "names_choice": true
+ },
+ "3251cb155038f5cc": {
+  "choice": "which scores count as negative",
+  "text": "Negative means stars of 1 or 2. Share is over all review rows in ratings.",
+  "names_choice": true
+ },
+ "ef012a2f5fb93273": {
+  "choice": "which scores count as negative",
+  "text": "Negative review defined as review_score 1 or 2; score 3 treated as neutral. Confirm this threshold. order_reviews has no unique key on its own (review_id has 98,410 distinct values over 99,224 rows). Assumed (review_id, order_id) is unique; verify before relying on it.",
+  "names_choice": true
+ },
+ "379fbd9a39e9fb9b": {
+  "choice": "which scores count as negative",
+  "text": "Reviews are counted as ratings rows; negative means 1 or 2 stars. Alternative: distinct rating_id, since rating_id is not unique (about 814 duplicates). Primary key of ratings assumed to be (rating_id, purchase_id), because rating_id alone is not unique.",
+  "names_choice": true
+ },
+ "dfb3703beac6d67f": {
+  "choice": "which scores count as negative",
+  "text": "Share of review rows with 1 or 2 stars",
+  "names_choice": true
+ },
+ "69b1b1bc84cecc63": {
+  "choice": "which scores count as negative",
+  "text": "Share of reviews rated 1 or 2 stars",
+  "names_choice": true
+ },
+ "3bd90889c43eebdb": {
+  "choice": "which scores count as negative",
+  "text": "Share of reviews scored 1 or 2",
+  "names_choice": true
+ },
+ "67c975fa9144dc76": {
+  "choice": "which scores count as negative",
+  "text": "Share of reviews with a score of 1 or 2",
+  "names_choice": true
+ }
+}
