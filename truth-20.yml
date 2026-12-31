@@ -1,4 +1,5 @@
-# 20 definitions for the main test. truth.yml (the 5-definition pilot) stays as it was.
+# 20 definitions for the main test. Locked before any model was run on them (git tag truth-20-locked).
+# truth.yml (the 5-definition pilot) stays as it was.
 #
 # decidable: data   the question and the data leave one right answer.
 #   answer  SQL for the right number
