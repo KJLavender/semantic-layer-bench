@@ -1,7 +1,8 @@
 import duckdb
 import pytest
 
-from bench.data import DB
+from bench.data import DB, REPORTS
+from bench.generate import assemble
 from bench.score20 import alone, avoid_wren_bug, warnings, warns
 from bench.wren import engine, write_project
 
@@ -48,3 +49,27 @@ def test_alone_keeps_only_what_the_measure_needs():
     small = alone(mdl, "good")
     assert [c["name"] for c in small["models"][0]["columns"]] == ["x", "a", "b"]
     assert [m["name"] for m in small["cubes"][0]["measures"]] == ["good"]
+
+
+def test_integer_division_is_replaced_by_an_equal_expression(tmp_path):
+    if not REPORTS.exists():
+        pytest.skip("run `python -m bench.data_faers` first")
+    sql = "SELECT caseid, (MIN(init_fda_dt) // 10000) // 10 AS y FROM reports.main.demo GROUP BY caseid"
+    with duckdb.connect() as con:
+        con.execute(f"attach '{REPORTS.as_posix()}' as reports (read_only)")
+        want = con.execute(f"select sum(y) from ({sql})").fetchone()[0]
+    mdl = {"models": [{"name": "x", "ref_sql": sql, "primary_key": "caseid", "columns": [
+        {"name": "caseid", "type": "BIGINT"}, {"name": "y", "type": "BIGINT"}]}]}
+    assert avoid_wren_bug(mdl) == 2
+    with engine(write_project(mdl, tmp_path)) as e:
+        assert e.query("select sum(y) as y from x").to_pylist()[0]["y"] == want
+
+
+def test_columns_added_to_an_extra_model_are_kept():
+    answer = {"primary_keys": [{"model": "facts", "columns": ["id"]}], "relationships": [], "cubes": [],
+              "extra_columns": [{"model": "facts", "column": {"name": "double_x"}}, {"model": "t", "column": {"name": "y"}}],
+              "extra_models": [{"name": "facts", "ref_sql": "select 1", "columns": [{"name": "id"}]}]}
+    models = {m["name"]: m for m in assemble([{"name": "t", "columns": []}], answer)["models"]}
+    assert [c["name"] for c in models["facts"]["columns"]] == ["id", "double_x"]
+    assert models["facts"]["primary_key"] == "id"
+    assert [c["name"] for c in models["t"]["columns"]] == ["y"]

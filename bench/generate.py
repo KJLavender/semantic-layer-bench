@@ -105,7 +105,8 @@ def base_models(con, catalog: str) -> list[dict]:
 
 
 def assemble(models: list[dict], answer: dict) -> dict:
-    by_name = {m["name"]: m for m in models}
+    models = models + [{**m, "columns": list(m.get("columns") or [])} for m in answer["extra_models"]]
+    by_name = {m.get("name"): m for m in models}
     for key in answer["primary_keys"]:
         if key["model"] in by_name and key["columns"]:
             cols = key["columns"]
@@ -113,7 +114,7 @@ def assemble(models: list[dict], answer: dict) -> dict:
     for extra in answer["extra_columns"]:
         if extra["model"] in by_name:
             by_name[extra["model"]]["columns"].append(extra["column"])
-    return {"models": models + answer["extra_models"], "relationships": answer["relationships"],
+    return {"models": models, "relationships": answer["relationships"],
             "cubes": answer["cubes"]}
 
 
@@ -154,7 +155,8 @@ def main() -> None:
             system += LIST_STRICT if condition.endswith("S") else LIST_ASSUMPTIONS
         answer, meta = generate(system, prompt, spec, args.model)
         out.write_text(json.dumps({"condition": condition, "run": i, **meta, "assumptions": answer.get("assumptions", []),
-                                   "mdl": assemble(json.loads(json.dumps(models[condition])), answer)},
+                                   "mdl": assemble(json.loads(json.dumps(models[condition])), answer),
+                                   "answer": answer},
                                   indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         return f"{out.name} {meta}"
 

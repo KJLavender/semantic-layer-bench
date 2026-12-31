@@ -20,9 +20,11 @@ Decision rule for the second dataset, fixed before the runs:
   expand to 3 to 5 databases if at least 3 definitions fail silently for at least 2 of the 3 models.
   otherwise stop testing and work on the checker.
 
-WrenAI 0.18.0 breaks date_diff('second', a, b) inside ref_sql: it swaps the arguments while translating the SQL, so a
-correct model fails to run. Before running, those calls are replaced by epoch(b) - epoch(a), which gives the same number
-here because every timestamp is in whole seconds. The files in results/runs-20 are not changed.
+WrenAI 0.18.0 breaks two kinds of correct DuckDB SQL inside ref_sql, so a correct model fails to run. Both are replaced
+by an equal expression before running. The files in results/ are not changed.
+  date_diff('second', a, b)  the arguments get swapped. Replaced by epoch(b) - epoch(a). Every timestamp here is in
+                             whole seconds, so the number is the same.
+  a // b                     cannot be parsed. Replaced by CAST(FLOOR(a / b) AS BIGINT). Used on positive dates only.
 """
 import argparse
 import json
@@ -34,7 +36,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import duckdb
+import sqlglot
 import yaml
+from sqlglot import exp
 
 from bench.checker import check
 from bench.judge import names_choice
@@ -45,10 +49,25 @@ from bench.wren import ask, engine, manifest, validate, write_project
 DATE_DIFF = re.compile(r"\bdate_diff\(\s*'second'\s*,\s*([\w.]+)\s*,\s*([\w.]+)\s*\)", re.I)
 
 
+def without_integer_division(sql: str) -> tuple[str, int]:
+    try:
+        tree = sqlglot.parse_one(sql, read="duckdb")
+    except sqlglot.errors.SqlglotError:
+        return sql, 0
+    found = list(tree.find_all(exp.IntDiv))
+    for node in reversed(found):  # inner ones first
+        floor = exp.Floor(this=exp.Div(this=node.this.copy(), expression=node.expression.copy()))
+        node.replace(exp.cast(floor, "BIGINT"))
+    return tree.sql(dialect="duckdb"), len(found)
+
+
 def avoid_wren_bug(mdl: dict) -> int:
     changed = 0
     for m in mdl["models"]:
         if m.get("ref_sql"):
+            if "//" in m["ref_sql"]:
+                sql, n = without_integer_division(m["ref_sql"])
+                m["ref_sql"], changed = sql, changed + n
             m["ref_sql"], n = DATE_DIFF.subn(r"(epoch(\2) - epoch(\1))", m["ref_sql"])
             changed += n
     return changed
@@ -115,7 +134,7 @@ def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
             wren = [v for v in validate(path) if "description" not in v]
             manifest(path)
         except Exception as err:  # not even a readable project
-            return {**about(f), "date_diff_replaced": replaced, "wren": wren, "checker": [], "items": {
+            return {**about(f), "wren_bug_rewrites": replaced, "wren": wren, "checker": [], "items": {
                 t["id"]: {"number": "does_not_run", "error": f"unreadable project: {err}"[:300],
                           "note": " ".join(notes[t["id"]]), "description": ""} for t in truth}}
         with engine(path) as e:
@@ -130,7 +149,7 @@ def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
         findings = [f"[{x.rule}] {x.where}: {x.message}" for x in check(mdl)]
     except Exception as err:
         findings = [f"[checker failed] {err}"]
-    return {**about(f), "date_diff_replaced": replaced, "items": items, "wren": wren, "checker": findings}
+    return {**about(f), "wren_bug_rewrites": replaced, "items": items, "wren": wren, "checker": findings}
 
 
 def main() -> None:
@@ -190,7 +209,7 @@ def report(runs: list[dict], choice: dict) -> None:
         listed = sum(v["note_names_choice"] for v in vs)
         described = sum(v["description_names_choice"] and not v["note_names_choice"] for v in vs)
         print(f"  {model + ' ' + condition:12} {listed:>3} {described:>3} {len(vs) - listed - described:>3}")
-    print("runs where date_diff was replaced:", sum(bool(r["date_diff_replaced"]) for r in runs), "of", len(runs))
+    print("runs where SQL that WrenAI breaks was replaced:", sum(bool(r["wren_bug_rewrites"]) for r in runs), "of", len(runs))
 
 
 def decide_main(runs: list[dict], choice: dict) -> None:
