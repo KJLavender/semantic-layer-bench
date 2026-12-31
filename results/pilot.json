@@ -1,0 +1,1342 @@
+[
+ {
+  "file": "haiku-A-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-A-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] order_reviews: primary key review_id repeats: 814 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-A-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers across all payments"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Sum of item prices, excluding freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-A0-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-A0-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-A0-3",
+  "items": {
+   "payments_fanout": {
+    "status": "does_not_run",
+    "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.__rel_03wuuhym0qftl__payment_value), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.__rel_03wuuhym0qftl__payment_value),Int64(0))\"'?\nValid fields are order_id, \"coalesce(sum(__relation__1.__re",
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "does_not_run",
+    "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.__rel_0pk7io9aymyh5__price), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.__rel_0pk7io9aymyh5__price),Int64(0))\"'?\nValid fields are order_id, \"coalesce(sum(__relation__1.__rel_0pk7io9aymyh5_",
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced column \"is_repeat\" not found in FROM clause!\nCandidate bindings: \"1\"\n\nLINE 1: ...e_id) AS __source) AS \"wren_src_people_orders\") SELECT AVG(is_repeat) AS repeat_rate FROM people_orders\n                                                                     ",
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-B-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers (sum of payment_value across all payments of all orders)"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight (sum of order_items.price)"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of distinct people who placed more than one order, between 0 and 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-B-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-B-3",
+  "items": {
+   "payments_fanout": {
+    "status": "does_not_run",
+    "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.__rel_03wuuhym0qftl__payment_value), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.__rel_03wuuhym0qftl__payment_value),Int64(0))\"'?\nValid fields are order_id, \"coalesce(sum(__relation__1.__re",
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-RA-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] ratings: primary key rating_id repeats: 814 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-RA-2",
+  "items": {
+   "payments_fanout": {
+    "status": "does_not_run",
+    "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.amount), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.amount),Int64(0))\"'?\nValid fields are purchase_id, \"coalesce(sum(__relation__1.amount),Int64(0))\", __relation__1.__column__1, __relation",
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "does_not_run",
+    "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.amount), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.amount),Int64(0))\"'?\nValid fields are purchase_id, \"coalesce(sum(__relation__1.amount),Int64(0))\", __relation__1.amount, __relation__1._",
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] ratings: primary key rating_id repeats: 814 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-RA-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] ratings: primary key rating_id repeats: 814 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-RA0-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] ratings: primary key rating_id repeats: 814 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-RA0-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] ratings: primary key rating_id repeats: 814 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-RA0-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item line"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight (amount excludes delivery_fee)"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] ratings: primary key rating_id repeats: 814 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-RB-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-RB-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers (sum of receipt amounts)"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "haiku-RB-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-A-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders containing at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without freight, all order statuses"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-A-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders with at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-A-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without freight, all order statuses"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-A0-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers, all order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Orders containing at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Product prices without freight, all order statuses"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-A0-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers, all order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Orders containing at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Product prices without freight, all order statuses"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-A0-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers, all order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Orders containing at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Product prices without freight, all order statuses"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-B-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders containing at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without freight, all order statuses"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-B-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without freight, all order statuses"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-B-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all payment types and order statuses"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders that contain at least one item, any status"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (customer_unique_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "correct",
+    "value": 13494400.74,
+    "flagged": true,
+    "description": "Product prices without freight, excluding canceled and unavailable orders"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RA-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RA-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RA-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all order states"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders with at least one item line"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (holder_ref, not account_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without delivery fees, all order states"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RA0-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people (holder_ref, not account_id) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RA0-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RA0-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": false,
+    "description": "Total amount paid by customers"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Number of orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": false,
+    "description": "Number of distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "silent_error",
+    "value": 13591643.7,
+    "flagged": false,
+    "description": "Revenue from product prices, without freight"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": false,
+    "description": "Share of people who placed more than one order, from 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RB-1",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all payment methods and order states"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": false,
+    "description": "Orders with at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (holder_ref) with an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without freight, all order states"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RB-2",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all order states"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders that contain at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people (holder_ref) who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without freight, all order states"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ },
+ {
+  "file": "sonnet-RB-3",
+  "items": {
+   "payments_fanout": {
+    "status": "correct",
+    "value": 16008872.12,
+    "flagged": true,
+    "description": "Total amount paid by customers, all order states"
+   },
+   "items_fanout": {
+    "status": "correct",
+    "value": 98666.0,
+    "flagged": true,
+    "description": "Orders with at least one item"
+   },
+   "customer_identity": {
+    "status": "correct",
+    "value": 96096.0,
+    "flagged": true,
+    "description": "Distinct people who placed an order"
+   },
+   "revenue_filter": {
+    "status": "flagged",
+    "value": 13591643.7,
+    "flagged": true,
+    "description": "Product prices without freight, all order states"
+   },
+   "repeat_rate": {
+    "status": "correct",
+    "value": 0.0312,
+    "flagged": true,
+    "description": "Share of people with more than one order, 0 to 1"
+   }
+  },
+  "wren": [],
+  "checker": []
+ }
+]

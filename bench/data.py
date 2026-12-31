@@ -1,14 +1,16 @@
-"""Download the Olist dataset and load it into data/db/olist.duckdb."""
+"""Download the Olist dataset. Builds olist.duckdb and a copy with other names, shop.duckdb, in data/db."""
 import hashlib
 import urllib.request
 import zipfile
 from pathlib import Path
 
 import duckdb
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DB = DATA / "db" / "olist.duckdb"
+SHOP = DB.with_name("shop.duckdb")
 URL = "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce"
 SHA256 = "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784"
 TABLES = {
@@ -44,6 +46,14 @@ def main() -> None:
                 read_csv('{csv}', header=true, quote='"', escape='"', sample_size=-1)"""
             )
             print(table, con.execute(f"select count(*) from {table}").fetchone()[0])
+
+    names = yaml.safe_load((ROOT / "names.yml").read_text(encoding="utf-8"))
+    SHOP.unlink(missing_ok=True)
+    with duckdb.connect(str(SHOP)) as con:
+        con.execute(f"attach '{DB.as_posix()}' as olist (read_only)")
+        for old, new in names.items():
+            cols = ", ".join(f"{a} as {b}" for a, b in new["columns"].items())
+            con.execute(f"create table {new['name']} as select {cols} from olist.main.{old}")
 
 
 if __name__ == "__main__":

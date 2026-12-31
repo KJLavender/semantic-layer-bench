@@ -1,0 +1,225 @@
+{
+  "rows": [
+    {
+      "id": "rel_payment_one_to_one",
+      "kind": "relationship",
+      "what": "payments declared one-to-one with orders, so the sum is dropped",
+      "changes_number": true,
+      "right": "160.9903",
+      "wrong": "154.1004",
+      "wren": [],
+      "checker": [
+        "[one_side] payments_orders: declared one_to_one, but 2,961 keys have several rows in order_payments"
+      ]
+    },
+    {
+      "id": "rel_item_one_to_one",
+      "kind": "relationship",
+      "what": "items declared one-to-one with orders, so the sum is dropped",
+      "changes_number": true,
+      "right": "99441",
+      "wrong": "113425",
+      "wren": [],
+      "checker": [
+        "[one_side] items_orders: declared one_to_one, but 9,803 keys have several rows in order_items"
+      ]
+    },
+    {
+      "id": "rel_customer_wrong_key",
+      "kind": "relationship",
+      "what": "orders joined to customers on customer_unique_id",
+      "changes_number": true,
+      "right": "96096",
+      "wrong": "0",
+      "wren": [],
+      "checker": [
+        "[one_side] orders_customers: declared many_to_one, but 2,997 keys have several rows in customers",
+        "[no_match] orders_customers: only 0.0% of orders rows find a row in customers"
+      ]
+    },
+    {
+      "id": "rel_seller_wrong_key",
+      "kind": "relationship",
+      "what": "items joined to sellers on product_id",
+      "changes_number": true,
+      "right": "23 rows",
+      "wrong": "None",
+      "wren": [],
+      "checker": [
+        "[no_match] items_sellers: only 0.0% of order_items rows find a row in sellers"
+      ]
+    },
+    {
+      "id": "rel_payment_on_items",
+      "kind": "relationship",
+      "what": "order payment total copied to every item, then summed",
+      "changes_number": true,
+      "right": "13591643.7",
+      "wrong": "20308134.71",
+      "wren": [],
+      "checker": [
+        "[fanout] item_kpi.gmv: sums order_paid, which repeats once per order_items row of the same orders"
+      ]
+    },
+    {
+      "id": "rel_review_wrong_key",
+      "kind": "relationship",
+      "what": "reviews joined to orders on review_id",
+      "changes_number": true,
+      "right": "8 rows",
+      "wrong": "None",
+      "wren": [],
+      "checker": [
+        "[no_match] reviews_orders: only 0.0% of order_reviews rows find a row in orders"
+      ]
+    },
+    {
+      "id": "col_customer_id",
+      "kind": "column",
+      "what": "customer_unique_id filled from customer_id",
+      "changes_number": true,
+      "right": "96096",
+      "wrong": "99441",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "col_item_id_as_quantity",
+      "kind": "column",
+      "what": "order_item_id (a line number) used as a quantity",
+      "changes_number": true,
+      "right": "13591643.7",
+      "wrong": "15397738.61",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "col_approved_as_order_date",
+      "kind": "column",
+      "what": "approval time used as the order date",
+      "changes_number": true,
+      "right": "25 rows",
+      "wrong": "25 rows",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "col_freight_as_price",
+      "kind": "column",
+      "what": "freight reported as sales",
+      "changes_number": true,
+      "right": "13591643.7",
+      "wrong": "2251909.54",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "col_price_in_cents",
+      "kind": "column",
+      "what": "price treated as cents",
+      "changes_number": true,
+      "right": "13591643.7",
+      "wrong": "135916.437",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "flt_revenue_no_filter",
+      "kind": "filter",
+      "what": "canceled orders left in revenue",
+      "changes_number": true,
+      "right": "13494400.74",
+      "wrong": "13591643.7",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "flt_cancelled_spelling",
+      "kind": "filter",
+      "what": "'cancelled' instead of the stored 'canceled'",
+      "changes_number": true,
+      "right": "13494400.74",
+      "wrong": "13589636.01",
+      "wren": [],
+      "checker": [
+        "[value] item_kpi.revenue: 'cancelled' never appears in orders.order_status"
+      ]
+    },
+    {
+      "id": "flt_delivered_case",
+      "kind": "filter",
+      "what": "'Delivered' instead of the stored 'delivered'",
+      "changes_number": true,
+      "right": "96478",
+      "wrong": "0",
+      "wren": [],
+      "checker": [
+        "[value] order_kpi.delivered_orders: 'Delivered' never appears in orders.order_status"
+      ]
+    },
+    {
+      "id": "flt_late_undelivered",
+      "kind": "filter",
+      "what": "undelivered orders counted as on time",
+      "changes_number": true,
+      "right": "0.0811",
+      "wrong": "0.0787",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "met_repeat_per_order_key",
+      "kind": "metric",
+      "what": "repeat rate counted per customer_id",
+      "changes_number": true,
+      "right": "0.0312",
+      "wrong": "0.0",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "met_repeat_threshold",
+      "kind": "metric",
+      "what": "one order already counts as repeat",
+      "changes_number": true,
+      "right": "0.0312",
+      "wrong": "1.0",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "met_aov_per_customer",
+      "kind": "metric",
+      "what": "average order value divided by customers, not orders",
+      "changes_number": true,
+      "right": "160.9903",
+      "wrong": "166.5925",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "met_card_share_by_count",
+      "kind": "metric",
+      "what": "card share of payments by count, not by value",
+      "changes_number": true,
+      "right": "0.7834",
+      "wrong": "0.7392",
+      "wren": [],
+      "checker": []
+    },
+    {
+      "id": "met_units_as_orders",
+      "kind": "metric",
+      "what": "units counted as distinct orders",
+      "changes_number": true,
+      "right": "112650",
+      "wrong": "98666",
+      "wren": [],
+      "checker": []
+    }
+  ],
+  "false_alarms": {
+    "wren": [],
+    "checker": []
+  }
+}

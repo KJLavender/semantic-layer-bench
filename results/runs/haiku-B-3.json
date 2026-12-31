@@ -1,0 +1,474 @@
+{
+ "condition": "B",
+ "run": 3,
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0047247999999999995,
+ "assumptions": [
+  {
+   "measure": "total_paid",
+   "note": "Sums all payment_value rows regardless of order_status, so payments on canceled or unavailable orders are included. Confirm whether these should be excluded."
+  },
+  {
+   "measure": "orders_with_items",
+   "note": "Counts orders of every status that have at least one order_items row, including canceled and unavailable orders. Confirm whether to filter by status."
+  },
+  {
+   "measure": "revenue",
+   "note": "Sums price across all order_items regardless of order_status, so items from canceled or unavailable orders are included. Confirm whether these should be excluded. Freight is excluded as requested."
+  },
+  {
+   "measure": "customer_count",
+   "note": "A person is identified by customer_unique_id, not customer_id, since one person can have several customer_id values. Orders of every status count as placed."
+  },
+  {
+   "measure": "repeat_rate",
+   "note": "Denominator is all people with at least one order. Numerator counts people with more than one order, and canceled or unavailable orders count toward that total. Confirm whether only completed orders should count."
+  },
+  {
+   "measure": "primary keys",
+   "note": "order_items (order_id, order_item_id) and order_payments (order_id, payment_sequential) are assumed unique. The row counts suggest this but it was not verified against the data."
+  }
+ ],
+ "mdl": {
+  "models": [
+   {
+    "name": "category_translation",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "category_translation"
+    },
+    "columns": [
+     {
+      "name": "product_category_name",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "product_category_name_english",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "customers",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "customers"
+    },
+    "columns": [
+     {
+      "name": "customer_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_unique_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_zip_code_prefix",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_state",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "customer_id"
+   },
+   {
+    "name": "orders",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "orders"
+    },
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_status",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_purchase_timestamp",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_approved_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_delivered_carrier_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_delivered_customer_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_estimated_delivery_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "customer",
+      "type": "customers",
+      "relationship": "orders_customers"
+     },
+     {
+      "name": "items",
+      "type": "order_items",
+      "relationship": "orders_order_items"
+     },
+     {
+      "name": "payments",
+      "type": "order_payments",
+      "relationship": "orders_order_payments"
+     },
+     {
+      "name": "customer_unique_id",
+      "type": "VARCHAR",
+      "is_calculated": true,
+      "expression": "customer.customer_unique_id"
+     },
+     {
+      "name": "item_count",
+      "type": "BIGINT",
+      "is_calculated": true,
+      "expression": "COUNT(items.order_id)"
+     },
+     {
+      "name": "paid_amount",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "COALESCE(SUM(payments.payment_value), 0)"
+     }
+    ],
+    "primary_key": "order_id"
+   },
+   {
+    "name": "order_items",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "order_items"
+    },
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_item_id",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "shipping_limit_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "price",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "freight_value",
+      "type": "DOUBLE"
+     }
+    ],
+    "primary_key": [
+     "order_id",
+     "order_item_id"
+    ]
+   },
+   {
+    "name": "order_payments",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "order_payments"
+    },
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "payment_sequential",
+      "type": "BIGINT"
+     },
+     {
+      "name": "payment_type",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "payment_installments",
+      "type": "BIGINT"
+     },
+     {
+      "name": "payment_value",
+      "type": "DOUBLE"
+     }
+    ],
+    "primary_key": [
+     "order_id",
+     "payment_sequential"
+    ]
+   },
+   {
+    "name": "order_reviews",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "order_reviews"
+    },
+    "columns": [
+     {
+      "name": "review_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "review_score",
+      "type": "BIGINT"
+     },
+     {
+      "name": "review_comment_title",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "review_comment_message",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "review_creation_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "review_answer_timestamp",
+      "type": "TIMESTAMP"
+     }
+    ]
+   },
+   {
+    "name": "products",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "products"
+    },
+    "columns": [
+     {
+      "name": "product_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "product_category_name",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "product_name_lenght",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_description_lenght",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_photos_qty",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_weight_g",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_length_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_height_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_width_cm",
+      "type": "BIGINT"
+     }
+    ]
+   },
+   {
+    "name": "sellers",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "sellers"
+    },
+    "columns": [
+     {
+      "name": "seller_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_zip_code_prefix",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_state",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "person_orders",
+    "ref_sql": "SELECT c.customer_unique_id, COUNT(DISTINCT o.order_id) AS order_count FROM olist.main.orders o JOIN olist.main.customers c ON o.customer_id = c.customer_id GROUP BY c.customer_unique_id",
+    "primary_key": "customer_unique_id",
+    "columns": [
+     {
+      "name": "customer_unique_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_count",
+      "type": "BIGINT"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "orders_customers",
+    "models": [
+     "orders",
+     "customers"
+    ],
+    "join_type": "many_to_one",
+    "condition": "orders.customer_id = customers.customer_id"
+   },
+   {
+    "name": "orders_order_items",
+    "models": [
+     "orders",
+     "order_items"
+    ],
+    "join_type": "one_to_many",
+    "condition": "orders.order_id = order_items.order_id"
+   },
+   {
+    "name": "orders_order_payments",
+    "models": [
+     "orders",
+     "order_payments"
+    ],
+    "join_type": "one_to_many",
+    "condition": "orders.order_id = order_payments.order_id"
+   }
+  ],
+  "cubes": [
+   {
+    "name": "orders_cube",
+    "base_object": "orders",
+    "measures": [
+     {
+      "name": "total_paid",
+      "expression": "SUM(paid_amount)",
+      "type": "DOUBLE",
+      "description": "Total amount paid by customers"
+     },
+     {
+      "name": "orders_with_items",
+      "expression": "SUM(CASE WHEN item_count > 0 THEN 1 ELSE 0 END)",
+      "type": "BIGINT",
+      "description": "Number of orders that contain at least one item"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "order_status",
+      "expression": "order_status",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_purchase_timestamp",
+      "expression": "order_purchase_timestamp",
+      "type": "TIMESTAMP"
+     }
+    ]
+   },
+   {
+    "name": "order_items_cube",
+    "base_object": "order_items",
+    "measures": [
+     {
+      "name": "revenue",
+      "expression": "SUM(price)",
+      "type": "DOUBLE",
+      "description": "Revenue from product prices, without freight"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "seller_id",
+      "expression": "seller_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "shipping_limit_date",
+      "expression": "shipping_limit_date",
+      "type": "TIMESTAMP"
+     }
+    ]
+   },
+   {
+    "name": "customers_cube",
+    "base_object": "person_orders",
+    "measures": [
+     {
+      "name": "customer_count",
+      "expression": "COUNT(DISTINCT customer_unique_id)",
+      "type": "BIGINT",
+      "description": "Number of distinct people who placed an order"
+     },
+     {
+      "name": "repeat_rate",
+      "expression": "CAST(SUM(CASE WHEN order_count > 1 THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(DISTINCT customer_unique_id)",
+      "type": "DOUBLE",
+      "description": "Share of people who placed more than one order, from 0 to 1"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "order_count",
+      "expression": "order_count",
+      "type": "BIGINT"
+     }
+    ]
+   }
+  ]
+ }
+}

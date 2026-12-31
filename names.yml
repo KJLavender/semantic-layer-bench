@@ -1,0 +1,9 @@
+# Names used in the renamed copy of the database (shop.duckdb). Same rows, ordinary synonyms, no mention of Olist.
+customers: {name: accounts, columns: {customer_id: account_id, customer_unique_id: holder_ref, customer_zip_code_prefix: zip, customer_city: city, customer_state: region}}
+order_items: {name: purchase_lines, columns: {order_id: purchase_id, order_item_id: line_no, product_id: article_id, seller_id: vendor_id, shipping_limit_date: ship_by, price: amount, freight_value: delivery_fee}}
+order_payments: {name: receipts, columns: {order_id: purchase_id, payment_sequential: seq, payment_type: method, payment_installments: terms, payment_value: amount}}
+order_reviews: {name: ratings, columns: {review_id: rating_id, order_id: purchase_id, review_score: stars, review_comment_title: title, review_comment_message: body, review_creation_date: sent_at, review_answer_timestamp: answered_at}}
+orders: {name: purchases, columns: {order_id: purchase_id, customer_id: account_id, order_status: state, order_purchase_timestamp: placed_at, order_approved_at: approved_at, order_delivered_carrier_date: handed_over_at, order_delivered_customer_date: received_at, order_estimated_delivery_date: due_at}}
+products: {name: articles, columns: {product_id: article_id, product_category_name: category, product_name_lenght: name_len, product_description_lenght: text_len, product_photos_qty: photos, product_weight_g: weight_g, product_length_cm: length_cm, product_height_cm: height_cm, product_width_cm: width_cm}}
+sellers: {name: vendors, columns: {seller_id: vendor_id, seller_zip_code_prefix: zip, seller_city: city, seller_state: region}}
+category_translation: {name: category_labels, columns: {product_category_name: category, product_category_name_english: label_en}}

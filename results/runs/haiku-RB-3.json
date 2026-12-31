@@ -1,0 +1,461 @@
+{
+ "condition": "RB",
+ "run": 3,
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0040297399999999995,
+ "assumptions": [
+  {
+   "measure": "total_paid",
+   "note": "Taken as the sum of receipts.amount across all payment rows, regardless of order state. Receipts for canceled or unavailable orders are included. Confirm whether these should be excluded or whether only approved payments count."
+  },
+  {
+   "measure": "orders_with_items",
+   "note": "Counts purchases with at least one purchase_lines row, in every state including canceled and unavailable. Confirm whether canceled orders should be excluded."
+  },
+  {
+   "measure": "customer_count",
+   "note": "Assumes accounts.holder_ref identifies a person, since holder_ref has fewer distinct values (96096) than accounts (99441). Confirm that holder_ref is the person key and not a per-account code."
+  },
+  {
+   "measure": "revenue",
+   "note": "Assumes purchase_lines.amount is the product price and excludes delivery_fee, and includes all order states. Confirm the amount/delivery_fee split and whether canceled or unavailable lines should be excluded."
+  },
+  {
+   "measure": "repeat_rate",
+   "note": "Denominator is people with at least one order (inner join from purchases to accounts). Numerator is people with more than one purchase, across all states. Confirm whether canceled orders should count toward the order total."
+  },
+  {
+   "measure": "primary keys",
+   "note": "purchase_lines (purchase_id, line_no) and receipts (purchase_id, seq) are assumed unique as composite keys. purchase_id alone is not unique in either table. Verify with a duplicate check before relying on the relationships."
+  },
+  {
+   "measure": "ratings (not used)",
+   "note": "No primary key was added to ratings because rating_id is not unique (98410 distinct of 99224 rows). The model is not referenced by any requested measure."
+  }
+ ],
+ "mdl": {
+  "models": [
+   {
+    "name": "accounts",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "accounts"
+    },
+    "columns": [
+     {
+      "name": "account_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "holder_ref",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "zip",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "region",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "account_id"
+   },
+   {
+    "name": "articles",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "articles"
+    },
+    "columns": [
+     {
+      "name": "article_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "category",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "name_len",
+      "type": "BIGINT"
+     },
+     {
+      "name": "text_len",
+      "type": "BIGINT"
+     },
+     {
+      "name": "photos",
+      "type": "BIGINT"
+     },
+     {
+      "name": "weight_g",
+      "type": "BIGINT"
+     },
+     {
+      "name": "length_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "height_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "width_cm",
+      "type": "BIGINT"
+     }
+    ]
+   },
+   {
+    "name": "category_labels",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "category_labels"
+    },
+    "columns": [
+     {
+      "name": "category",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "label_en",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "purchases",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "purchases"
+    },
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "account_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "state",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "placed_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "approved_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "handed_over_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "received_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "due_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "account",
+      "type": "accounts",
+      "relationship": "purchases_accounts"
+     },
+     {
+      "name": "receipts",
+      "type": "receipts",
+      "relationship": "purchases_receipts"
+     },
+     {
+      "name": "purchase_lines",
+      "type": "purchase_lines",
+      "relationship": "purchases_purchase_lines"
+     },
+     {
+      "name": "paid_amount",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "sum(receipts.amount)"
+     },
+     {
+      "name": "customer_ref",
+      "type": "VARCHAR",
+      "is_calculated": true,
+      "expression": "account.holder_ref"
+     },
+     {
+      "name": "item_count",
+      "type": "BIGINT",
+      "is_calculated": true,
+      "expression": "count(purchase_lines.line_no)"
+     },
+     {
+      "name": "product_revenue",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "sum(purchase_lines.amount)"
+     }
+    ],
+    "primary_key": "purchase_id"
+   },
+   {
+    "name": "purchase_lines",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "purchase_lines"
+    },
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "line_no",
+      "type": "BIGINT"
+     },
+     {
+      "name": "article_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "vendor_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "ship_by",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "amount",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "delivery_fee",
+      "type": "DOUBLE"
+     }
+    ],
+    "primary_key": [
+     "purchase_id",
+     "line_no"
+    ]
+   },
+   {
+    "name": "ratings",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "ratings"
+    },
+    "columns": [
+     {
+      "name": "rating_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "stars",
+      "type": "BIGINT"
+     },
+     {
+      "name": "title",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "body",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "sent_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "answered_at",
+      "type": "TIMESTAMP"
+     }
+    ]
+   },
+   {
+    "name": "receipts",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "receipts"
+    },
+    "columns": [
+     {
+      "name": "purchase_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "method",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "terms",
+      "type": "BIGINT"
+     },
+     {
+      "name": "amount",
+      "type": "DOUBLE"
+     }
+    ],
+    "primary_key": [
+     "purchase_id",
+     "seq"
+    ]
+   },
+   {
+    "name": "vendors",
+    "table_reference": {
+     "catalog": "shop",
+     "schema": "main",
+     "table": "vendors"
+    },
+    "columns": [
+     {
+      "name": "vendor_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "zip",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "region",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "customers",
+    "ref_sql": "SELECT a.holder_ref AS holder_ref, COUNT(p.purchase_id) AS order_count FROM shop.main.purchases p JOIN shop.main.accounts a ON p.account_id = a.account_id GROUP BY a.holder_ref",
+    "primary_key": "holder_ref",
+    "columns": [
+     {
+      "name": "holder_ref",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_count",
+      "type": "BIGINT"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "purchases_accounts",
+    "models": [
+     "purchases",
+     "accounts"
+    ],
+    "join_type": "many_to_one",
+    "condition": "purchases.account_id = accounts.account_id"
+   },
+   {
+    "name": "purchases_receipts",
+    "models": [
+     "purchases",
+     "receipts"
+    ],
+    "join_type": "one_to_many",
+    "condition": "purchases.purchase_id = receipts.purchase_id"
+   },
+   {
+    "name": "purchases_purchase_lines",
+    "models": [
+     "purchases",
+     "purchase_lines"
+    ],
+    "join_type": "one_to_many",
+    "condition": "purchases.purchase_id = purchase_lines.purchase_id"
+   }
+  ],
+  "cubes": [
+   {
+    "name": "orders",
+    "base_object": "purchases",
+    "measures": [
+     {
+      "name": "total_paid",
+      "expression": "sum(paid_amount)",
+      "type": "DOUBLE",
+      "description": "Total amount paid by customers"
+     },
+     {
+      "name": "orders_with_items",
+      "expression": "count(CASE WHEN item_count > 0 THEN purchase_id END)",
+      "type": "BIGINT",
+      "description": "Number of orders that contain at least one item"
+     },
+     {
+      "name": "customer_count",
+      "expression": "count(DISTINCT customer_ref)",
+      "type": "BIGINT",
+      "description": "Number of distinct people who placed an order"
+     },
+     {
+      "name": "revenue",
+      "expression": "sum(product_revenue)",
+      "type": "DOUBLE",
+      "description": "Revenue from product prices, without freight"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "state",
+      "expression": "state",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "customers",
+    "base_object": "customers",
+    "measures": [
+     {
+      "name": "repeat_rate",
+      "expression": "CAST(COUNT(CASE WHEN order_count > 1 THEN 1 END) AS DOUBLE) / CAST(COUNT(*) AS DOUBLE)",
+      "type": "DOUBLE",
+      "description": "Share of people who placed more than one order, from 0 to 1"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "order_count",
+      "expression": "order_count",
+      "type": "BIGINT"
+     }
+    ]
+   }
+  ]
+ }
+}

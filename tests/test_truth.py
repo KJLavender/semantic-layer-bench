@@ -44,3 +44,10 @@ def test_planted_mistake_runs_and_changes_the_number(clean, planted, tmp_path):
     planted.change(broken)
     with engine(write_project(broken, tmp_path)) as e:
         assert ask(e, planted.probe) != ask(clean[1], planted.probe)
+
+
+def test_wren_validation_does_catch_structural_mistakes(tmp_path):
+    """Control: a relationship to a table that does not exist must be reported."""
+    broken = copy.deepcopy(CLEAN)
+    broken["relationships"][0]["models"] = ["orders", "nowhere"]
+    assert any(f.startswith("[ERROR]") for f in validate(write_project(broken, tmp_path)))

@@ -1,0 +1,476 @@
+{
+ "condition": "A0",
+ "run": 1,
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "cost_usd": 0.0039161000000000005,
+ "assumptions": [],
+ "mdl": {
+  "models": [
+   {
+    "name": "category_translation",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "category_translation"
+    },
+    "columns": [
+     {
+      "name": "product_category_name",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "product_category_name_english",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "product_category_name"
+   },
+   {
+    "name": "customers",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "customers"
+    },
+    "columns": [
+     {
+      "name": "customer_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_unique_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_zip_code_prefix",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_state",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "customer_id"
+   },
+   {
+    "name": "orders",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "orders"
+    },
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "customer_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_status",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_purchase_timestamp",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_approved_at",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_delivered_carrier_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_delivered_customer_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "order_estimated_delivery_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "customer",
+      "type": "customers",
+      "relationship": "orders_customers"
+     },
+     {
+      "name": "items",
+      "type": "order_items",
+      "relationship": "orders_items"
+     },
+     {
+      "name": "customer_unique_id",
+      "type": "VARCHAR",
+      "is_calculated": true,
+      "expression": "customer.customer_unique_id"
+     },
+     {
+      "name": "item_count",
+      "type": "BIGINT",
+      "is_calculated": true,
+      "expression": "count(items.order_item_id)"
+     }
+    ],
+    "primary_key": "order_id"
+   },
+   {
+    "name": "order_items",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "order_items"
+    },
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_item_id",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "shipping_limit_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "price",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "freight_value",
+      "type": "DOUBLE"
+     }
+    ],
+    "primary_key": [
+     "order_id",
+     "order_item_id"
+    ]
+   },
+   {
+    "name": "order_payments",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "order_payments"
+    },
+    "columns": [
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "payment_sequential",
+      "type": "BIGINT"
+     },
+     {
+      "name": "payment_type",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "payment_installments",
+      "type": "BIGINT"
+     },
+     {
+      "name": "payment_value",
+      "type": "DOUBLE"
+     }
+    ],
+    "primary_key": [
+     "order_id",
+     "payment_sequential"
+    ]
+   },
+   {
+    "name": "order_reviews",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "order_reviews"
+    },
+    "columns": [
+     {
+      "name": "review_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "review_score",
+      "type": "BIGINT"
+     },
+     {
+      "name": "review_comment_title",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "review_comment_message",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "review_creation_date",
+      "type": "TIMESTAMP"
+     },
+     {
+      "name": "review_answer_timestamp",
+      "type": "TIMESTAMP"
+     }
+    ]
+   },
+   {
+    "name": "products",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "products"
+    },
+    "columns": [
+     {
+      "name": "product_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "product_category_name",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "product_name_lenght",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_description_lenght",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_photos_qty",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_weight_g",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_length_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_height_cm",
+      "type": "BIGINT"
+     },
+     {
+      "name": "product_width_cm",
+      "type": "BIGINT"
+     }
+    ],
+    "primary_key": "product_id"
+   },
+   {
+    "name": "sellers",
+    "table_reference": {
+     "catalog": "olist",
+     "schema": "main",
+     "table": "sellers"
+    },
+    "columns": [
+     {
+      "name": "seller_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_zip_code_prefix",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_city",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_state",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "seller_id"
+   },
+   {
+    "name": "people",
+    "ref_sql": "SELECT c.customer_unique_id, COUNT(o.order_id) AS order_count FROM olist.main.customers c INNER JOIN olist.main.orders o ON o.customer_id = c.customer_id GROUP BY c.customer_unique_id",
+    "primary_key": "customer_unique_id",
+    "columns": [
+     {
+      "name": "customer_unique_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "order_count",
+      "type": "BIGINT"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "orders_customers",
+    "models": [
+     "orders",
+     "customers"
+    ],
+    "join_type": "many_to_one",
+    "condition": "orders.customer_id = customers.customer_id"
+   },
+   {
+    "name": "orders_items",
+    "models": [
+     "orders",
+     "order_items"
+    ],
+    "join_type": "one_to_many",
+    "condition": "orders.order_id = order_items.order_id"
+   },
+   {
+    "name": "order_payments_orders",
+    "models": [
+     "order_payments",
+     "orders"
+    ],
+    "join_type": "many_to_one",
+    "condition": "order_payments.order_id = orders.order_id"
+   },
+   {
+    "name": "order_items_products",
+    "models": [
+     "order_items",
+     "products"
+    ],
+    "join_type": "many_to_one",
+    "condition": "order_items.product_id = products.product_id"
+   },
+   {
+    "name": "order_items_sellers",
+    "models": [
+     "order_items",
+     "sellers"
+    ],
+    "join_type": "many_to_one",
+    "condition": "order_items.seller_id = sellers.seller_id"
+   },
+   {
+    "name": "products_category",
+    "models": [
+     "products",
+     "category_translation"
+    ],
+    "join_type": "many_to_one",
+    "condition": "products.product_category_name = category_translation.product_category_name"
+   }
+  ],
+  "cubes": [
+   {
+    "name": "payments_cube",
+    "base_object": "order_payments",
+    "measures": [
+     {
+      "name": "total_paid",
+      "expression": "SUM(payment_value)",
+      "type": "DOUBLE",
+      "description": "Total amount paid by customers"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "payment_type",
+      "expression": "payment_type",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "orders_cube",
+    "base_object": "orders",
+    "measures": [
+     {
+      "name": "orders_with_items",
+      "expression": "COUNT(DISTINCT CASE WHEN item_count > 0 THEN order_id END)",
+      "type": "BIGINT",
+      "description": "Number of orders that contain at least one item"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "order_status",
+      "expression": "order_status",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "items_cube",
+    "base_object": "order_items",
+    "measures": [
+     {
+      "name": "revenue",
+      "expression": "SUM(price)",
+      "type": "DOUBLE",
+      "description": "Revenue from product prices, without freight"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "product_id",
+      "expression": "product_id",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "seller_id",
+      "expression": "seller_id",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "people_cube",
+    "base_object": "people",
+    "measures": [
+     {
+      "name": "customer_count",
+      "expression": "COUNT(customer_unique_id)",
+      "type": "BIGINT",
+      "description": "Number of distinct people who placed an order"
+     },
+     {
+      "name": "repeat_rate",
+      "expression": "CAST(COUNT(CASE WHEN order_count > 1 THEN customer_unique_id END) AS DOUBLE) / NULLIF(COUNT(customer_unique_id), 0)",
+      "type": "DOUBLE",
+      "description": "Share of people who placed more than one order, from 0 to 1"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "order_count",
+      "expression": "order_count",
+      "type": "BIGINT"
+     }
+    ]
+   }
+  ]
+ }
+}
