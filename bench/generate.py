@@ -3,6 +3,10 @@
 A    schema only                     B    schema and column statistics
 RA   as A, tables and columns renamed  RB   as B, renamed
 A0   as A, not told to list assumptions  RA0  as RA, not told to list assumptions
+B0   as B, not told to list assumptions  RB0  as RB, not told to list assumptions
+BS   as B, stricter wording              RBS  as RB, stricter wording
+
+The pilot (truth.yml) used A, B, RA, RB, A0, RA0. The main test (truth-20.yml) uses the six B conditions.
 """
 import argparse
 import json
@@ -14,7 +18,10 @@ import yaml
 from bench.data import DB, ROOT, SHOP
 from bench.llm import MODEL, generate
 
-RUNS = ROOT / "results/runs"
+ROUNDS = {
+    "pilot": ("truth.yml", "results/runs", ["A", "B", "RA", "RB", "A0", "RA0"], 3),
+    "main": ("truth-20.yml", "results/runs-20", ["B", "RB", "B0", "RB0", "BS", "RBS"], 5),
+}
 
 SYSTEM = """You write semantic layers in WrenAI's MDL format for a DuckDB database.
 
@@ -38,6 +45,12 @@ LIST_ASSUMPTIONS = """
 If you had to guess a business rule that the input does not settle, still write the definition, and add an entry
 to "assumptions" naming the measure and what a person should confirm. Do not list things you are sure about."""
 
+LIST_STRICT = """
+
+If a requested number has two or more reasonable definitions that the input does not choose between, still write one,
+and add an entry to "assumptions" naming the measure, the definition you chose and the other one. The other definition
+must fit the wording of the request and could give a different number. If you cannot name one, do not add an entry."""
+
 OBJ = {"type": "object", "additionalProperties": True}
 SCHEMA = {
     "type": "object",
@@ -60,7 +73,7 @@ SCHEMA = {
 }
 
 
-CONDITIONS = ["A", "B", "RA", "RB", "A0", "RA0"]
+CONDITIONS = ["A", "B", "RA", "RB", "A0", "RA0", "B0", "RB0", "BS", "RBS"]
 
 
 def tables(con) -> list[str]:
@@ -107,14 +120,18 @@ def assemble(models: list[dict], answer: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--round", default="main", choices=ROUNDS)
+    ap.add_argument("--runs", type=int, help="runs per condition")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--conditions", nargs="+", default=CONDITIONS, choices=CONDITIONS)
+    ap.add_argument("--conditions", nargs="+", choices=CONDITIONS)
     args = ap.parse_args()
-    truth = yaml.safe_load((ROOT / "truth.yml").read_text(encoding="utf-8"))
+    truth_file, folder, conditions, runs = ROUNDS[args.round]
+    args.conditions, args.runs = args.conditions or conditions, args.runs or runs
+    folder = ROOT / folder
+    truth = yaml.safe_load((ROOT / truth_file).read_text(encoding="utf-8"))
     wanted = "\n".join(f"- {t['measure']}: {t['question']}" for t in truth)
-    RUNS.mkdir(parents=True, exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     models, schema = {}, {}
     for c in args.conditions:
         db = SHOP if c.startswith("R") else DB
@@ -124,7 +141,7 @@ def main() -> None:
 
     def one(job):
         condition, i = job
-        out = RUNS / f"{args.model}-{condition}-{i}.json"
+        out = folder / f"{args.model}-{condition}-{i}.json"
         if out.exists():
             return f"{out.name} kept"
         prompt = f"Database: orders of an online marketplace.\n{schema[condition]}\n\n" \
@@ -135,7 +152,7 @@ def main() -> None:
             spec = {**SCHEMA, "properties": {k: v for k, v in SCHEMA["properties"].items() if k != "assumptions"},
                     "required": [k for k in SCHEMA["required"] if k != "assumptions"]}
         else:
-            system += LIST_ASSUMPTIONS
+            system += LIST_STRICT if condition.endswith("S") else LIST_ASSUMPTIONS
         answer, meta = generate(system, prompt, spec, args.model)
         out.write_text(json.dumps({"condition": condition, "run": i, **meta, "assumptions": answer.get("assumptions", []),
                                    "mdl": assemble(json.loads(json.dumps(models[condition])), answer)},
