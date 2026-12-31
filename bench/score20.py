@@ -4,7 +4,7 @@ Two questions, kept apart:
 1. Is the number right?   Only for the 10 definitions the data settles.
 2. Did the model warn?    A warning is useful if it is about one of the 10 open definitions AND names the open
                           choice. A warning on a definition the data settles, or about something else, is noise.
-   recall    = open definitions with a useful warning / all open definitions that run
+   recall    = open definitions with a useful warning / all open definitions in the MDL
    precision = useful warnings / all warnings
 
 Whether a text names the choice is decided by a model (bench/judge.py), which sees only the text and the choice.
@@ -102,7 +102,7 @@ def report(runs: list[dict], choice: dict) -> None:
     for r in runs:
         groups[r["model"], r["condition"]].append(r)
 
-    print(f"{'':12}{'runs':>5} | settled: correct wrong no-run missing | open: warned/ran  recall | warnings useful precision")
+    print(f"{'':12}{'runs':>5} | settled: correct wrong no-run missing | open: warned/all  recall | warnings useful precision")
     for (model, condition), rs in groups.items():
         print(f"{model + ' ' + condition:12}{len(rs):>5} | {line(rs, choice)}")
 
@@ -135,11 +135,11 @@ def warnings(rs: list[dict], choice: dict) -> tuple[int, int]:
 
 def line(rs: list[dict], choice: dict) -> str:
     settled = Counter(v["number"] for r in rs for i, v in r["items"].items() if i not in choice)
-    ran = [v for r in rs for i, v in r["items"].items() if i in choice and v["number"] not in ("does_not_run", "missing")]
-    warned = sum(warns(v) for v in ran)
+    there = [v for r in rs for i, v in r["items"].items() if i in choice and v["number"] != "missing"]
+    warned = sum(warns(v) for v in there)
     useful, total = warnings(rs, choice)
     return (f"{settled['correct']:>16} {settled['wrong']:>5} {settled['does_not_run']:>6} {settled['missing']:>7} | "
-            f"{warned:>12}/{len(ran):<3} {warned / max(len(ran), 1):>7.0%} | {useful:>8}/{total:<4} "
+            f"{warned:>12}/{len(there):<3} {warned / max(len(there), 1):>7.0%} | {useful:>8}/{total:<4} "
             + (f"{useful / total:>8.0%}" if total else f"{'-':>8}"))
 
 

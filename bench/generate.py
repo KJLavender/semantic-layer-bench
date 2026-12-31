@@ -38,7 +38,10 @@ You add primary keys, relationships, extra columns, extra models and cubes. Rule
 - extra model: {"name", "ref_sql": "SELECT ...", "primary_key", "columns": [{"name", "type"}]}.
   Inside ref_sql write physical tables as CATALOG.main.<table>.
 - cube: {"name", "base_object": <model>, "measures": [{"name", "expression", "type", "description" (optional)}], "dimensions": [{"name", "expression", "type"}]}.
-  Measure expressions aggregate columns of the base model (calculated columns included) and cannot use links directly."""
+  Measure expressions aggregate columns of the base model (calculated columns included) and cannot use links directly.
+- Expressions in calculated columns and measures are planned by WrenAI's own SQL engine, not by DuckDB. Functions such as
+  date_diff, datediff, year and epoch do not exist there. Use EXTRACT(YEAR FROM x), EXTRACT(EPOCH FROM x), CAST(x AS DATE)
+  and CASE. ref_sql is plain DuckDB SQL."""
 
 LIST_ASSUMPTIONS = """
 
