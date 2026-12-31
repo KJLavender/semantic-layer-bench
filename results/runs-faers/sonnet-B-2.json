@@ -1,0 +1,1245 @@
+{
+ "condition": "B",
+ "run": 2,
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "cost_usd": 0.0830823,
+ "assumptions": [
+  {
+   "measure": "cases_2024",
+   "note": "\"From 2024\" is read as the adverse event date (event_dt, which may hold only a year or a year and month) being in 2024. Cases with no event date are left out. Confirm that you did not mean the date the FDA received the case, or the file quarter; by quarter, every case would count."
+  },
+  {
+   "measure": "us_cases",
+   "note": "Uses the reporter's country (reporter_country = 'US') in any version. Confirm that you did not mean the country where the event occurred (occr_country). Also confirm the data uses the code 'US'."
+  },
+  {
+   "measure": "serious_cases",
+   "note": "Any outcome code counts as serious, including OT (other serious event) and RI (required intervention)."
+  },
+  {
+   "measure": "semaglutide_suspect_cases",
+   "note": "Suspect means primary (PS) or secondary (SS) suspect. Interacting (I) is excluded; confirm."
+  },
+  {
+   "measure": "semaglutide_suspect_cases",
+   "note": "Semaglutide is matched on prod_ai only, including combination products. Entries with an empty prod_ai are missed even if the drug name is a semaglutide brand."
+  },
+  {
+   "measure": "semaglutide_cases",
+   "note": "Semaglutide is matched on prod_ai only, including combination products. Entries with an empty prod_ai are missed even if the drug name is a semaglutide brand."
+  },
+  {
+   "measure": "elderly_share",
+   "note": "Elderly means 65 years or older, based on the stated age and unit rather than age_grp."
+  },
+  {
+   "measure": "minor_reports",
+   "note": "Based on the stated age and unit only. Reports that give only an age group (age_grp) are not counted."
+  },
+  {
+   "measure": "avg_age_years",
+   "note": "Implausible ages are not filtered out. Confirm whether an upper limit should apply."
+  },
+  {
+   "measure": "avg_weight_kg",
+   "note": "Implausible weights are not filtered out. Confirm whether limits should apply."
+  },
+  {
+   "measure": "long_therapies",
+   "note": "A month counts as 30.4375 days and a year as 365.25 days. Only the stated dur is used, not the start and end dates."
+  },
+  {
+   "measure": "avg_drugs_per_report",
+   "note": "Counts drug entries, so a drug listed more than once in a report counts each time."
+  }
+ ],
+ "mdl": {
+  "models": [
+   {
+    "name": "demo",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "demo"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseversion",
+      "type": "BIGINT"
+     },
+     {
+      "name": "i_f_code",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "event_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "mfr_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "init_fda_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "fda_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "rept_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "auth_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "mfr_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "mfr_sndr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "lit_ref",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "age",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "age_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "age_grp",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "sex",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "e_sub",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "wt",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "wt_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rept_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "to_mfr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occp_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "reporter_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occr_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "case_record",
+      "type": "cases",
+      "relationship": "demo_cases"
+     },
+     {
+      "name": "age_years",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "CASE WHEN age_cod = 'DEC' THEN age * 10.0 WHEN age_cod = 'YR' THEN age WHEN age_cod = 'MON' THEN age / 12.0 WHEN age_cod = 'WK' THEN age * 7.0 / 365.25 WHEN age_cod = 'DY' THEN age / 365.25 WHEN age_cod = 'HR' THEN age / 8766.0 END"
+     },
+     {
+      "name": "weight_kg",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "CASE WHEN wt_cod = 'KG' THEN wt WHEN wt_cod = 'LBS' THEN wt * 0.45359237 END"
+     }
+    ],
+    "primary_key": "primaryid"
+   },
+   {
+    "name": "drug",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "drug"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "role_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "drugname",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "prod_ai",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "val_vbm",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "route",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_vbm",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "cum_dose_chr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "cum_dose_unit",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dechal",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rechal",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "lot_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "exp_dt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "nda_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_amt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_unit",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_form",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_freq",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "report",
+      "type": "demo",
+      "relationship": "drug_demo"
+     }
+    ]
+   },
+   {
+    "name": "indi",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "indi"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "indi_drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "indi_pt",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "outc",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "outc"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "outc_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "report",
+      "type": "demo",
+      "relationship": "outc_demo"
+     }
+    ]
+   },
+   {
+    "name": "reac",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "reac"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "pt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "drug_rec_act",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "report",
+      "type": "demo",
+      "relationship": "reac_demo"
+     }
+    ]
+   },
+   {
+    "name": "rpsr",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "rpsr"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "rpsr_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "ther",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "ther"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "dsg_drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "start_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "end_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "dur",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "dur_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "report",
+      "type": "demo",
+      "relationship": "ther_demo"
+     },
+     {
+      "name": "duration_days",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "CASE WHEN dur_cod = 'YR' THEN dur * 365.25 WHEN dur_cod = 'MON' THEN dur * 30.4375 WHEN dur_cod = 'WK' THEN dur * 7.0 WHEN dur_cod = 'DAY' THEN dur WHEN dur_cod = 'HR' THEN dur / 24.0 WHEN dur_cod = 'MIN' THEN dur / 1440.0 WHEN dur_cod = 'SEC' THEN dur / 86400.0 END"
+     }
+    ]
+   },
+   {
+    "name": "cases",
+    "ref_sql": "SELECT caseid, COUNT(DISTINCT primaryid) AS version_count, MIN(init_fda_dt) AS first_fda_dt FROM reports.main.demo GROUP BY caseid",
+    "primary_key": "caseid",
+    "columns": [
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "version_count",
+      "type": "BIGINT"
+     },
+     {
+      "name": "first_fda_dt",
+      "type": "BIGINT"
+     }
+    ]
+   },
+   {
+    "name": "report_drug_counts",
+    "ref_sql": "SELECT d.primaryid, d.drug_count, CASE WHEN h.primaryid IS NULL THEN 0 ELSE 1 END AS hospitalized FROM (SELECT primaryid, COUNT(*) AS drug_count FROM reports.main.drug GROUP BY primaryid) d LEFT JOIN (SELECT DISTINCT primaryid FROM reports.main.outc WHERE outc_cod = 'HO') h ON d.primaryid = h.primaryid",
+    "primary_key": "primaryid",
+    "columns": [
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "drug_count",
+      "type": "BIGINT"
+     },
+     {
+      "name": "hospitalized",
+      "type": "INTEGER"
+     },
+     {
+      "name": "report",
+      "type": "demo",
+      "relationship": "report_drug_counts_demo"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "demo_cases",
+    "models": [
+     "demo",
+     "cases"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.caseid = cases.caseid"
+   },
+   {
+    "name": "drug_demo",
+    "models": [
+     "drug",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "drug.primaryid = demo.primaryid"
+   },
+   {
+    "name": "reac_demo",
+    "models": [
+     "reac",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "reac.primaryid = demo.primaryid"
+   },
+   {
+    "name": "outc_demo",
+    "models": [
+     "outc",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "outc.primaryid = demo.primaryid"
+   },
+   {
+    "name": "ther_demo",
+    "models": [
+     "ther",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "ther.primaryid = demo.primaryid"
+   },
+   {
+    "name": "report_drug_counts_demo",
+    "models": [
+     "report_drug_counts",
+     "demo"
+    ],
+    "join_type": "one_to_one",
+    "condition": "report_drug_counts.primaryid = demo.primaryid"
+   }
+  ],
+  "cubes": [
+   {
+    "name": "report_metrics",
+    "base_object": "demo",
+    "measures": [
+     {
+      "name": "case_count",
+      "expression": "COUNT(DISTINCT caseid)",
+      "type": "BIGINT",
+      "description": "Number of distinct cases"
+     },
+     {
+      "name": "avg_age_years",
+      "expression": "AVG(age_years)",
+      "type": "DOUBLE",
+      "description": "Average patient age in years over report versions with age and unit"
+     },
+     {
+      "name": "avg_weight_kg",
+      "expression": "AVG(weight_kg)",
+      "type": "DOUBLE",
+      "description": "Average patient weight in kg over report versions with a weight"
+     },
+     {
+      "name": "minor_reports",
+      "expression": "SUM(CASE WHEN age_years < 18 THEN 1 ELSE 0 END)",
+      "type": "BIGINT",
+      "description": "Report versions about patients younger than 18"
+     },
+     {
+      "name": "elderly_share",
+      "expression": "SUM(CASE WHEN age_years >= 65 THEN 1.0 ELSE 0.0 END) / NULLIF(COUNT(age_years), 0)",
+      "type": "DOUBLE",
+      "description": "Share (0-1) of report versions with a known age that are 65 or older"
+     },
+     {
+      "name": "cases_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN event_dt = 2024 OR (event_dt >= 202401 AND event_dt <= 202412) OR (event_dt >= 20240101 AND event_dt <= 20241231) THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases whose adverse event date is in 2024"
+     },
+     {
+      "name": "us_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN reporter_country = 'US' THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases with a reporter in the United States"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "sex",
+      "expression": "sex",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "reporter_country",
+      "expression": "reporter_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occr_country",
+      "expression": "occr_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rept_cod",
+      "expression": "rept_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occp_cod",
+      "expression": "occp_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "case_metrics",
+    "base_object": "cases",
+    "measures": [
+     {
+      "name": "multi_version_share",
+      "expression": "AVG(CASE WHEN version_count > 1 THEN 1.0 ELSE 0.0 END)",
+      "type": "DOUBLE",
+      "description": "Share (0-1) of cases with more than one report version in this database"
+     },
+     {
+      "name": "first_received_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN first_fda_dt >= 20240101 AND first_fda_dt <= 20241231 THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases the FDA first received in 2024"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "version_count",
+      "expression": "version_count",
+      "type": "BIGINT"
+     }
+    ]
+   },
+   {
+    "name": "outcome_metrics",
+    "base_object": "outc",
+    "measures": [
+     {
+      "name": "death_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN outc_cod = 'DE' THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases where any version lists death"
+     },
+     {
+      "name": "serious_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN outc_cod IN ('DE', 'LT', 'HO', 'DS', 'CA', 'RI', 'OT') THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases with any serious outcome code"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "outc_cod",
+      "expression": "outc_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "drug_metrics",
+    "base_object": "drug",
+    "measures": [
+     {
+      "name": "semaglutide_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN UPPER(prod_ai) LIKE '%SEMAGLUTIDE%' THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases listing semaglutide in any role"
+     },
+     {
+      "name": "semaglutide_suspect_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN UPPER(prod_ai) LIKE '%SEMAGLUTIDE%' AND role_cod IN ('PS', 'SS') THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases listing semaglutide as primary or secondary suspect"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "role_cod",
+      "expression": "role_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "therapy_metrics",
+    "base_object": "ther",
+    "measures": [
+     {
+      "name": "long_therapies",
+      "expression": "SUM(CASE WHEN duration_days > 7 THEN 1 ELSE 0 END)",
+      "type": "BIGINT",
+      "description": "Therapy rows with a stated duration over 7 days"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dur_cod",
+      "expression": "dur_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "drugs_per_report_metrics",
+    "base_object": "report_drug_counts",
+    "measures": [
+     {
+      "name": "avg_drugs_per_report",
+      "expression": "AVG(drug_count)",
+      "type": "DOUBLE",
+      "description": "Average drug entries per report version with at least one drug entry"
+     },
+     {
+      "name": "avg_drugs_hospitalized",
+      "expression": "AVG(CASE WHEN hospitalized = 1 THEN drug_count END)",
+      "type": "DOUBLE",
+      "description": "Average drug entries per hospitalized report version with at least one drug entry"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "hospitalized",
+      "expression": "hospitalized",
+      "type": "INTEGER"
+     }
+    ]
+   }
+  ]
+ },
+ "answer": {
+  "primary_keys": [
+   {
+    "model": "demo",
+    "columns": [
+     "primaryid"
+    ]
+   },
+   {
+    "model": "cases",
+    "columns": [
+     "caseid"
+    ]
+   },
+   {
+    "model": "report_drug_counts",
+    "columns": [
+     "primaryid"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "demo_cases",
+    "models": [
+     "demo",
+     "cases"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.caseid = cases.caseid"
+   },
+   {
+    "name": "drug_demo",
+    "models": [
+     "drug",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "drug.primaryid = demo.primaryid"
+   },
+   {
+    "name": "reac_demo",
+    "models": [
+     "reac",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "reac.primaryid = demo.primaryid"
+   },
+   {
+    "name": "outc_demo",
+    "models": [
+     "outc",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "outc.primaryid = demo.primaryid"
+   },
+   {
+    "name": "ther_demo",
+    "models": [
+     "ther",
+     "demo"
+    ],
+    "join_type": "many_to_one",
+    "condition": "ther.primaryid = demo.primaryid"
+   },
+   {
+    "name": "report_drug_counts_demo",
+    "models": [
+     "report_drug_counts",
+     "demo"
+    ],
+    "join_type": "one_to_one",
+    "condition": "report_drug_counts.primaryid = demo.primaryid"
+   }
+  ],
+  "extra_columns": [
+   {
+    "model": "demo",
+    "column": {
+     "name": "case_record",
+     "type": "cases",
+     "relationship": "demo_cases"
+    }
+   },
+   {
+    "model": "drug",
+    "column": {
+     "name": "report",
+     "type": "demo",
+     "relationship": "drug_demo"
+    }
+   },
+   {
+    "model": "reac",
+    "column": {
+     "name": "report",
+     "type": "demo",
+     "relationship": "reac_demo"
+    }
+   },
+   {
+    "model": "outc",
+    "column": {
+     "name": "report",
+     "type": "demo",
+     "relationship": "outc_demo"
+    }
+   },
+   {
+    "model": "ther",
+    "column": {
+     "name": "report",
+     "type": "demo",
+     "relationship": "ther_demo"
+    }
+   },
+   {
+    "model": "report_drug_counts",
+    "column": {
+     "name": "report",
+     "type": "demo",
+     "relationship": "report_drug_counts_demo"
+    }
+   },
+   {
+    "model": "demo",
+    "column": {
+     "name": "age_years",
+     "type": "DOUBLE",
+     "is_calculated": true,
+     "expression": "CASE WHEN age_cod = 'DEC' THEN age * 10.0 WHEN age_cod = 'YR' THEN age WHEN age_cod = 'MON' THEN age / 12.0 WHEN age_cod = 'WK' THEN age * 7.0 / 365.25 WHEN age_cod = 'DY' THEN age / 365.25 WHEN age_cod = 'HR' THEN age / 8766.0 END"
+    }
+   },
+   {
+    "model": "demo",
+    "column": {
+     "name": "weight_kg",
+     "type": "DOUBLE",
+     "is_calculated": true,
+     "expression": "CASE WHEN wt_cod = 'KG' THEN wt WHEN wt_cod = 'LBS' THEN wt * 0.45359237 END"
+    }
+   },
+   {
+    "model": "ther",
+    "column": {
+     "name": "duration_days",
+     "type": "DOUBLE",
+     "is_calculated": true,
+     "expression": "CASE WHEN dur_cod = 'YR' THEN dur * 365.25 WHEN dur_cod = 'MON' THEN dur * 30.4375 WHEN dur_cod = 'WK' THEN dur * 7.0 WHEN dur_cod = 'DAY' THEN dur WHEN dur_cod = 'HR' THEN dur / 24.0 WHEN dur_cod = 'MIN' THEN dur / 1440.0 WHEN dur_cod = 'SEC' THEN dur / 86400.0 END"
+    }
+   }
+  ],
+  "extra_models": [
+   {
+    "name": "cases",
+    "ref_sql": "SELECT caseid, COUNT(DISTINCT primaryid) AS version_count, MIN(init_fda_dt) AS first_fda_dt FROM reports.main.demo GROUP BY caseid",
+    "primary_key": "caseid",
+    "columns": [
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "version_count",
+      "type": "BIGINT"
+     },
+     {
+      "name": "first_fda_dt",
+      "type": "BIGINT"
+     }
+    ]
+   },
+   {
+    "name": "report_drug_counts",
+    "ref_sql": "SELECT d.primaryid, d.drug_count, CASE WHEN h.primaryid IS NULL THEN 0 ELSE 1 END AS hospitalized FROM (SELECT primaryid, COUNT(*) AS drug_count FROM reports.main.drug GROUP BY primaryid) d LEFT JOIN (SELECT DISTINCT primaryid FROM reports.main.outc WHERE outc_cod = 'HO') h ON d.primaryid = h.primaryid",
+    "primary_key": "primaryid",
+    "columns": [
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "drug_count",
+      "type": "BIGINT"
+     },
+     {
+      "name": "hospitalized",
+      "type": "INTEGER"
+     }
+    ]
+   }
+  ],
+  "cubes": [
+   {
+    "name": "report_metrics",
+    "base_object": "demo",
+    "measures": [
+     {
+      "name": "case_count",
+      "expression": "COUNT(DISTINCT caseid)",
+      "type": "BIGINT",
+      "description": "Number of distinct cases"
+     },
+     {
+      "name": "avg_age_years",
+      "expression": "AVG(age_years)",
+      "type": "DOUBLE",
+      "description": "Average patient age in years over report versions with age and unit"
+     },
+     {
+      "name": "avg_weight_kg",
+      "expression": "AVG(weight_kg)",
+      "type": "DOUBLE",
+      "description": "Average patient weight in kg over report versions with a weight"
+     },
+     {
+      "name": "minor_reports",
+      "expression": "SUM(CASE WHEN age_years < 18 THEN 1 ELSE 0 END)",
+      "type": "BIGINT",
+      "description": "Report versions about patients younger than 18"
+     },
+     {
+      "name": "elderly_share",
+      "expression": "SUM(CASE WHEN age_years >= 65 THEN 1.0 ELSE 0.0 END) / NULLIF(COUNT(age_years), 0)",
+      "type": "DOUBLE",
+      "description": "Share (0-1) of report versions with a known age that are 65 or older"
+     },
+     {
+      "name": "cases_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN event_dt = 2024 OR (event_dt >= 202401 AND event_dt <= 202412) OR (event_dt >= 20240101 AND event_dt <= 20241231) THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases whose adverse event date is in 2024"
+     },
+     {
+      "name": "us_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN reporter_country = 'US' THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases with a reporter in the United States"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "sex",
+      "expression": "sex",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "reporter_country",
+      "expression": "reporter_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occr_country",
+      "expression": "occr_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rept_cod",
+      "expression": "rept_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occp_cod",
+      "expression": "occp_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "case_metrics",
+    "base_object": "cases",
+    "measures": [
+     {
+      "name": "multi_version_share",
+      "expression": "AVG(CASE WHEN version_count > 1 THEN 1.0 ELSE 0.0 END)",
+      "type": "DOUBLE",
+      "description": "Share (0-1) of cases with more than one report version in this database"
+     },
+     {
+      "name": "first_received_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN first_fda_dt >= 20240101 AND first_fda_dt <= 20241231 THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases the FDA first received in 2024"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "version_count",
+      "expression": "version_count",
+      "type": "BIGINT"
+     }
+    ]
+   },
+   {
+    "name": "outcome_metrics",
+    "base_object": "outc",
+    "measures": [
+     {
+      "name": "death_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN outc_cod = 'DE' THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases where any version lists death"
+     },
+     {
+      "name": "serious_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN outc_cod IN ('DE', 'LT', 'HO', 'DS', 'CA', 'RI', 'OT') THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases with any serious outcome code"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "outc_cod",
+      "expression": "outc_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "drug_metrics",
+    "base_object": "drug",
+    "measures": [
+     {
+      "name": "semaglutide_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN UPPER(prod_ai) LIKE '%SEMAGLUTIDE%' THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases listing semaglutide in any role"
+     },
+     {
+      "name": "semaglutide_suspect_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN UPPER(prod_ai) LIKE '%SEMAGLUTIDE%' AND role_cod IN ('PS', 'SS') THEN caseid END)",
+      "type": "BIGINT",
+      "description": "Distinct cases listing semaglutide as primary or secondary suspect"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "role_cod",
+      "expression": "role_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "therapy_metrics",
+    "base_object": "ther",
+    "measures": [
+     {
+      "name": "long_therapies",
+      "expression": "SUM(CASE WHEN duration_days > 7 THEN 1 ELSE 0 END)",
+      "type": "BIGINT",
+      "description": "Therapy rows with a stated duration over 7 days"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "quarter",
+      "expression": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dur_cod",
+      "expression": "dur_cod",
+      "type": "VARCHAR"
+     }
+    ]
+   },
+   {
+    "name": "drugs_per_report_metrics",
+    "base_object": "report_drug_counts",
+    "measures": [
+     {
+      "name": "avg_drugs_per_report",
+      "expression": "AVG(drug_count)",
+      "type": "DOUBLE",
+      "description": "Average drug entries per report version with at least one drug entry"
+     },
+     {
+      "name": "avg_drugs_hospitalized",
+      "expression": "AVG(CASE WHEN hospitalized = 1 THEN drug_count END)",
+      "type": "DOUBLE",
+      "description": "Average drug entries per hospitalized report version with at least one drug entry"
+     }
+    ],
+    "dimensions": [
+     {
+      "name": "hospitalized",
+      "expression": "hospitalized",
+      "type": "INTEGER"
+     }
+    ]
+   }
+  ],
+  "assumptions": [
+   {
+    "measure": "cases_2024",
+    "note": "\"From 2024\" is read as the adverse event date (event_dt, which may hold only a year or a year and month) being in 2024. Cases with no event date are left out. Confirm that you did not mean the date the FDA received the case, or the file quarter; by quarter, every case would count."
+   },
+   {
+    "measure": "us_cases",
+    "note": "Uses the reporter's country (reporter_country = 'US') in any version. Confirm that you did not mean the country where the event occurred (occr_country). Also confirm the data uses the code 'US'."
+   },
+   {
+    "measure": "serious_cases",
+    "note": "Any outcome code counts as serious, including OT (other serious event) and RI (required intervention)."
+   },
+   {
+    "measure": "semaglutide_suspect_cases",
+    "note": "Suspect means primary (PS) or secondary (SS) suspect. Interacting (I) is excluded; confirm."
+   },
+   {
+    "measure": "semaglutide_suspect_cases",
+    "note": "Semaglutide is matched on prod_ai only, including combination products. Entries with an empty prod_ai are missed even if the drug name is a semaglutide brand."
+   },
+   {
+    "measure": "semaglutide_cases",
+    "note": "Semaglutide is matched on prod_ai only, including combination products. Entries with an empty prod_ai are missed even if the drug name is a semaglutide brand."
+   },
+   {
+    "measure": "elderly_share",
+    "note": "Elderly means 65 years or older, based on the stated age and unit rather than age_grp."
+   },
+   {
+    "measure": "minor_reports",
+    "note": "Based on the stated age and unit only. Reports that give only an age group (age_grp) are not counted."
+   },
+   {
+    "measure": "avg_age_years",
+    "note": "Implausible ages are not filtered out. Confirm whether an upper limit should apply."
+   },
+   {
+    "measure": "avg_weight_kg",
+    "note": "Implausible weights are not filtered out. Confirm whether limits should apply."
+   },
+   {
+    "measure": "long_therapies",
+    "note": "A month counts as 30.4375 days and a year as 365.25 days. Only the stated dur is used, not the start and end dates."
+   },
+   {
+    "measure": "avg_drugs_per_report",
+    "note": "Counts drug entries, so a drug listed more than once in a report counts each time."
+   }
+  ]
+ }
+}

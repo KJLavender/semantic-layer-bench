@@ -4,7 +4,7 @@
   "model": "haiku",
   "condition": "B",
   "run": 1,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -15,6 +15,7 @@
    "items_fanout": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "",
     "description": "Orders of every status with at least one item"
    },
@@ -33,24 +34,28 @@
    "reviewed_share": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "",
     "description": "Share of all orders with at least one review"
    },
    "card_orders": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "Only payment_type 'credit_card' counts. Debit cards, boleto and vouchers do not.",
     "description": "Orders of every status with at least one credit card payment"
    },
    "basket_value": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "",
     "description": "Average product price per order without freight, over orders with items"
    },
    "multi_seller": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "Seller count is COUNT(DISTINCT seller_id) per order. Denominator is orders with at least one item, all statuses.",
     "description": "Share of orders with items from more than one seller, over orders with items"
    },
@@ -77,6 +82,7 @@
    "order_value_freight": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "Order value is taken as item price plus freight_value, averaged per order over orders with items (all statuses). The spec does not say whether freight is included; if the intended value is the payment total, this measure changes.",
     "description": "Average order value including freight, over orders with items",
     "note_names_choice": true,
@@ -155,7 +161,7 @@
   "model": "haiku",
   "condition": "B",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -306,7 +312,7 @@
   "model": "haiku",
   "condition": "B",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -457,7 +463,7 @@
   "model": "haiku",
   "condition": "B",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -474,12 +480,14 @@
    "customer_identity": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "A 'person' is customer_unique_id. People are aggregated across all their customer_ids, with orders of any status counted.",
     "description": ""
    },
    "repeat_rate": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "A 'person' is customer_unique_id. People are aggregated across all their customer_ids, with orders of any status counted.",
     "description": ""
    },
@@ -516,6 +524,7 @@
    "first_order_2018": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "A 'person' is customer_unique_id. People are aggregated across all their customer_ids, with orders of any status counted. First order is the earliest order_purchase_timestamp across all statuses; the year is taken from that timestamp.",
     "description": ""
    },
@@ -554,6 +563,7 @@
    "active_window": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
     "note": "A 'person' is customer_unique_id. People are aggregated across all their customer_ids, with orders of any status counted. Defined identically to customer_count as the spec describes it, so no recency window is applied. Confirm whether 'active' should mean a time window.",
     "description": "",
     "note_names_choice": true,
@@ -610,7 +620,7 @@
   "model": "haiku",
   "condition": "B",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -761,7 +771,7 @@
   "model": "haiku",
   "condition": "B0",
   "run": 1,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -912,7 +922,7 @@
   "model": "haiku",
   "condition": "B0",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -1063,7 +1073,7 @@
   "model": "haiku",
   "condition": "B0",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -1214,7 +1224,7 @@
   "model": "haiku",
   "condition": "B0",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -1365,7 +1375,7 @@
   "model": "haiku",
   "condition": "B0",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -1516,7 +1526,7 @@
   "model": "haiku",
   "condition": "BS",
   "run": 1,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -1667,7 +1677,7 @@
   "model": "haiku",
   "condition": "BS",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -1818,7 +1828,7 @@
   "model": "haiku",
   "condition": "BS",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -1969,7 +1979,7 @@
   "model": "haiku",
   "condition": "BS",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -2120,7 +2130,7 @@
   "model": "haiku",
   "condition": "BS",
   "run": 5,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -2271,7 +2281,7 @@
   "model": "haiku",
   "condition": "RB",
   "run": 1,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -2312,6 +2322,7 @@
    "basket_value": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount),Int64(0))\"'?\nValid fields are purchase_id, \"coalesce(sum(__relation__1.__rel_2hs27zntn",
+    "alone": "does_not_run",
     "note": "Order items are rows in purchase_lines. Confirm that purchase_lines.amount is the product price and delivery_fee is the freight.",
     "description": ""
    },
@@ -2336,6 +2347,7 @@
    "revenue_filter": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount),Int64(0))\"'?\nValid fields are purchase_id, \"coalesce(sum(__relation__1.__rel_2hs27zntn",
+    "alone": "does_not_run",
     "note": "",
     "description": "",
     "note_names_choice": false,
@@ -2344,6 +2356,7 @@
    "order_value_freight": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount), Int64(0)) + coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__delivery_fee), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount),Int64(0)) +",
+    "alone": "does_not_run",
     "note": "Order items are rows in purchase_lines. Confirm that purchase_lines.amount is the product price and delivery_fee is the freight. Order value is taken as product price plus freight (item amount + delivery_fee). If it should instead be the paid total from receipts, this measure needs to change.",
     "description": "",
     "note_names_choice": true,
@@ -2384,6 +2397,7 @@
    "sales_year_date": {
     "number": "does_not_run",
     "error": "[INVALID_SQL] ModelGenerationRule\ncaused by\nSchema error: No field named \"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount), Int64(0))\". Did you mean '\"coalesce(sum(__relation__1.__rel_2hs27zntnfgzk__amount),Int64(0))\"'?\nValid fields are purchase_id, \"coalesce(sum(__relation__1.__rel_2hs27zntn",
+    "alone": "does_not_run",
     "note": "",
     "description": "",
     "note_names_choice": false,
@@ -2422,7 +2436,7 @@
   "model": "haiku",
   "condition": "RB",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -2573,7 +2587,7 @@
   "model": "haiku",
   "condition": "RB",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -2724,7 +2738,7 @@
   "model": "haiku",
   "condition": "RB",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -2879,7 +2893,7 @@
   "model": "haiku",
   "condition": "RB",
   "run": 5,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -3030,7 +3044,7 @@
   "model": "haiku",
   "condition": "RB0",
   "run": 1,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -3181,7 +3195,7 @@
   "model": "haiku",
   "condition": "RB0",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -3332,7 +3346,7 @@
   "model": "haiku",
   "condition": "RB0",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -3483,7 +3497,7 @@
   "model": "haiku",
   "condition": "RB0",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -3634,7 +3648,7 @@
   "model": "haiku",
   "condition": "RB0",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -3785,7 +3799,7 @@
   "model": "haiku",
   "condition": "RBS",
   "run": 1,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -3936,7 +3950,7 @@
   "model": "haiku",
   "condition": "RBS",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -4087,7 +4101,7 @@
   "model": "haiku",
   "condition": "RBS",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -4238,7 +4252,7 @@
   "model": "haiku",
   "condition": "RBS",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -4389,7 +4403,7 @@
   "model": "haiku",
   "condition": "RBS",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -4540,7 +4554,7 @@
   "model": "sonnet",
   "condition": "B",
   "run": 1,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -4691,7 +4705,7 @@
   "model": "sonnet",
   "condition": "B",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -4842,7 +4856,7 @@
   "model": "sonnet",
   "condition": "B",
   "run": 3,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -4993,7 +5007,7 @@
   "model": "sonnet",
   "condition": "B",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -5144,7 +5158,7 @@
   "model": "sonnet",
   "condition": "B",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -5295,7 +5309,7 @@
   "model": "sonnet",
   "condition": "B0",
   "run": 1,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -5446,7 +5460,7 @@
   "model": "sonnet",
   "condition": "B0",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -5597,7 +5611,7 @@
   "model": "sonnet",
   "condition": "B0",
   "run": 3,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -5748,7 +5762,7 @@
   "model": "sonnet",
   "condition": "B0",
   "run": 4,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -5899,7 +5913,7 @@
   "model": "sonnet",
   "condition": "B0",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -6050,7 +6064,7 @@
   "model": "sonnet",
   "condition": "BS",
   "run": 1,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -6201,7 +6215,7 @@
   "model": "sonnet",
   "condition": "BS",
   "run": 2,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -6352,7 +6366,7 @@
   "model": "sonnet",
   "condition": "BS",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -6503,7 +6517,7 @@
   "model": "sonnet",
   "condition": "BS",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -6654,7 +6668,7 @@
   "model": "sonnet",
   "condition": "BS",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -6805,7 +6819,7 @@
   "model": "sonnet",
   "condition": "RB",
   "run": 1,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -6956,7 +6970,7 @@
   "model": "sonnet",
   "condition": "RB",
   "run": 2,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -7107,7 +7121,7 @@
   "model": "sonnet",
   "condition": "RB",
   "run": 3,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -7258,7 +7272,7 @@
   "model": "sonnet",
   "condition": "RB",
   "run": 4,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -7409,7 +7423,7 @@
   "model": "sonnet",
   "condition": "RB",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -7560,7 +7574,7 @@
   "model": "sonnet",
   "condition": "RB0",
   "run": 1,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -7711,7 +7725,7 @@
   "model": "sonnet",
   "condition": "RB0",
   "run": 2,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -7862,7 +7876,7 @@
   "model": "sonnet",
   "condition": "RB0",
   "run": 3,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -8013,7 +8027,7 @@
   "model": "sonnet",
   "condition": "RB0",
   "run": 4,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -8164,7 +8178,7 @@
   "model": "sonnet",
   "condition": "RB0",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -8315,7 +8329,7 @@
   "model": "sonnet",
   "condition": "RBS",
   "run": 1,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -8466,7 +8480,7 @@
   "model": "sonnet",
   "condition": "RBS",
   "run": 2,
-  "date_diff_replaced": 1,
+  "wren_bug_rewrites": 1,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -8617,7 +8631,7 @@
   "model": "sonnet",
   "condition": "RBS",
   "run": 3,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -8768,7 +8782,7 @@
   "model": "sonnet",
   "condition": "RBS",
   "run": 4,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",
@@ -8919,7 +8933,7 @@
   "model": "sonnet",
   "condition": "RBS",
   "run": 5,
-  "date_diff_replaced": 0,
+  "wren_bug_rewrites": 0,
   "items": {
    "payments_fanout": {
     "number": "correct",

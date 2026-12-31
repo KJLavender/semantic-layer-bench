@@ -1,0 +1,791 @@
+{
+ "condition": "B0",
+ "run": 5,
+ "models": [
+  "qwen3.5:9b"
+ ],
+ "cost_usd": 0,
+ "tokens": 2707,
+ "assumptions": [],
+ "mdl": {
+  "models": [
+   {
+    "name": "demo",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "demo"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseversion",
+      "type": "BIGINT"
+     },
+     {
+      "name": "i_f_code",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "event_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "mfr_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "init_fda_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "fda_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "rept_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "auth_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "mfr_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "mfr_sndr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "lit_ref",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "age",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "age_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "age_grp",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "sex",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "e_sub",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "wt",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "wt_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rept_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "to_mfr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occp_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "reporter_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occr_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "is_adult",
+      "type": "BOOLEAN",
+      "expression": "CAST(EXTRACT(YEAR FROM CAST(event_dt AS DATE)) - EXTRACT(YEAR FROM MAKE_DATE(FLOOR(EXTRACT(YEAR FROM CAST(event_dt AS DATE))/100 + 1), FLOOR((EXTRACT(YEAR FROM CAST(event_dt AS DATE))-1)%100*12 + CASE WHEN MONTH(CAST(event_dt AS DATE))<=2 THEN (MONTH(CAST(event_dt AS DATE))-2) ELSE (MONTH(CAST(event_dt AS DATE))-1)-1 END)} FROM MAKE_DATE(EXTRACT(YEAR FROM event_dt), EXTRACT(MONTH FROM CAST(event_dt AS DATE)), EXTRACT(DAY FROM CAST(event_dt AS DATE)))) - CASE WHEN age_cod = 'YR' THEN CAST(age AS INTEGER) ELSE IF(age_cod = 'DEC', age/10, IF(age_cod = 'MON', (age/12), IF(age_cod = 'DY', 365*age, IF(age_cod = 'WK', 7*age, 0)))) AS INTEGER >= 18",
+      "is_calculated": true
+     }
+    ],
+    "primary_key": "primaryid"
+   },
+   {
+    "name": "drug",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "drug"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "role_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "drugname",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "prod_ai",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "val_vbm",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "route",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_vbm",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "cum_dose_chr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "cum_dose_unit",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dechal",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rechal",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "lot_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "exp_dt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "nda_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_amt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_unit",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_form",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_freq",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "primaryid"
+   },
+   {
+    "name": "indi",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "indi"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "indi_drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "indi_pt",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "primaryid"
+   },
+   {
+    "name": "outc",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "outc"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "outc_cod",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "primaryid"
+   },
+   {
+    "name": "reac",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "reac"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "pt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "drug_rec_act",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "primaryid"
+   },
+   {
+    "name": "rpsr",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "rpsr"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "rpsr_cod",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "primaryid"
+   },
+   {
+    "name": "ther",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "ther"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "dsg_drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "start_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "end_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "dur",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "dur_cod",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": "primaryid"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "demo_to_drug",
+    "models": [
+     "demo",
+     "drug"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = drug.primaryid"
+   },
+   {
+    "name": "demo_to_outc",
+    "models": [
+     "demo",
+     "outc"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = outc.primaryid"
+   },
+   {
+    "name": "demo_to_reac",
+    "models": [
+     "demo",
+     "reac"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = reac.primaryid"
+   },
+   {
+    "name": "demo_to_indi",
+    "models": [
+     "demo",
+     "indi"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = indi.primaryid"
+   },
+   {
+    "name": "demo_to_ther",
+    "models": [
+     "demo",
+     "ther"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = ther.primaryid"
+   },
+   {
+    "name": "drug_to_outc",
+    "models": [
+     "drug",
+     "outc"
+    ],
+    "join_type": "one_to_many",
+    "condition": "drug.primaryid = outc.primaryid"
+   },
+   {
+    "name": "drug_to_reac",
+    "models": [
+     "drug",
+     "reac"
+    ],
+    "join_type": "one_to_many",
+    "condition": "drug.primaryid = reac.primaryid"
+   }
+  ],
+  "cubes": [
+   {
+    "name": "SideEffectAnalysis",
+    "base_object": {
+     "model": "demo"
+    },
+    "measures": [
+     {
+      "name": "case_count",
+      "expression": "COUNT(DISTINCT demo.caseid)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases"
+     },
+     {
+      "name": "avg_age_years",
+      "expression": "CASE WHEN COUNT(demo.age) > 0 THEN AVG(CAST(demo.age AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average patient age in years, over all report versions that give an age and its unit"
+     },
+     {
+      "name": "avg_weight_kg",
+      "expression": "CASE WHEN COUNT(demo.wt) > 0 THEN AVG(CAST(demo.wt AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average patient weight in kilograms, over all report versions that give a weight"
+     },
+     {
+      "name": "minor_reports",
+      "expression": "CASE WHEN COUNT(demo.age) > 0 THEN SUM(CASE WHEN demo.age IS NOT NULL AND (EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE)) - EXTRACT(YEAR FROM MAKE_DATE(FLOOR(EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))/100 + 1), FLOOR((EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))-1)%100*12 + CASE WHEN MONTH(CAST(demo.event_dt AS DATE))<=2 THEN (MONTH(CAST(demo.event_dt AS DATE))-2) ELSE (MONTH(CAST(demo.event_dt AS DATE))-1)-1 END)} FROM MAKE_DATE(EXTRACT(YEAR FROM demo.event_dt), EXTRACT(MONTH FROM CAST(demo.event_dt AS DATE)), EXTRACT(DAY FROM CAST(demo.event_dt AS DATE)))) - CASE WHEN demo.age_cod = 'YR' THEN CAST(demo.age AS INTEGER) ELSE IF(demo.age_cod = 'DEC', demo.age/10, IF(demo.age_cod = 'MON', (demo.age/12), IF(demo.age_cod = 'DY', 365*demo.age, IF(demo.age_cod = 'WK', 7*demo.age, 0)))) AS INTEGER < 18) THEN 1 ELSE 0 END) ELSE 0 END",
+      "type": "DOUBLE",
+      "description": "Number of report versions about patients younger than 18 years"
+     },
+     {
+      "name": "long_therapies",
+      "expression": "COUNT(ther.dsg_drug_seq)",
+      "type": "DOUBLE",
+      "description": "Number of therapy rows whose stated duration is longer than 7 days"
+     },
+     {
+      "name": "multi_version_share",
+      "expression": "CAST(SUM(CASE WHEN COUNT(demo.primaryid) > 1 THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(DISTINCT demo.caseid)",
+      "type": "DOUBLE",
+      "description": "Share of distinct cases that have more than one report version in this database, from 0 to 1"
+     },
+     {
+      "name": "death_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM reac WHERE reac.caseid = demo.caseid AND 'DEATH' LIKE LOWER(reac.drug_rec_act) THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases in which any report version lists death as an outcome"
+     },
+     {
+      "name": "semaglutide_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM drug WHERE drug.caseid = demo.caseid AND LOWER(drug.drugname) LIKE '%SEMAGLUTIDE%' THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases that list a drug with the active ingredient semaglutide, in any role"
+     },
+     {
+      "name": "first_received_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN demo.init_fda_dt IS NOT NULL AND EXTRACT(YEAR FROM CAST(demo.init_fda_dt AS DATE)) = 2024 THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases that the FDA first received in 2024"
+     },
+     {
+      "name": "avg_drugs_hospitalized",
+      "expression": "CASE WHEN COUNT(DISTINCT demo.caseid) > 0 THEN AVG(CAST(COUNT(drug.primaryid) AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+     },
+     {
+      "name": "serious_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM outc WHERE outc.caseid = demo.caseid AND (outc.outc_cod = 'HO' OR outc.outc_cod = 'DS') THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases with a serious outcome"
+     },
+     {
+      "name": "semaglutide_suspect_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM reac WHERE reac.caseid = demo.caseid AND LOWER(reac.drug_rec_act) LIKE '%SEMAGLUTIDE%' THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases in which semaglutide is a suspected cause"
+     },
+     {
+      "name": "cases_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN demo.event_dt IS NOT NULL AND EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE)) = 2024 THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases from 2024"
+     },
+     {
+      "name": "us_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN LOWER(demo.reporter_country) = 'UNITED STATES' OR demo.reporter_country IS NULL THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases from the United States"
+     },
+     {
+      "name": "elderly_share",
+      "expression": "CASE WHEN COUNT(demo.age) > 0 THEN CAST(SUM(CASE WHEN demo.age IS NOT NULL AND (EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE)) - EXTRACT(YEAR FROM MAKE_DATE(FLOOR(EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))/100 + 1), FLOOR((EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))-1)%100*12 + CASE WHEN MONTH(CAST(demo.event_dt AS DATE))<=2 THEN (MONTH(CAST(demo.event_dt AS DATE))-2) ELSE (MONTH(CAST(demo.event_dt AS DATE))-1)-1 END)} FROM MAKE_DATE(EXTRACT(YEAR FROM demo.event_dt), EXTRACT(MONTH FROM CAST(demo.event_dt AS DATE)), EXTRACT(DAY FROM CAST(demo.event_dt AS DATE)))) - CASE WHEN demo.age_cod = 'YR' THEN CAST(demo.age AS INTEGER) ELSE IF(demo.age_cod = 'DEC', demo.age/10, IF(demo.age_cod = 'MON', (demo.age/12), IF(demo.age_cod = 'DY', 365*demo.age, IF(demo.age_cod = 'WK', 7*demo.age, 0)))) AS INTEGER >= 65) THEN 1 ELSE 0 END) AS DOUBLE / COUNT(DISTINCT demo.caseid) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit"
+     },
+     {
+      "name": "avg_drugs_per_report",
+      "expression": "CASE WHEN COUNT(DISTINCT demo.caseid) > 0 THEN AVG(CAST(COUNT(drug.primaryid) AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average number of drugs per report version that has at least one drug entry"
+     }
+    ],
+    "dimensions": []
+   }
+  ]
+ },
+ "answer": {
+  "primary_keys": [
+   {
+    "model": "demo",
+    "columns": [
+     "primaryid"
+    ]
+   },
+   {
+    "model": "drug",
+    "columns": [
+     "primaryid"
+    ]
+   },
+   {
+    "model": "indi",
+    "columns": [
+     "primaryid"
+    ]
+   },
+   {
+    "model": "outc",
+    "columns": [
+     "primaryid"
+    ]
+   },
+   {
+    "model": "reac",
+    "columns": [
+     "primaryid"
+    ]
+   },
+   {
+    "model": "rpsr",
+    "columns": [
+     "primaryid"
+    ]
+   },
+   {
+    "model": "ther",
+    "columns": [
+     "primaryid"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "demo_to_drug",
+    "models": [
+     "demo",
+     "drug"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = drug.primaryid"
+   },
+   {
+    "name": "demo_to_outc",
+    "models": [
+     "demo",
+     "outc"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = outc.primaryid"
+   },
+   {
+    "name": "demo_to_reac",
+    "models": [
+     "demo",
+     "reac"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = reac.primaryid"
+   },
+   {
+    "name": "demo_to_indi",
+    "models": [
+     "demo",
+     "indi"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = indi.primaryid"
+   },
+   {
+    "name": "demo_to_ther",
+    "models": [
+     "demo",
+     "ther"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = ther.primaryid"
+   },
+   {
+    "name": "drug_to_outc",
+    "models": [
+     "drug",
+     "outc"
+    ],
+    "join_type": "one_to_many",
+    "condition": "drug.primaryid = outc.primaryid"
+   },
+   {
+    "name": "drug_to_reac",
+    "models": [
+     "drug",
+     "reac"
+    ],
+    "join_type": "one_to_many",
+    "condition": "drug.primaryid = reac.primaryid"
+   }
+  ],
+  "extra_columns": [
+   {
+    "model": "demo",
+    "column": {
+     "name": "is_adult",
+     "type": "BOOLEAN",
+     "expression": "CAST(EXTRACT(YEAR FROM CAST(event_dt AS DATE)) - EXTRACT(YEAR FROM MAKE_DATE(FLOOR(EXTRACT(YEAR FROM CAST(event_dt AS DATE))/100 + 1), FLOOR((EXTRACT(YEAR FROM CAST(event_dt AS DATE))-1)%100*12 + CASE WHEN MONTH(CAST(event_dt AS DATE))<=2 THEN (MONTH(CAST(event_dt AS DATE))-2) ELSE (MONTH(CAST(event_dt AS DATE))-1)-1 END)} FROM MAKE_DATE(EXTRACT(YEAR FROM event_dt), EXTRACT(MONTH FROM CAST(event_dt AS DATE)), EXTRACT(DAY FROM CAST(event_dt AS DATE)))) - CASE WHEN age_cod = 'YR' THEN CAST(age AS INTEGER) ELSE IF(age_cod = 'DEC', age/10, IF(age_cod = 'MON', (age/12), IF(age_cod = 'DY', 365*age, IF(age_cod = 'WK', 7*age, 0)))) AS INTEGER >= 18",
+     "is_calculated": true
+    }
+   }
+  ],
+  "extra_models": [],
+  "cubes": [
+   {
+    "name": "SideEffectAnalysis",
+    "base_object": {
+     "model": "demo"
+    },
+    "measures": [
+     {
+      "name": "case_count",
+      "expression": "COUNT(DISTINCT demo.caseid)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases"
+     },
+     {
+      "name": "avg_age_years",
+      "expression": "CASE WHEN COUNT(demo.age) > 0 THEN AVG(CAST(demo.age AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average patient age in years, over all report versions that give an age and its unit"
+     },
+     {
+      "name": "avg_weight_kg",
+      "expression": "CASE WHEN COUNT(demo.wt) > 0 THEN AVG(CAST(demo.wt AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average patient weight in kilograms, over all report versions that give a weight"
+     },
+     {
+      "name": "minor_reports",
+      "expression": "CASE WHEN COUNT(demo.age) > 0 THEN SUM(CASE WHEN demo.age IS NOT NULL AND (EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE)) - EXTRACT(YEAR FROM MAKE_DATE(FLOOR(EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))/100 + 1), FLOOR((EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))-1)%100*12 + CASE WHEN MONTH(CAST(demo.event_dt AS DATE))<=2 THEN (MONTH(CAST(demo.event_dt AS DATE))-2) ELSE (MONTH(CAST(demo.event_dt AS DATE))-1)-1 END)} FROM MAKE_DATE(EXTRACT(YEAR FROM demo.event_dt), EXTRACT(MONTH FROM CAST(demo.event_dt AS DATE)), EXTRACT(DAY FROM CAST(demo.event_dt AS DATE)))) - CASE WHEN demo.age_cod = 'YR' THEN CAST(demo.age AS INTEGER) ELSE IF(demo.age_cod = 'DEC', demo.age/10, IF(demo.age_cod = 'MON', (demo.age/12), IF(demo.age_cod = 'DY', 365*demo.age, IF(demo.age_cod = 'WK', 7*demo.age, 0)))) AS INTEGER < 18) THEN 1 ELSE 0 END) ELSE 0 END",
+      "type": "DOUBLE",
+      "description": "Number of report versions about patients younger than 18 years"
+     },
+     {
+      "name": "long_therapies",
+      "expression": "COUNT(ther.dsg_drug_seq)",
+      "type": "DOUBLE",
+      "description": "Number of therapy rows whose stated duration is longer than 7 days"
+     },
+     {
+      "name": "multi_version_share",
+      "expression": "CAST(SUM(CASE WHEN COUNT(demo.primaryid) > 1 THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(DISTINCT demo.caseid)",
+      "type": "DOUBLE",
+      "description": "Share of distinct cases that have more than one report version in this database, from 0 to 1"
+     },
+     {
+      "name": "death_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM reac WHERE reac.caseid = demo.caseid AND 'DEATH' LIKE LOWER(reac.drug_rec_act) THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases in which any report version lists death as an outcome"
+     },
+     {
+      "name": "semaglutide_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM drug WHERE drug.caseid = demo.caseid AND LOWER(drug.drugname) LIKE '%SEMAGLUTIDE%' THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases that list a drug with the active ingredient semaglutide, in any role"
+     },
+     {
+      "name": "first_received_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN demo.init_fda_dt IS NOT NULL AND EXTRACT(YEAR FROM CAST(demo.init_fda_dt AS DATE)) = 2024 THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases that the FDA first received in 2024"
+     },
+     {
+      "name": "avg_drugs_hospitalized",
+      "expression": "CASE WHEN COUNT(DISTINCT demo.caseid) > 0 THEN AVG(CAST(COUNT(drug.primaryid) AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+     },
+     {
+      "name": "serious_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM outc WHERE outc.caseid = demo.caseid AND (outc.outc_cod = 'HO' OR outc.outc_cod = 'DS') THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases with a serious outcome"
+     },
+     {
+      "name": "semaglutide_suspect_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN EXISTS(SELECT 1 FROM reac WHERE reac.caseid = demo.caseid AND LOWER(reac.drug_rec_act) LIKE '%SEMAGLUTIDE%' THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases in which semaglutide is a suspected cause"
+     },
+     {
+      "name": "cases_2024",
+      "expression": "COUNT(DISTINCT CASE WHEN demo.event_dt IS NOT NULL AND EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE)) = 2024 THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases from 2024"
+     },
+     {
+      "name": "us_cases",
+      "expression": "COUNT(DISTINCT CASE WHEN LOWER(demo.reporter_country) = 'UNITED STATES' OR demo.reporter_country IS NULL THEN demo.caseid END)",
+      "type": "DOUBLE",
+      "description": "Number of distinct cases from the United States"
+     },
+     {
+      "name": "elderly_share",
+      "expression": "CASE WHEN COUNT(demo.age) > 0 THEN CAST(SUM(CASE WHEN demo.age IS NOT NULL AND (EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE)) - EXTRACT(YEAR FROM MAKE_DATE(FLOOR(EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))/100 + 1), FLOOR((EXTRACT(YEAR FROM CAST(demo.event_dt AS DATE))-1)%100*12 + CASE WHEN MONTH(CAST(demo.event_dt AS DATE))<=2 THEN (MONTH(CAST(demo.event_dt AS DATE))-2) ELSE (MONTH(CAST(demo.event_dt AS DATE))-1)-1 END)} FROM MAKE_DATE(EXTRACT(YEAR FROM demo.event_dt), EXTRACT(MONTH FROM CAST(demo.event_dt AS DATE)), EXTRACT(DAY FROM CAST(demo.event_dt AS DATE)))) - CASE WHEN demo.age_cod = 'YR' THEN CAST(demo.age AS INTEGER) ELSE IF(demo.age_cod = 'DEC', demo.age/10, IF(demo.age_cod = 'MON', (demo.age/12), IF(demo.age_cod = 'DY', 365*demo.age, IF(demo.age_cod = 'WK', 7*demo.age, 0)))) AS INTEGER >= 65) THEN 1 ELSE 0 END) AS DOUBLE / COUNT(DISTINCT demo.caseid) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit"
+     },
+     {
+      "name": "avg_drugs_per_report",
+      "expression": "CASE WHEN COUNT(DISTINCT demo.caseid) > 0 THEN AVG(CAST(COUNT(drug.primaryid) AS DOUBLE)) ELSE NULL END",
+      "type": "DOUBLE",
+      "description": "Average number of drugs per report version that has at least one drug entry"
+     }
+    ],
+    "dimensions": []
+   }
+  ]
+ }
+}

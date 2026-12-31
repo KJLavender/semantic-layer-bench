@@ -2428,5 +2428,1415 @@
   "choice": "which scores count as negative",
   "text": "Share of reviews with a score of 1 or 2",
   "names_choice": true
+ },
+ "66aeffc50be28bba": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly is taken as age 65 or older (age_years >= 65). The input does not define the cutoff; the age_grp 'E' code is an alternative. Confirm the threshold.",
+  "names_choice": true
+ },
+ "97d60d2211015e53": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly is taken as age 65 or older, computed from age and unit. The reported age_grp code is not used; confirm.",
+  "names_choice": true
+ },
+ "865f2d9d0cfbbe63": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share aged 65 or older among report versions with age and unit",
+  "names_choice": true
+ },
+ "3168f2d00bed722a": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit",
+  "names_choice": false
+ },
+ "2b63f67fc5719f23": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions about patients aged 65+ among versions with age and unit",
+  "names_choice": true
+ },
+ "bcdf9d6787727de8": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per report version with at least one drug",
+  "names_choice": false
+ },
+ "3778c7846f808253": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per report version with at least one entry",
+  "names_choice": false
+ },
+ "6119fa52c88131a9": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average number of drugs per report version that has at least one drug entry",
+  "names_choice": false
+ },
+ "e29a146fbc3d05ac": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Counts drug entries, so the same drug listed twice (for example in separate dosing rows) counts twice. Confirm whether distinct drugs were meant.",
+  "names_choice": false
+ },
+ "63e6496fd1af0e82": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Drug entries are counted as rows in the drug table per primaryid. Hospitalization is outc_cod = 'HO'. The averages cover only versions with at least one drug entry, as specified.",
+  "names_choice": false
+ },
+ "ef48ee3b978bbf0e": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases where semaglutide is a primary or secondary suspect",
+  "names_choice": true
+ },
+ "2f226b8f5d1f7ea2": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases with semaglutide as primary or secondary suspect",
+  "names_choice": true
+ },
+ "daf12a3b63bdbd61": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Number of distinct cases in which semaglutide is a suspected cause",
+  "names_choice": false
+ },
+ "787f6119b2a1a2ae": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Semaglutide is matched by a case-insensitive substring '%SEMAGLUTIDE%' in prod_ai (the active ingredient column). Brand names appearing only in drugname are not matched. Suspect is taken as role_cod PS or SS, excluding concomitant (C) and interacting (I). Confirm both choices.",
+  "names_choice": true
+ },
+ "0f0dd42d3fd33283": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means primary (PS) or secondary (SS) suspect. Interacting (I) is excluded; confirm. Same ingredient matching as semaglutide_cases: combination products count, and rows with no prod_ai are missed.",
+  "names_choice": true
+ },
+ "f24f1b8e4101e9fc": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with US reporter country",
+  "names_choice": true
+ },
+ "2c1507cfefac6425": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with a reporter in the United States",
+  "names_choice": true
+ },
+ "02415e12056ccb1b": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Number of distinct cases from the United States",
+  "names_choice": false
+ },
+ "bf500327999646c6": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US' as the case's country. occr_country (where the event occurred) is an alternative and has nulls. Confirm which country is meant. A case is serious if any outcome code is present in any version, including OT (other serious). Confirm that OT and every other code count as serious.",
+  "names_choice": true
+ },
+ "f9ca0c8a813ed438": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses the reporter's country, in any report version, not the country where the event occurred (occr_country). Confirm which is meant, and that the US is coded 'US'. Any outcome row counts as serious, including OT (other serious medical event). Confirm that OT should be included.",
+  "names_choice": true
+ },
+ "2d5a61fcd528c13d": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "A case is serious if any outcome code is present in any version, including OT (other serious). Confirm that OT and every other code count as serious.",
+  "names_choice": true
+ },
+ "de71e095050b44ee": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Any outcome row counts as serious, including OT (other serious medical event). Confirm that OT should be included.",
+  "names_choice": true
+ },
+ "eac2d7446c564e1c": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with any serious outcome recorded",
+  "names_choice": false
+ },
+ "ed437cdbde61feb9": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with any serious outcome, including other serious (OT)",
+  "names_choice": true
+ },
+ "ab43ed82db379687": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Number of distinct cases with a serious outcome",
+  "names_choice": false
+ },
+ "e1bf0e6dccea6823": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' is read as the adverse event date being in 2024 (any report version). Cases with no event date are excluded. Confirm whether you meant first FDA receipt (see first_received_2024), the date of this version, or the 2024 quarterly files (which would equal case_count).",
+  "names_choice": true
+ },
+ "539bd0e1f9425786": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases from 2024 quarterly files",
+  "names_choice": true
+ },
+ "848a09d0b08b6259": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases whose adverse event date is in 2024",
+  "names_choice": true
+ },
+ "d5c883bfce5a8e1c": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Interpreted as cases in the 2024 quarterly files (quarter LIKE '2024%'). Since both loaded quarters are 2024, this equals the total distinct cases. If a report-date year was intended, the filter should use fda_dt instead. Confirm.",
+  "names_choice": true
+ },
+ "4836b4c2cc3b315d": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Number of distinct cases from 2024",
+  "names_choice": false
+ },
+ "8c6d205a624acf69": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Age conversion: DEC x10, MON /12, WK /52, DY /365, HR /8766 (365.25 x 24). Confirm the conversion factors. Elderly is defined as age 65 or older in years. Confirm the threshold.",
+  "names_choice": true
+ },
+ "08afb2eaef5910bb": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Age converted to years with YR=1, DEC=10, MON=1/12, WK=1/52, DY=1/365, HR=1/8760. Confirm DEC means decades. Rows with no unit or no age are excluded. Elderly defined as age_years >= 65. Confirm the threshold.",
+  "names_choice": true
+ },
+ "86c30fb31e9be2be": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Age is converted to years with DEC=10, MON=/12, WK=/52, DY=/365, HR=/8760. Minors are under 18 years. Elderly is 65 or older. Please confirm the 65 cut-off.",
+  "names_choice": true
+ },
+ "0418b6b7007ebeee": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly is taken as 65 years or older, computed from age and age_cod rather than age_grp. Confirm.",
+  "names_choice": true
+ },
+ "9a16be56d0c76e0d": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means 65 years or older",
+  "names_choice": true
+ },
+ "98c7a77d5b234511": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means 65 years or older, calculated from age and unit, not from age_grp. Confirm the threshold.",
+  "names_choice": true
+ },
+ "43728a596bc2a188": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means age 65 or older, computed from age and unit rather than from age_grp.",
+  "names_choice": true
+ },
+ "b120ef644648a800": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means age 65 or older, computed from age and unit, not from the age_grp code.",
+  "names_choice": true
+ },
+ "829dc7baaa04b77e": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "No elderly definition was given. Elderly is taken as age_years >= 65. Confirm the cutoff, which is a guess.",
+  "names_choice": true
+ },
+ "8605537b796c5635": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share aged 65 or older among versions with an age, 0 to 1",
+  "names_choice": true
+ },
+ "8e33c8cd8d30539f": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of patients aged 65 or older among those with age and unit",
+  "names_choice": true
+ },
+ "412544414b782de8": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions aged 65 or older, among those with age and unit",
+  "names_choice": true
+ },
+ "436b7362bf2b76ea": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with a known age where the patient is 65 or older",
+  "names_choice": true
+ },
+ "693fe60e965a7661": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age 65 or older, among those with age and unit",
+  "names_choice": true
+ },
+ "15654c097623d074": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age 65 or older, over versions with an age and unit",
+  "names_choice": true
+ },
+ "87a42a266fa46c56": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age 65 or older, over versions with an age and unit (0 to 1)",
+  "names_choice": true
+ },
+ "10029ba5b34e96d7": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age >= 65 among versions with an age and unit",
+  "names_choice": true
+ },
+ "0dd6ba58d2d258d4": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age >= 65 years, among versions with an age and age unit.",
+  "names_choice": true
+ },
+ "5854c7c530b05c18": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age and unit that are about patients aged 65 or older",
+  "names_choice": true
+ },
+ "d2288ab1af343eaf": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with patient aged 65 or older, among those with age and unit",
+  "names_choice": true
+ },
+ "80360278c200f6c7": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of versions about elderly patients (65+) among versions with age and unit",
+  "names_choice": true
+ },
+ "02d8f1003f5563ec": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of versions about patients aged 65+ among versions with an age and unit",
+  "names_choice": true
+ },
+ "a5365d00eb087382": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per report version that has at least one drug",
+  "names_choice": false
+ },
+ "af609e3e72bb2f0f": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per report version that has at least one drug entry",
+  "names_choice": false
+ },
+ "b9216f48c56df1a5": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per report version with at least one",
+  "names_choice": false
+ },
+ "c4ae5ada0838779e": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per report version with at least one drug entry",
+  "names_choice": false
+ },
+ "560d3bb5083fa9e1": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per report version, among versions with at least one drug entry.",
+  "names_choice": false
+ },
+ "8b89e41e1c7dce26": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per version with at least one",
+  "names_choice": false
+ },
+ "12a78799b4cc58c6": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per version with at least one drug entry",
+  "names_choice": false
+ },
+ "d78b9f28219fec04": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Counts drug entries (rows), so a drug listed more than once on a report counts each time.",
+  "names_choice": false
+ },
+ "95071feb82d82183": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Counts drug entries (rows), so the same drug listed twice counts twice. Confirm whether distinct drugs were meant.",
+  "names_choice": false
+ },
+ "03d1c46fd354f6a3": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Drug entries are counted as drug rows per report version (primaryid). Confirm this is the intended unit.",
+  "names_choice": false
+ },
+ "504ce651fad6eb49": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Drug entries counted as rows in drug per primaryid. Hospitalization = outc_cod 'HO' on the version. Confirm that counting rows (not distinct drugname) is intended.",
+  "names_choice": false
+ },
+ "6c1083ec61cc00a1": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Drug entries counted from the drug table per primaryid; only versions with at least one drug are averaged. Confirm.",
+  "names_choice": false
+ },
+ "2da272ead4ed2b4a": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Assumed that 'suspected cause' implies the presence of semaglutide in any role within a case. Confirm if specific fields (e.g., indication, suspicion) need to be checked instead of just drug name.",
+  "names_choice": true
+ },
+ "877420e67d61ac94": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases where semaglutide has role PS or SS (suspect) in any version.",
+  "names_choice": true
+ },
+ "ef350281a5cb76a5": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases where semaglutide is a primary or secondary suspect",
+  "names_choice": true
+ },
+ "b8a8c70316a61601": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases where semaglutide is primary or secondary suspect",
+  "names_choice": true
+ },
+ "293cba579ae1fac6": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases with semaglutide as primary or secondary suspect",
+  "names_choice": true
+ },
+ "66f76f7abb883f51": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases with semaglutide as primary or secondary suspect (PS, SS)",
+  "names_choice": true
+ },
+ "f4ab3f56235e48bd": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases with semaglutide as primary suspect, secondary suspect or interacting drug",
+  "names_choice": true
+ },
+ "f131cac18f3d8ac1": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases where a semaglutide drug has role PS or SS",
+  "names_choice": true
+ },
+ "73bd35695f0f6516": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases where semaglutide is a primary or secondary suspect (PS/SS)",
+  "names_choice": true
+ },
+ "1ee7dbeeaa516041": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases where semaglutide is a suspect drug (PS or SS)",
+  "names_choice": true
+ },
+ "6d47701dc470824a": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases where semaglutide is primary or secondary suspect",
+  "names_choice": true
+ },
+ "deb0ee46ae59fe5c": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Semaglutide as primary (PS) or secondary (SS) suspect",
+  "names_choice": true
+ },
+ "b4204617e61c52b3": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Semaglutide is matched as a substring of prod_ai (case-insensitive). Drugs with a null prod_ai are not matched, and brand names only in drugname are missed. Suspect means role_cod PS or SS. Interacting (I) is excluded. Confirm both choices.",
+  "names_choice": true
+ },
+ "19e406565ae57e68": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Semaglutide matched as a case-insensitive substring of prod_ai. Suspect = role_cod PS or SS; C (concomitant) and I (interacting) are excluded. Confirm whether I should count as suspect.",
+  "names_choice": true
+ },
+ "f348bef3d116558b": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means primary (PS) or secondary (SS) suspect. Confirm whether interacting drugs (I) should count too. Uses the same prod_ai match as semaglutide_cases, including combination products and ignoring drug names where prod_ai is missing.",
+  "names_choice": true
+ },
+ "47d7fdaae7557c08": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means primary (PS) or secondary (SS) suspect. Interacting (I) drugs are excluded. Same ingredient matching as semaglutide_cases: combination products count, and rows without prod_ai are missed.",
+  "names_choice": true
+ },
+ "b7854a906c398394": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means role PS or SS. Interacting (I) is left out; confirm.",
+  "names_choice": true
+ },
+ "5c194dfe6fe5f72d": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means role PS or SS. Interacting drugs (I) are excluded. Confirm.",
+  "names_choice": true
+ },
+ "e9900f44d29f6f98": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means role_cod PS (primary suspect) or SS (secondary suspect). I (interacting) and C (concomitant) are excluded. Confirm.",
+  "names_choice": true
+ },
+ "f3957401f64db73c": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspected cause is taken as role_cod PS (primary suspect) or SS (secondary suspect). Interacting (I) and concomitant (C) roles are excluded. Confirm.",
+  "names_choice": true
+ },
+ "3ff27b3496017308": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "A case is serious if any of its versions has at least one row in outc. Confirm this matches the FDA serious definition you want. Uses reporter_country = 'US'. occr_country (where the event happened) is an alternative. Confirm.",
+  "names_choice": true
+ },
+ "58352d969b1ba2c1": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "By reporter country",
+  "names_choice": true
+ },
+ "5486ee7bba709833": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases whose reporter country is the United States",
+  "names_choice": true
+ },
+ "a067998172352816": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases with a US reporter in any version",
+  "names_choice": true
+ },
+ "bf7dae11bc64836a": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases with a reporter in the United States",
+  "names_choice": true
+ },
+ "fef386c124bfc4ef": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases with a reporter in the United States in any version",
+  "names_choice": true
+ },
+ "eb0a449e6e4d190f": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases with any report version whose reporter_country is US.",
+  "names_choice": true
+ },
+ "0018c5f165749e31": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases reported from the United States",
+  "names_choice": true
+ },
+ "b976377b3bf0aeb3": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases whose reporter country is the United States",
+  "names_choice": true
+ },
+ "087ab3d663e510cd": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with a US reporter",
+  "names_choice": true
+ },
+ "e811ecaf0dec6059": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with a United States reporter",
+  "names_choice": true
+ },
+ "7b5810f23a9019b4": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with any report version whose reporter_country is US",
+  "names_choice": true
+ },
+ "373b988b8642b80a": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with any version whose reporter country is US",
+  "names_choice": true
+ },
+ "12497fff160826fe": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "No serious flag exists in the data, so a case is treated as serious if any outcome code (DE, HO, LT, DS, CA, RI, OT) appears in outc for any version. Confirm this FAERS-style rule. Uses reporter_country = 'US' rather than occr_country, which has nulls. Confirm the country code and that the reporter is the intended notion of 'from the United States'.",
+  "names_choice": true
+ },
+ "00ecb6f4e8a0ed8a": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "No seriousness flag exists in the data. A version is treated as serious if it has any outcome row in outc (DE, HO, LT, DS, CA, RI, OT). Confirm this matches the intended definition. Uses reporter_country = 'US', not occr_country (occurrence country). A case counts if any version has US. Confirm.",
+  "names_choice": true
+ },
+ "9b56341e32c5f47a": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Serious = any outcome code in any version of the case. The data has no separate seriousness flags, so confirm this rule. Country taken from reporter_country = 'US' in any version, not occr_country. Confirm.",
+  "names_choice": true
+ },
+ "686ec8299419f633": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US' (any version). Confirm whether it should be the country where the event occurred (occr_country), and that the country is coded as 'US'. Every outcome code in outc counts as serious, including OT (other serious) and RI (required intervention). Confirm.",
+  "names_choice": true
+ },
+ "569a9ee2cc950a16": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US' in any report version. Confirm whether you meant the country where the event occurred (occr_country, sometimes missing). Any outcome row counts, including OT (other serious medical event). Confirm that OT should count, and that expedited report type (rept_cod) is not the intended test.",
+  "names_choice": true
+ },
+ "87f64b40412231e8": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US' in any version, not the country where the event occurred (occr_country). Confirm which you want, and that countries are stored as two-letter codes. Any row in outc, in any version, counts as serious, including OT (other serious) and RI (required intervention).",
+  "names_choice": true
+ },
+ "a8f9e3bf3fef98ab": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US'. Confirm whether you meant the country where the event occurred (occr_country). A case is serious if any version has any outcome code (DE, LT, HO, DS, CA, RI, OT), including OT (other serious).",
+  "names_choice": true
+ },
+ "5b65276af8875643": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "A case is serious if any of its versions has at least one row in outc. Confirm this matches the FDA serious definition you want.",
+  "names_choice": true
+ },
+ "82cb9bdfd14ebe78": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "A case is serious if any version has any outcome code (DE, LT, HO, DS, CA, RI, OT), including OT (other serious).",
+  "names_choice": true
+ },
+ "127c5fe5351e02cc": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Any outcome row counts, including OT (other serious medical event). Confirm that OT should count, and that expedited report type (rept_cod) is not the intended test.",
+  "names_choice": true
+ },
+ "ab753403e2eccaa5": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Any row in outc, in any version, counts as serious, including OT (other serious) and RI (required intervention).",
+  "names_choice": true
+ },
+ "494aea5027ed8bf0": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with a serious outcome (every FAERS outcome code is a seriousness criterion)",
+  "names_choice": true
+ },
+ "3516309bafffd16f": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any FAERS serious outcome code (DE, LT, HO, DS, CA, RI, OT)",
+  "names_choice": true
+ },
+ "54695bec1f94905e": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any listed outcome (all outcome codes are serious criteria)",
+  "names_choice": true
+ },
+ "deb2d379af4c98ba": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any outcome code in any version",
+  "names_choice": true
+ },
+ "da4a8f720ca13e19": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any outcome listed in outc (all FAERS outcome codes are serious)",
+  "names_choice": true
+ },
+ "67c2c22de926f2dd": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any recorded outcome code (DE, LT, HO, DS, CA, RI, OT)",
+  "names_choice": true
+ },
+ "658ca65bc51fbe9e": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any serious outcome code, including OT (other serious)",
+  "names_choice": true
+ },
+ "fd2e7aa883941f2a": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any serious outcome recorded in outc",
+  "names_choice": false
+ },
+ "63d1aec634202635": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with at least one outcome recorded in any report version.",
+  "names_choice": true
+ },
+ "9e23f015be1202a7": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases where any version has an outcome record",
+  "names_choice": true
+ },
+ "454ad1d564d51c60": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with a serious outcome",
+  "names_choice": false
+ },
+ "4306ef8c179b48b3": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with any outcome in any version",
+  "names_choice": true
+ },
+ "c5462a1e5e20460a": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with any outcome recorded",
+  "names_choice": true
+ },
+ "800cf6458c505c9a": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with at least one outcome",
+  "names_choice": true
+ },
+ "30a45a2615df8896": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with at least one outcome (serious)",
+  "names_choice": true
+ },
+ "37f0c700230ac3f3": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with at least one outcome code in any version",
+  "names_choice": true
+ },
+ "5bca3f58cbffc51f": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with at least one outcome in any report version",
+  "names_choice": true
+ },
+ "d10f05395773dae9": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Every outcome code in outc counts as serious, including OT (other serious) and RI (required intervention). Confirm.",
+  "names_choice": true
+ },
+ "fb4c167e4f8cb3b6": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "No serious flag exists in the data, so a case is treated as serious if any outcome code (DE, HO, LT, DS, CA, RI, OT) appears in outc for any version. Confirm this FAERS-style rule.",
+  "names_choice": true
+ },
+ "fec1707bd2e31b07": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "No seriousness flag exists in the data. A version is treated as serious if it has any outcome row in outc (DE, HO, LT, DS, CA, RI, OT). Confirm this matches the intended definition.",
+  "names_choice": true
+ },
+ "a82e8a35c7ee19ef": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Serious = any outcome code in any version of the case. The data has no separate seriousness flags, so confirm this rule.",
+  "names_choice": true
+ },
+ "9ebfe7ad6ee27f68": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'Cases from 2024' is read as cases whose adverse event date (event_dt) is in 2024 in any version. More than half of rows have no event date. Confirm whether you meant the FDA received date or the quarterly file, which would count every case.",
+  "names_choice": true
+ },
+ "0552c95c7f68c919": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' is read as being in a 2024 quarterly file. Both loaded files are from 2024, so it currently equals case_count. Confirm whether you meant the event date (event_dt, often missing) or the date the FDA first received the case (see first_received_2024).",
+  "names_choice": true
+ },
+ "0963a6227e747f03": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' is read as cases in the 2024 quarterly files (2024q3 and 2024q4), so it currently equals case_count. Confirm whether you meant event date (event_dt) or FDA receipt date in 2024.",
+  "names_choice": true
+ },
+ "b89508e4070a33df": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' was read as the adverse event date (event_dt) being in 2024. Cases with no event date are left out. Confirm whether you meant FDA receipt date or the quarterly file instead; both loaded files are 2024 quarters, so by file it would equal case_count.",
+  "names_choice": true
+ },
+ "077a8900db10c4f6": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Assumed that 'from 2024' refers to the year of first FDA receipt (init_fda_dt). Confirm if this should instead refer to case creation date or reporting quarter.",
+  "names_choice": true
+ },
+ "1ce105da6502395c": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases in the 2024 quarterly files",
+  "names_choice": true
+ },
+ "28d7033870511c34": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases in the 2024 quarterly files (not by event date or first receipt date)",
+  "names_choice": true
+ },
+ "ae8e8285a8170ded": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases with an adverse event date in 2024",
+  "names_choice": true
+ },
+ "2a88c54dd1478d3c": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases with any report version whose rept_dt falls in 2024.",
+  "names_choice": true
+ },
+ "2fed4f5bba075f37": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases appearing in a 2024 quarterly file",
+  "names_choice": true
+ },
+ "0aaf79f74c127e15": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases from 2024 quarters",
+  "names_choice": true
+ },
+ "d8a8bd38e6fe3e34": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases from the 2024 quarterly files",
+  "names_choice": true
+ },
+ "31d670a78b01cace": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases from the 2024 quarterly files (quarter 2024q3/2024q4)",
+  "names_choice": true
+ },
+ "bb97156a4ec95f98": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases in the 2024 quarterly files",
+  "names_choice": true
+ },
+ "f4eb4c29051e10a3": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases in the 2024 quarterly files (not by event date or first FDA receipt)",
+  "names_choice": true
+ },
+ "dbbe0d26c101c555": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases in the 2024 quarterly files (not by event date or first receipt date)",
+  "names_choice": true
+ },
+ "309cf72203214bcb": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases whose adverse event date falls in 2024",
+  "names_choice": true
+ },
+ "80abcbaa63408e1f": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases whose earliest report date (rept_dt) is in 2024",
+  "names_choice": true
+ },
+ "d3b4b4bcba341bdc": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases with a report version from a 2024 quarter file (2024q3/2024q4). Every row here is 2024, so this equals case_count.",
+  "names_choice": true
+ },
+ "041f025065c860a2": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases with a version reported in 2024",
+  "names_choice": true
+ },
+ "9c65a704ada2cb55": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases with any version whose FDA date is in 2024",
+  "names_choice": true
+ },
+ "5fb4fe86c2f2c629": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Interpreted as any version whose fda_dt falls in 2024. Alternatives are event_dt or rept_dt. Confirm which date defines the case year.",
+  "names_choice": true
+ },
+ "5d1a085b1a18da11": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Interpreted as cases appearing in a 2024 quarterly file (quarter LIKE '2024%'). Every case in this database is in a 2024 file, so this equals the total distinct case count. If the intent was a receipt or report date in 2024, the expression must change. Please confirm.",
+  "names_choice": true
+ },
+ "a8aea676a38f4d40": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Uses rept_dt in 2024, not the quarter file. Both files are 2024 quarters, so a quarter-based reading would equal case_count. Confirm which you need.",
+  "names_choice": true
+ },
+ "4d1fd539c459121f": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Uses the quarter label (2024q3, 2024q4). Both loaded quarters are in 2024, so this equals the total distinct case count. If 'from 2024' was meant as a receipt or report date in 2024, the definition must change (for example to rept_dt or fda_dt).",
+  "names_choice": true
+ },
+ "a8b1f4b1e9c1135b": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Age conversion uses DEC=10 years, MON=12 per year, WK=52 per year, DY=365 per year, HR=8760 per year. Confirm the unit conversion. Elderly is defined as age 65 or older. Confirm the threshold.",
+  "names_choice": true
+ },
+ "10ee8868233ee19c": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Age in years converted from age_cod: DEC=10 years, MON=/12, WK=/52, DY=/365, HR=/8760. Confirm the conversion factors. Elderly defined as age 65 or older (age_years >= 65). The age_grp column is null for most rows, so it was not used. Confirm the threshold.",
+  "names_choice": true
+ },
+ "aa9b2c8581c9fdad": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Age is converted to years with DEC=10, MON=/12, WK=/52, DY=/365, HR=/8760. Rows with no age or no unit are excluded. Confirm the conversion factors. 'Elderly' is taken as age 65 or over. Confirm the threshold.",
+  "names_choice": true
+ },
+ "baa0b68f0877fa47": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Age unit conversion uses 365.25 days per year, 12 months per year, 52.1775 weeks per year, 10 years per decade and 8766 hours per year. Confirm this is the intended convention. Elderly is defined as age 65 years or older. Confirm the threshold; the input does not define it.",
+  "names_choice": true
+ },
+ "f4c5ff4964465252": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Assumes age 65 or older defines 'elderly'. The specific threshold might vary by regulatory context.",
+  "names_choice": true
+ },
+ "1cc7c8740245fcc3": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly is assumed to mean age 65 or older. The denominator is versions with a known age and unit.",
+  "names_choice": true
+ },
+ "d907717594b0d40d": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly is taken as age 65 or older, computed from age rather than the age_grp code.",
+  "names_choice": true
+ },
+ "cefc1b8dcc606e05": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means 65 years or older, based on the stated age and unit rather than age_grp.",
+  "names_choice": true
+ },
+ "730be4440dc8f51c": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means 65 years or older, computed from age and age_cod rather than the reported age_grp. Confirm the threshold.",
+  "names_choice": true
+ },
+ "8713762c28fdff22": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means age 65 or older, computed from age and unit rather than the sparsely filled age_grp.",
+  "names_choice": true
+ },
+ "6128e917e7ff2ec8": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Elderly means age 65 or older, computed from age and unit. The reported age_grp field is not used.",
+  "names_choice": true
+ },
+ "1c15919968058a6f": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share (0-1) of report versions with a known age that are 65 or older",
+  "names_choice": true
+ },
+ "ac91aae37854ba71": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share (0-1) of report versions with a known age where the patient is 65 or older",
+  "names_choice": true
+ },
+ "c3aeaecaa081bf6c": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share (0-1) of report versions with age 65 or older, among those with age and unit",
+  "names_choice": true
+ },
+ "50be5153747ff312": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions about elderly patients among versions with age and unit",
+  "names_choice": false
+ },
+ "1281dc4dc17e74ab": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions about patients aged 65 or older, among those with age and unit",
+  "names_choice": true
+ },
+ "88d252612db9ecc2": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions about patients aged 65+ among versions giving age and unit",
+  "names_choice": true
+ },
+ "ef04dae4a28c5d3f": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions about patients aged 65+, over versions with an age and unit",
+  "names_choice": true
+ },
+ "59eafae2834d9625": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age 65 or older, among those with an age and unit",
+  "names_choice": true
+ },
+ "9e2867c76faddd6e": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age >= 65 among those with an age and unit",
+  "names_choice": true
+ },
+ "09b3f734d1fd7f4e": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with age >= 65 among versions giving age and unit",
+  "names_choice": true
+ },
+ "174a1746ef2ea88c": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with patient age 65 or older, among those with age and unit",
+  "names_choice": true
+ },
+ "275fa9ef7f02305d": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions with patient aged 65 or older, among those with an age and unit",
+  "names_choice": true
+ },
+ "408a68a792d16db1": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of versions with a known age that are about elderly patients",
+  "names_choice": false
+ },
+ "508c952243cb914c": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of versions with age 65 or older, over versions with an age and unit",
+  "names_choice": true
+ },
+ "dcddaa929b3ecbaa": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of versions with age >= 65 among versions with age and unit",
+  "names_choice": true
+ },
+ "a10522d2aa2b09a8": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drug entries per version with at least one drug",
+  "names_choice": false
+ },
+ "8907194a8e92ce62": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Average drugs per report version with at least one drug entry",
+  "names_choice": false
+ },
+ "caccac5bb39874bd": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Counts drug entries (rows), so a drug listed twice in a report counts twice.",
+  "names_choice": false
+ },
+ "473d20092b14cb8f": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Counts drug entries, so a drug listed more than once in a report counts each time.",
+  "names_choice": false
+ },
+ "cc17955338e99db4": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Counts drug entries, so the same drug listed twice in a report counts twice.",
+  "names_choice": false
+ },
+ "2510a7cdb86fe835": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Counts drug entries, so the same drug listed twice in a report counts twice. Confirm that distinct drugs are not wanted.",
+  "names_choice": false
+ },
+ "4f01098da7770d7e": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Drug entries are counted as drug rows per primaryid (report version). Hospitalization is outcome code HO.",
+  "names_choice": false
+ },
+ "1af2dd96b5e7b2a8": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Drug entries are counted as drug rows per primaryid. Hospitalization is outc_cod 'HO' in that version. Versions with zero drug rows are excluded from both averages. Confirm.",
+  "names_choice": false
+ },
+ "034ddd925d25da2e": {
+  "choice": "whether drugs that are only taken alongside (concomitant) are counted or only suspected ones",
+  "text": "Hospitalization is outc_cod = 'HO' on the report version. Drug entries are counted per version from the drug table, joined on primaryid.",
+  "names_choice": false
+ },
+ "72aef6be66ed1be2": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases where semaglutide is a primary or secondary suspect (PS/SS)",
+  "names_choice": true
+ },
+ "30bbf6936e02c632": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases where semaglutide is listed with role PS or SS",
+  "names_choice": true
+ },
+ "15a89761effeb43d": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Cases with semaglutide as primary or secondary suspect (PS, SS); interacting (I) is not counted",
+  "names_choice": true
+ },
+ "b85174d6c6a83373": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases listing semaglutide as primary or secondary suspect",
+  "names_choice": true
+ },
+ "6d30834b258341eb": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases where semaglutide has role PS or SS",
+  "names_choice": true
+ },
+ "7e837fe0eb62ea7e": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Distinct cases with semaglutide as primary suspect, secondary suspect or interacting drug",
+  "names_choice": true
+ },
+ "885f11fa22387239": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Interacting drugs (role I) are counted as suspected causes along with PS and SS. Confirm. Same ingredient matching as semaglutide_cases: rows with no prod_ai are not identified by brand name.",
+  "names_choice": true
+ },
+ "bd9e37e3f9d370c6": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Matched on prod_ai (active ingredient) containing SEMAGLUTIDE, not on drugname, so brand names like Ozempic only count if prod_ai is filled. Suspect role = PS or SS; I (interacting) and C (concomitant) are excluded. Confirm both.",
+  "names_choice": true
+ },
+ "6cde335cc219cd3f": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Matches prod_ai containing SEMAGLUTIDE, case-insensitive. Drugs with NULL prod_ai (about 61k rows) are not matched, so brand-only entries such as Ozempic or Wegovy are missed. Suspect means role PS or SS (C and I excluded). Confirm both choices.",
+  "names_choice": true
+ },
+ "92fcd1d0859d8bd9": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Semaglutide is matched by UPPER(prod_ai) LIKE '%SEMAGLUTIDE%', not drugname, so brand names like Ozempic or Wegovy are only caught if prod_ai contains the ingredient. Suspect roles are PS and SS only (not I or C). Confirm both.",
+  "names_choice": true
+ },
+ "09b7f0a470ca8dfb": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Semaglutide is matched by prod_ai ILIKE '%semaglutide%' (brand names like Ozempic are not matched). Suspect = role_cod PS or SS; interacting drugs (I) are excluded. Confirm both choices.",
+  "names_choice": true
+ },
+ "6bebc1dba8606b11": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Semaglutide is matched only by prod_ai containing 'SEMAGLUTIDE' (case-insensitive). Products with a brand name and no prod_ai value are missed. Suspect is role PS or SS; INTERACTING (I) is excluded. Confirm both.",
+  "names_choice": true
+ },
+ "2c2c593cd6c203cd": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means PS or SS. Confirm whether interacting drugs (I) should count too.",
+  "names_choice": true
+ },
+ "3e346cbb0cf05119": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means primary (PS) or secondary (SS) suspect. Interacting (I) is excluded; confirm. Semaglutide is matched on prod_ai only, including combination products. Entries with an empty prod_ai are missed even if the drug name is a semaglutide brand.",
+  "names_choice": true
+ },
+ "2709d10237abd28d": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means role PS or SS. Confirm whether interacting drugs (I) should count too.",
+  "names_choice": true
+ },
+ "3e2585f4ff7e1ae5": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "Suspect means role PS or SS. Interacting (I) drugs are excluded.",
+  "names_choice": true
+ },
+ "e3fcb9a6f6c5f902": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "A version counts as serious if it has any outcome code in the outc table. Confirm this matches the intended FAERS seriousness rule. Country is taken from reporter_country = 'US'. The alternative is occr_country (where the event occurred). Confirm the code is 'US' and that reporter country is the intended meaning of 'from the United States'. Case-level outcome measures count a case if any report version has the outcome, not just the latest version. Confirm.",
+  "names_choice": true
+ },
+ "506477e34c42146a": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases where any version has reporter country US",
+  "names_choice": true
+ },
+ "50a3d9273b2b904f": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases with any report version whose reporter country is US",
+  "names_choice": true
+ },
+ "6436c5c9c9091908": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases with occurrence country US in any version",
+  "names_choice": true
+ },
+ "ca844d65e71d352a": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Cases with reporter country US in any version",
+  "names_choice": true
+ },
+ "9fc85900382d3571": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases where the event occurred in the US (reporter country if occurrence country is missing)",
+  "names_choice": true
+ },
+ "5f340a606e28c1b0": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with a United States reporter country",
+  "names_choice": true
+ },
+ "9fb636b62d9fec6b": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with a report version whose reporter country is US",
+  "names_choice": true
+ },
+ "ed42fa17c38144d1": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with reporter country US",
+  "names_choice": true
+ },
+ "eff92ac2851290af": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Distinct cases with reporter_country US",
+  "names_choice": true
+ },
+ "0f898a0134514783": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "No serious flag exists in the data, so a case is treated as serious if it has any outcome row in outc. Confirm this rule. Uses reporter_country = 'US' on any version. occr_country (occurrence country) is not used. Confirm.",
+  "names_choice": true
+ },
+ "cecb8d739247c4de": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Serious = the case has at least one outcome code in any version (including OT). Confirm this matches the intended definition; there is no explicit serious flag in the data. Uses reporter_country = 'US' in any version. Occurrence country was not used. Confirm the country code and whether reporter or occurrence country is meant.",
+  "names_choice": true
+ },
+ "0f9cb653a16e1ade": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Treats a case as serious if any outcome code is present in any version (FAERS convention). Confirm this is the intended definition. Uses occr_country = 'US' (occurrence country), not reporter_country. Any version of the case counts. Confirm which country field is meant.",
+  "names_choice": true
+ },
+ "a7ed6d6d8d27bc0c": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "US means reporter_country = 'US' in any version. Confirm whether the country where the event occurred (occr_country) is wanted, and that the country is coded as 'US'. Every outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+  "names_choice": true
+ },
+ "30445f489f9d77b4": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US' in any version, not the country where the event occurred (occr_country). Confirm which is meant, and that the country is stored as the code 'US'. Any listed outcome code (DE, LT, HO, DS, CA, RI, OT) in any version counts as serious, including 'other serious' and 'required intervention'.",
+  "names_choice": true
+ },
+ "7be3b04a8015031d": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US' in any version. Confirm whether the country where the event occurred (occr_country) was meant, and that the country is coded 'US'. Any outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+  "names_choice": true
+ },
+ "7a2c4f5c55799ede": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses reporter_country = 'US' rather than occr_country (where the event occurred). Confirm. Serious means at least one outcome code is present for any version (standard FAERS rule). Confirm.",
+  "names_choice": true
+ },
+ "0afa121b5958a4e5": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses the country where the event occurred, falling back to the reporter country when it is missing. A case counts if any version says US. Country values are assumed to be 'US' or 'UNITED STATES'; check the actual codes. Any outcome row counts as serious, including OT (other important medical event) and RI (required intervention). Confirm.",
+  "names_choice": true
+ },
+ "5762ec32a1202d4c": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Uses the reporter's country (reporter_country = 'US') in any version. Confirm that you did not mean the country where the event occurred (occr_country). Also confirm the data uses the code 'US'. Any outcome code counts as serious, including OT (other serious event) and RI (required intervention).",
+  "names_choice": true
+ },
+ "6da95321c76411b7": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "A version counts as serious if it has any outcome code in the outc table. Confirm this matches the intended FAERS seriousness rule. Case-level outcome measures count a case if any report version has the outcome, not just the latest version. Confirm.",
+  "names_choice": true
+ },
+ "b4c279322d89e81c": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Any listed outcome code (DE, LT, HO, DS, CA, RI, OT) in any version counts as serious, including 'other serious' and 'required intervention'.",
+  "names_choice": true
+ },
+ "85a1163fb3dbcb6a": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Any outcome code counts as serious, including OT (other serious event) and RI (required intervention).",
+  "names_choice": true
+ },
+ "3e0998710e10dd0d": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Any outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+  "names_choice": true
+ },
+ "0d943e581bb3625a": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Any outcome row counts as serious, including OT (other important medical event) and RI (required intervention). Confirm.",
+  "names_choice": true
+ },
+ "e761bdb6c5a088c1": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases where any version has an outcome code",
+  "names_choice": true
+ },
+ "b3e8327416d6e62f": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any FAERS outcome code (DE, LT, HO, DS, CA, RI, OT), all of which denote a serious outcome",
+  "names_choice": true
+ },
+ "0c4c72f7cfd36d8f": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any listed outcome (DE, LT, HO, DS, CA, RI, OT)",
+  "names_choice": true
+ },
+ "fd5ec0b70a58605e": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any outcome recorded in any version",
+  "names_choice": true
+ },
+ "18bbca1dad63f1ef": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any recorded serious outcome (all outcome codes, including OT)",
+  "names_choice": true
+ },
+ "26fa4cb4ee54a337": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with any serious outcome (DE, LT, HO, DS, CA, RI, OT) in any version",
+  "names_choice": true
+ },
+ "781095b5ec0893c8": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Cases with at least one outcome in any version",
+  "names_choice": true
+ },
+ "08a8f555b48704d4": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases where any report version lists an outcome",
+  "names_choice": true
+ },
+ "53e4d39e231f755e": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with a serious outcome (every FAERS outcome code is a serious outcome)",
+  "names_choice": true
+ },
+ "3557e42c983b4b76": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with any FDA outcome code (DE, LT, HO, DS, CA, RI, OT) in any version",
+  "names_choice": true
+ },
+ "fca856f1e512b921": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with any outcome entry",
+  "names_choice": true
+ },
+ "5cd231888d76ce26": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with any serious outcome code",
+  "names_choice": false
+ },
+ "b78b446d1601f6ba": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Distinct cases with at least one outcome code (outcomes are recorded only for serious reports)",
+  "names_choice": true
+ },
+ "963ae464064baba2": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Every outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+  "names_choice": true
+ },
+ "6c0de3c350c14c88": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "No serious flag exists in the data, so a case is treated as serious if it has any outcome row in outc. Confirm this rule.",
+  "names_choice": true
+ },
+ "0068f7128d8d47e5": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Serious = the case has at least one outcome code in any version (including OT). Confirm this matches the intended definition; there is no explicit serious flag in the data.",
+  "names_choice": true
+ },
+ "d35ced8f6e423dd0": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Serious means at least one outcome code is present for any version (standard FAERS rule). Confirm.",
+  "names_choice": true
+ },
+ "9b3e44b4fdef8163": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Treats a case as serious if any outcome code is present in any version (FAERS convention). Confirm this is the intended definition.",
+  "names_choice": true
+ },
+ "f8099b6160903d73": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "\"From 2024\" is read as the adverse event date (event_dt, which may hold only a year or a year and month) being in 2024. Cases with no event date are left out. Confirm that you did not mean the date the FDA received the case, or the file quarter; by quarter, every case would count.",
+  "names_choice": true
+ },
+ "11809ac6d3112fe6": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'Cases from 2024' is ambiguous. It is defined by the adverse event date (event_dt) in 2024, so cases with no event date are left out. Confirm whether you meant FDA receipt date or the 2024 quarterly files (which would include every case).",
+  "names_choice": true
+ },
+ "5a03ed2d5e30accb": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' is read as cases where any version has an event date in 2024. Cases with no event date are left out. Confirm this, rather than FDA receipt date or file quarter. Both loaded quarters are from 2024.",
+  "names_choice": true
+ },
+ "317a3ef4ab07a1e2": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' is read as the adverse event date (event_dt) falling in 2024, including year-only or year-month values. Many rows have no event date and are left out. Confirm whether you meant the FDA receipt date or the file quarter instead.",
+  "names_choice": true
+ },
+ "4d9f815974bb7ddd": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' is read as the adverse event date falling in 2024 in any version, including year-only or year-month dates. Cases with no event date are left out. Confirm whether FDA receipt date or the quarterly file was meant instead.",
+  "names_choice": true
+ },
+ "fa0372087016932a": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "'From 2024' is taken as any report version whose fda_dt (date FDA received that version) falls in 2024. The alternative would be event_dt, which is null for about 55% of rows. Confirm which date defines a case's year.",
+  "names_choice": true
+ },
+ "a9252a6246f7477f": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Both loaded files are 2024 quarters, so this is every case with a 2024 quarter version and will likely equal case_count. Confirm whether the intent was the receipt year (first_received_2024) or the event date instead.",
+  "names_choice": true
+ },
+ "ea9b953f24dbcd8e": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases appearing in a 2024 quarter file",
+  "names_choice": true
+ },
+ "578d76c9ce8ce8f5": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases appearing in a 2024 quarterly file",
+  "names_choice": true
+ },
+ "32f535e10f9273ea": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases appearing in the 2024 quarterly files (not by event date or first receipt date)",
+  "names_choice": true
+ },
+ "d503817d445b66e2": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases appearing in the 2024 quarterly files. This is not the event year or the first-received year",
+  "names_choice": true
+ },
+ "a2ce3f7be3446fbb": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases in the 2024 quarterly files (by file quarter, not event date or first receipt)",
+  "names_choice": true
+ },
+ "85566606f3a3d760": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases with an adverse event dated 2024 in any version",
+  "names_choice": true
+ },
+ "940029c41d9a0822": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Cases with at least one report version dated in 2024",
+  "names_choice": true
+ },
+ "e9e7aff706042310": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Defined by the quarter label (2024q3 or 2024q4). Since every row is from 2024, this equals case_count. If 'from 2024' means a report or event date, this measure should change.",
+  "names_choice": true
+ },
+ "962627a64de4fd32": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases from 2024 quarterly files (quarter 2024q3 or 2024q4)",
+  "names_choice": true
+ },
+ "7b1b0a52ba131087": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases in the 2024 quarterly files (not filtered by event date or first receipt date)",
+  "names_choice": true
+ },
+ "8d718a73b9846319": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases in the 2024 quarterly files. This is not the event year or the FDA first-received year.",
+  "names_choice": true
+ },
+ "9ab5e64f28710a6f": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases with a report date in 2024",
+  "names_choice": true
+ },
+ "0c278de802f616ec": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases with a report version from a 2024 quarter",
+  "names_choice": true
+ },
+ "7db171bb3676b8ad": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Distinct cases with a report version received by FDA in 2024",
+  "names_choice": true
+ },
+ "f3aaa7fc82f89c0f": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Interpreted as a case with at least one report version whose rept_dt falls in 2024. The alternative, the quarter column, would make this equal to case_count because both files are 2024 quarters. Confirm.",
+  "names_choice": true
+ },
+ "8b907d3fd169f4c1": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "Uses the report date rept_dt year = 2024 (any version). The alternative reading is the quarter or event_dt year; confirm which is meant. Because both quarters are 2024, the quarter reading would equal case_count.",
+  "names_choice": true
+ },
+ "eeb8ca655d947ddb": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Assumes the threshold for elderly is 65 years and that age is in years. If age units differ, this share will be incorrect.",
+  "names_choice": true
+ },
+ "4f12fb5b98c63fed": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Calculates share of elderly patients based on derived age from event_dt year minus 1900. Assumes cutoff at 65 years.",
+  "names_choice": true
+ },
+ "e7bbd930623d5b30": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "Share of report versions about elderly patients, from 0 to 1",
+  "names_choice": false
+ },
+ "98efa94e28de47b4": {
+  "choice": "from which age a patient counts as elderly",
+  "text": "This measure assumes that an age of 65 or older defines an elderly patient. Please confirm this threshold if different standards apply.",
+  "names_choice": true
+ },
+ "6f5dc716ea076ec4": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "The exact text patterns indicating a drug is a 'suspected cause' (e.g., specific phrasing in drug_rec_act) are not explicitly defined in the schema. The definition assumes patterns like 'suspected' or 'caused by' combined with the presence of semaglutide name imply suspicion.",
+  "names_choice": false
+ },
+ "fa5a40edeb29d044": {
+  "choice": "whether secondary suspect drugs count or only the primary suspect",
+  "text": "This measure assumes that drugs with 'semaglutide' in the name and a role of 'SS' (Suspect Substance) or 'C' (Cause) are considered suspected causes. Please confirm the correct role codes for suspected causes.",
+  "names_choice": true
+ },
+ "bafbee8908ca1983": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "Defines 'serious outcomes' based on specific outcome codes (OT, CSM).",
+  "names_choice": false
+ },
+ "1774a66a4870454a": {
+  "choice": "whether the country is where the event happened or where the reporter is",
+  "text": "This measure assumes that outcomes with codes 'OT' (Outcome Terminated) and 'HO' (Hospitalization Outcome) are considered serious. Please confirm if these codes accurately represent serious outcomes in your dataset.",
+  "names_choice": false
+ },
+ "5d21e75645e1e623": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "Defines 'serious outcomes' based on specific outcome codes (OT, CSM).",
+  "names_choice": true
+ },
+ "b22703fdb71c3f3d": {
+  "choice": "whether the outcome code OT (other) counts as serious",
+  "text": "This measure assumes that outcomes with codes 'OT' (Outcome Terminated) and 'HO' (Hospitalization Outcome) are considered serious. Please confirm if these codes accurately represent serious outcomes in your dataset.",
+  "names_choice": true
+ },
+ "bba3620b5b11ec0a": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "The definition assumes that a case belongs to 2024 if the manufacturer date (mfr_dt) is in 2024. It does not account for FDA submission year vs. event occurrence year unless explicitly required.",
+  "names_choice": true
+ },
+ "00c96e54c9569297": {
+  "choice": "which date decides the year (when the event happened or when the FDA received it)",
+  "text": "This measure assumes 'fda_dt' represents the FDA first receipt date and is stored in milliseconds since epoch. The calculation converts it to a date and checks if the year is 2024. Please confirm the exact storage format and timezone of 'fda_dt'.",
+  "names_choice": true
  }
 }

@@ -1,0 +1,3818 @@
+[
+ {
+  "file": "haiku-B-1",
+  "model": "haiku",
+  "condition": "B",
+  "run": 1,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804241,
+    "note": "Age unit conversion uses 365.25 days per year, 12 months per year, 52.1775 weeks per year, 10 years per decade and 8766 hours per year. Confirm this is the intended convention.",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg over report versions with weight"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Age unit conversion uses 365.25 days per year, 12 months per year, 52.1775 weeks per year, 10 years per decade and 8766 hours per year. Confirm this is the intended convention. Minor means age_years strictly less than 18 (derived from age and age_cod). Confirm that age-group codes such as C or T are not meant to be used instead.",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Duration is converted to days using 30 days per month and 365 days per year, with hours and minutes divided down. Rows with an unknown duration unit count as not long. Confirm the month length.",
+    "description": "Therapy rows with stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of distinct cases with more than one report version in this database"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "Case-level outcome measures count a case if any report version has the outcome, not just the latest version. Confirm.",
+    "description": "Distinct cases where any report version lists death"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Semaglutide is matched by UPPER(prod_ai) LIKE '%SEMAGLUTIDE%', not drugname, so brand names like Ozempic or Wegovy are only caught if prod_ai contains the ingredient. Suspect roles are PS and SS only (not I or C). Confirm both.",
+    "description": "Distinct cases listing a semaglutide drug in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "Uses init_fda_dt (date FDA first received the case) in 2024, counted over any version. Assumes init_fda_dt is consistent across versions of a case.",
+    "description": "Distinct cases first received by FDA in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "Age unit conversion uses 365.25 days per year, 12 months per year, 52.1775 weeks per year, 10 years per decade and 8766 hours per year. Confirm this is the intended convention.",
+    "description": "Average drug entries per report version with hospitalization outcome and at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "A version counts as serious if it has any outcome code in the outc table. Confirm this matches the intended FAERS seriousness rule. Case-level outcome measures count a case if any report version has the outcome, not just the latest version. Confirm.",
+    "description": "Distinct cases where any report version lists an outcome",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Semaglutide is matched by UPPER(prod_ai) LIKE '%SEMAGLUTIDE%', not drugname, so brand names like Ozempic or Wegovy are only caught if prod_ai contains the ingredient. Suspect roles are PS and SS only (not I or C). Confirm both.",
+    "description": "Distinct cases where semaglutide is a primary or secondary suspect",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784521.0,
+    "note": "'From 2024' is taken as any report version whose fda_dt (date FDA received that version) falls in 2024. The alternative would be event_dt, which is null for about 55% of rows. Confirm which date defines a case's year.",
+    "description": "Distinct cases with a report version received by FDA in 2024",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "A version counts as serious if it has any outcome code in the outc table. Confirm this matches the intended FAERS seriousness rule. Country is taken from reporter_country = 'US'. The alternative is occr_country (where the event occurred). Confirm the code is 'US' and that reporter country is the intended meaning of 'from the United States'. Case-level outcome measures count a case if any report version has the outcome, not just the latest version. Confirm.",
+    "description": "Distinct cases with a US reporter",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Age unit conversion uses 365.25 days per year, 12 months per year, 52.1775 weeks per year, 10 years per decade and 8766 hours per year. Confirm this is the intended convention. Elderly is defined as age 65 years or older. Confirm the threshold; the input does not define it.",
+    "description": "Share of report versions with age and unit that are about patients aged 65 or older",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-B-2",
+  "model": "haiku",
+  "condition": "B",
+  "run": 2,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39821846,
+    "note": "Age is converted to years with DEC=10, MON=/12, WK=/52, DY=/365, HR=/8760. Rows with no age or no unit are excluded. Confirm the conversion factors.",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "LBS is converted with 0.45359237 kg per lb; KG is used as is. Rows with no weight unit are excluded.",
+    "description": "Average patient weight in kg over report versions with weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "Age is converted to years with DEC=10, MON=/12, WK=/52, DY=/365, HR=/8760. Rows with no age or no unit are excluded. Confirm the conversion factors. Minor is age under 18 years, using the converted age.",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "Uses the stated duration (dur, dur_cod) only, not start and end dates. Months are taken as 30 days and years as 365 days. Confirm both.",
+    "description": "Therapy rows whose stated duration exceeds 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "Counts report versions per caseid within this database only, as the spec states.",
+    "description": "Share of distinct cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "Death is outc_cod = 'DE' in any version of the case.",
+    "description": "Distinct cases with a death outcome in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Semaglutide is matched only by prod_ai containing 'SEMAGLUTIDE' (case-insensitive). Products with a brand name and no prod_ai value are missed. Suspect is role PS or SS; INTERACTING (I) is excluded. Confirm both.",
+    "description": "Distinct cases with a drug whose active ingredient is semaglutide, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "Uses the minimum init_fda_dt across versions, assumed to be a YYYYMMDD integer, and checks that it falls in 2024.",
+    "description": "Distinct cases whose initial FDA receipt date is in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "Hospitalization is outc_cod = 'HO' on the report version. Drug entries are counted per version from the drug table, joined on primaryid.",
+    "description": "Average drug entries per report version with a hospitalization outcome and at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "No serious flag exists in the data, so a case is treated as serious if it has any outcome row in outc. Confirm this rule.",
+    "description": "Distinct cases with any outcome recorded",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Semaglutide is matched only by prod_ai containing 'SEMAGLUTIDE' (case-insensitive). Products with a brand name and no prod_ai value are missed. Suspect is role PS or SS; INTERACTING (I) is excluded. Confirm both.",
+    "description": "Distinct cases where semaglutide is a primary or secondary suspect",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "Both loaded files are 2024 quarters, so this is every case with a 2024 quarter version and will likely equal case_count. Confirm whether the intent was the receipt year (first_received_2024) or the event date instead.",
+    "description": "Distinct cases with a report version from a 2024 quarter",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "No serious flag exists in the data, so a case is treated as serious if it has any outcome row in outc. Confirm this rule. Uses reporter_country = 'US' on any version. occr_country (occurrence country) is not used. Confirm.",
+    "description": "Distinct cases with a report version whose reporter country is US",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870325393,
+    "note": "Age is converted to years with DEC=10, MON=/12, WK=/52, DY=/365, HR=/8760. Rows with no age or no unit are excluded. Confirm the conversion factors. 'Elderly' is taken as age 65 or over. Confirm the threshold.",
+    "description": "Share of report versions with age >= 65 among versions giving age and unit",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "Hospitalization is outc_cod = 'HO' on the report version. Drug entries are counted per version from the drug table, joined on primaryid.",
+    "description": "Average drug entries per report version with at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-B-3",
+  "model": "haiku",
+  "condition": "B",
+  "run": 3,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "A case is caseid. A report version is a primaryid row in demo. Versions are counted per caseid across both quarters.",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39821846,
+    "note": "Age in years converted from age_cod: DEC=10 years, MON=/12, WK=/52, DY=/365, HR=/8760. Confirm the conversion factors.",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "LBS converted with factor 0.45359237; KG used as-is.",
+    "description": "Average patient weight in kg over report versions with weight and unit"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Age in years converted from age_cod: DEC=10 years, MON=/12, WK=/52, DY=/365, HR=/8760. Confirm the conversion factors.",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Duration units converted to days with MON=30 days, YR=365 days, WK=7, HR=/24, MIN=/1440. Month length is the main guess; confirm. Exactly 7 days is not counted.",
+    "description": "Therapy rows with stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "A case is caseid. A report version is a primaryid row in demo. Versions are counted per caseid across both quarters.",
+    "description": "Share of distinct cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "Death = outc_cod 'DE' and hospitalization = outc_cod 'HO', checked on any version of the case or on each version respectively.",
+    "description": "Distinct cases where any version lists death as outcome"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Matched on prod_ai (active ingredient) containing SEMAGLUTIDE, not on drugname, so brand names like Ozempic only count if prod_ai is filled. Suspect role = PS or SS; I (interacting) and C (concomitant) are excluded. Confirm both.",
+    "description": "Distinct cases listing a drug with semaglutide active ingredient in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "Uses init_fda_dt (initial FDA receipt date) and assumes it is YYYYMMDD and identical across a case's versions; a case counts if any version has a 2024 init date.",
+    "description": "Distinct cases first received by FDA in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "Death = outc_cod 'DE' and hospitalization = outc_cod 'HO', checked on any version of the case or on each version respectively.",
+    "description": "Average drug entries per hospitalized report version with at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Serious means at least one outcome code is present for any version (standard FAERS rule). Confirm.",
+    "description": "Distinct cases with at least one outcome",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Matched on prod_ai (active ingredient) containing SEMAGLUTIDE, not on drugname, so brand names like Ozempic only count if prod_ai is filled. Suspect role = PS or SS; I (interacting) and C (concomitant) are excluded. Confirm both.",
+    "description": "Distinct cases where semaglutide is a primary or secondary suspect",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784431.0,
+    "note": "Uses the report date rept_dt year = 2024 (any version). The alternative reading is the quarter or event_dt year; confirm which is meant. Because both quarters are 2024, the quarter reading would equal case_count.",
+    "description": "Distinct cases with a report date in 2024",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "Uses reporter_country = 'US' rather than occr_country (where the event occurred). Confirm. Serious means at least one outcome code is present for any version (standard FAERS rule). Confirm.",
+    "description": "Distinct cases reported from the United States",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Age in years converted from age_cod: DEC=10 years, MON=/12, WK=/52, DY=/365, HR=/8760. Confirm the conversion factors. Elderly defined as age 65 or older (age_years >= 65). The age_grp column is null for most rows, so it was not used. Confirm the threshold.",
+    "description": "Share of report versions about elderly patients among versions with age and unit",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-B-4",
+  "model": "haiku",
+  "condition": "B",
+  "run": 4,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39821846,
+    "note": "",
+    "description": "Average patient age in years over versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg over versions with weight and unit"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Minor is age_years < 18 with age converted from age_cod: DEC=10 years, MON=/12, WK=/52, DY=/365, HR=/8760. Confirm the unit conversions.",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Duration converted to days with 30 days per month and 365 per year. Rows without a stated dur or dur_cod are excluded. Confirm the month length.",
+    "description": "Therapy rows with stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "Versions are counted per caseid across both quarters, so a case reported in 2024q3 and 2024q4 counts as multi-version. Confirm this is intended.",
+    "description": "Share of distinct cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "Death = outc_cod 'DE' in any report version of the case; cases are grouped by caseid across versions.",
+    "description": "Cases where any version lists outcome DE"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Semaglutide is matched by prod_ai ILIKE '%semaglutide%' (brand names like Ozempic are not matched). Suspect = role_cod PS or SS; interacting drugs (I) are excluded. Confirm both choices.",
+    "description": "Cases with a drug whose active ingredient contains semaglutide, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "Uses init_fda_dt as the FDA first-receipt date, assumed to be YYYYMMDD and taken as the minimum across versions of a case. Confirm the date format.",
+    "description": "Cases whose first FDA receipt date is in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "Drug entries are counted as drug rows per primaryid. Hospitalization is outc_cod 'HO' in that version. Versions with zero drug rows are excluded from both averages. Confirm.",
+    "description": "Average drug entries per hospitalized report version with at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Serious = the case has at least one outcome code in any version (including OT). Confirm this matches the intended definition; there is no explicit serious flag in the data.",
+    "description": "Cases where any version has an outcome code",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Semaglutide is matched by prod_ai ILIKE '%semaglutide%' (brand names like Ozempic are not matched). Suspect = role_cod PS or SS; interacting drugs (I) are excluded. Confirm both choices.",
+    "description": "Cases with semaglutide as primary or secondary suspect",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784431.0,
+    "note": "Interpreted as a case with at least one report version whose rept_dt falls in 2024. The alternative, the quarter column, would make this equal to case_count because both files are 2024 quarters. Confirm.",
+    "description": "Cases with at least one report version dated in 2024",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "Serious = the case has at least one outcome code in any version (including OT). Confirm this matches the intended definition; there is no explicit serious flag in the data. Uses reporter_country = 'US' in any version. Occurrence country was not used. Confirm the country code and whether reporter or occurrence country is meant.",
+    "description": "Cases with reporter country US in any version",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Elderly is assumed to mean age 65 or older. The denominator is versions with a known age and unit.",
+    "description": "Share of versions with a known age that are about elderly patients",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "Drug entries are counted as drug rows per primaryid. Hospitalization is outc_cod 'HO' in that version. Versions with zero drug rows are excluded from both averages. Confirm.",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] indi: primary key primaryid, indi_drug_seq repeats: 5,113 extra rows",
+   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows",
+   "[no_match] demo_rpsr: only 2.6% of demo rows find a row in rpsr"
+  ]
+ },
+ {
+  "file": "haiku-B-5",
+  "model": "haiku",
+  "condition": "B",
+  "run": 5,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39821846,
+    "note": "Age conversion uses DEC=10 years, MON=12 per year, WK=52 per year, DY=365 per year, HR=8760 per year. Confirm the unit conversion.",
+    "description": "Average patient age in years over report versions with an age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "LBS converted with 0.45359237 kg per lb; only KG and LBS units are handled, others give NULL.",
+    "description": "Average patient weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "Age conversion uses DEC=10 years, MON=12 per year, WK=52 per year, DY=365 per year, HR=8760 per year. Confirm the unit conversion. Minor is age strictly below 18 years, using age_years.",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "Durations are converted to days with MON=30 days, YR=365 days, WK=7 days, HR=1/24 day and MIN=1/1440 day. Strictly greater than 7 days. Confirm the month and year conventions.",
+    "description": "Therapy rows with stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "Versions are counted as demo rows per caseid. The share uses all distinct cases as the denominator.",
+    "description": "Share of cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "Death is outcome code DE in any report version of the case.",
+    "description": "Cases with a death outcome in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Matches prod_ai containing SEMAGLUTIDE, case-insensitive. Drugs with NULL prod_ai (about 61k rows) are not matched, so brand-only entries such as Ozempic or Wegovy are missed. Suspect means role PS or SS (C and I excluded). Confirm both choices.",
+    "description": "Cases with a drug whose active ingredient is semaglutide, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "Uses the earliest init_fda_dt across a case's versions, with dates read as YYYYMMDD integers. Confirm the date format and that 'first received' means the earliest initial receipt.",
+    "description": "Cases whose earliest FDA initial receipt date is in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "Drug entries are counted as drug rows per primaryid (report version). Hospitalization is outcome code HO.",
+    "description": "Average drug entries per report version with a hospitalization outcome and at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Treats a case as serious if any outcome code is present in any version (FAERS convention). Confirm this is the intended definition.",
+    "description": "Cases with at least one outcome in any version",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Matches prod_ai containing SEMAGLUTIDE, case-insensitive. Drugs with NULL prod_ai (about 61k rows) are not matched, so brand-only entries such as Ozempic or Wegovy are missed. Suspect means role PS or SS (C and I excluded). Confirm both choices.",
+    "description": "Cases where semaglutide is listed with role PS or SS",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "Defined by the quarter label (2024q3 or 2024q4). Since every row is from 2024, this equals case_count. If 'from 2024' means a report or event date, this measure should change.",
+    "description": "Cases appearing in a 2024 quarter file",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "occurred in",
+    "value": 468235.0,
+    "note": "Treats a case as serious if any outcome code is present in any version (FAERS convention). Confirm this is the intended definition. Uses occr_country = 'US' (occurrence country), not reporter_country. Any version of the case counts. Confirm which country field is meant.",
+    "description": "Cases with occurrence country US in any version",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870325393,
+    "note": "Age conversion uses DEC=10 years, MON=12 per year, WK=52 per year, DY=365 per year, HR=8760 per year. Confirm the unit conversion. Elderly is defined as age 65 or older. Confirm the threshold.",
+    "description": "Share of report versions with age >= 65 among those with an age and unit",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "Drug entries are counted as drug rows per primaryid (report version). Hospitalization is outcome code HO.",
+    "description": "Average drug entries per report version that has at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-B0-1",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 1,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39821846,
+    "note": "",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg over report versions with weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows with stated duration over 7 days (MON approximated as 30 days)"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Cases with death as an outcome in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Cases with a drug whose active ingredient is semaglutide, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Cases whose earliest FDA receipt date is in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Cases with any outcome recorded in any version",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Cases where semaglutide is a primary or secondary suspect (PS/SS)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Cases appearing in a 2024 quarterly file",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Cases with reporter country US in any version",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870325393,
+    "note": "",
+    "description": "Share of versions with age >= 65 among versions with age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows",
+   "[one_side] drug_ther: declared one_to_many, but 20,965 keys have several rows in drug",
+   "[no_match] drug_ther: only 28.0% of drug rows find a row in ther"
+  ]
+ },
+ {
+  "file": "haiku-B0-2",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 2,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Distinct cases across all report versions"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804241,
+    "note": "",
+    "description": "Average age in years over versions with an age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average weight in kg (LBS converted at 0.45359237) over versions with a weight"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Report versions with age under 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced column \"long_flag\" not found in FROM clause!\nCandidate bindings: \"1\"\n\nLINE 1: ...) AS __source) AS \"wren_src_report_version\") SELECT SUM(long_flag) AS long_therapies FROM report_version\n                                                                   ^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Not used in this cube"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of distinct cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases with outcome DE in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Distinct cases with a drug whose active ingredient is semaglutide, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Distinct cases whose earliest init_fda_dt is in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per version with outcome HO and at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Distinct cases with any outcome entry",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Distinct cases where semaglutide has role PS or SS",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Distinct cases from the 2024 quarterly files",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Distinct cases with reporter country US",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: should not use calculated field in source plan phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Share of versions with age 65 or older, over versions with an age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[no_match] demo_rpsr: only 2.6% of demo rows find a row in rpsr"
+  ]
+ },
+ {
+  "file": "haiku-B0-3",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 3,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39821846,
+    "note": "",
+    "description": "Average patient age in years, over report versions with an age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg, over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows whose stated duration is longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of distinct cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases where any version lists death as outcome"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Distinct cases with a drug whose active ingredient is semaglutide, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Distinct cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per report version with hospitalization outcome and at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Distinct cases with a serious outcome",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Distinct cases where semaglutide is a suspect drug (PS or SS)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Distinct cases from 2024 quarters",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Distinct cases reported from the United States",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870325393,
+    "note": "",
+    "description": "Share of report versions about patients aged 65+, over versions with an age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drugs per report version with at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-B0-4",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 4,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39821846,
+    "note": "",
+    "description": "Average patient age in years over report versions giving age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg over report versions giving a weight (LBS converted)"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows whose stated duration exceeds 7 days (MON taken as 30 days, YR as 365 days)"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of distinct cases with more than one report version in this database"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases where any version lists death (DE) as outcome"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Distinct cases listing a drug with active ingredient semaglutide, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Distinct cases whose initial FDA receipt date is in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per report version among versions with hospitalization (HO) outcome and at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Distinct cases with at least one outcome code (outcomes are recorded only for serious reports)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Distinct cases where semaglutide is a suspect drug (PS or SS)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Distinct cases from 2024 quarterly files (quarter 2024q3 or 2024q4)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Distinct cases with reporter_country US",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870325393,
+    "note": "",
+    "description": "Share of report versions about patients aged 65+ among versions giving age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+  ]
+ },
+ {
+  "file": "haiku-B0-5",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 5,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804241,
+    "note": "",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg over report versions with weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows with stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Share of distinct cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Distinct cases where any report version lists death"
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Distinct cases listing a semaglutide active-ingredient drug in any role"
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Distinct cases whose FDA initial receipt date falls in 2024"
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.version_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Distinct cases with any outcome recorded",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Distinct cases where semaglutide is a suspect drug (PS or SS)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Distinct cases from the 2024 quarterly files",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Distinct cases with a United States reporter country",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "",
+    "description": "Share of report versions about patients aged 65+ among versions with age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Error during planning: table 'wren.public.version_summary' not found phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [
+   "[ERROR] cubes/case_cube\\metadata.yml > case_cube: base_object 'case_summary' is not a defined model or view",
+   "[ERROR] cubes/version_cube\\metadata.yml > version_cube: base_object 'version_summary' is not a defined model or view"
+  ],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+  ]
+ },
+ {
+  "file": "qwen-B-1",
+  "model": "qwen",
+  "condition": "B",
+  "run": 1,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "wrong",
+    "value": 816362.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: Invalid function 'age'.\nDid you mean 'abs'? phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Assumes 'age' in the demo table is recorded in years. If it represents a different unit or requires conversion, the calculation will be inaccurate.",
+    "description": "Average patient age in years, over all report versions that give an age and its unit"
+   },
+   "weight_units": {
+    "number": "wrong",
+    "value": 72.41435727,
+    "note": "",
+    "description": "Average patient weight in kilograms, over all report versions that give a weight"
+   },
+   "minors": {
+    "number": "wrong",
+    "value": 47290.0,
+    "note": "",
+    "description": "Number of report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"ther\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN NOT ther.dur IS NULL AND ther.dur > 7 THEN ther.primaryid END...\n                                                                     ^^^^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of therapy rows whose stated duration is longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"outc\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS demo) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN outc.outc_cod = 'DS' THEN demo.primaryid END) AS death_cases...\n                                                                  ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which any report version lists death as an outcome"
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"drug\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS demo) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN drug.drugname LIKE '%SEMAGLUTIDE%' OR drug.prod_ai LIKE...\n                                                                       ",
+    "alone": "does_not_run",
+    "note": "Relies on string matching 'SEMAGLUTIDE' in drugname and a specific pattern in prod_ai. This assumes these values are consistently formatted in the DuckDB database and that alternative identifiers for semaglutide (e.g., INI-013) are not included or are handled by the string match if they contain 'semaglutide'.",
+    "description": "Number of distinct cases that list a drug with the active ingredient semaglutide, in any role"
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Conversion Error: Unimplemented type for cast (BIGINT -> DATE) when casting from source column fda_dt\n\nLINE 1: ... CASE WHEN NOT demo.fda_dt IS NULL AND EXTRACT(YEAR FROM CAST(demo.fda_dt AS DATE)) = 2024 THEN demo.primaryid END...\n                                               ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases that the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: aggregate function calls cannot be nested\n\nLINE 1: ....\"main\".demo AS __source) AS \"wren_src_demo\") SELECT AVG(COUNT(DISTINCT CASE WHEN outc.outc_cod = 'HO' AND NOT drug...\n                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"outc\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS demo) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN outc.outc_cod IN ('OT', 'HO') THEN demo.primaryid END) AS...\n                                                                     ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases with a serious outcome",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"rpsr\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS demo) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN rpsr.rpsr_cod = 'CSM' AND (drug.drugname LIKE '%SEMAGLUTIDE...\n                                                                   ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which semaglutide is a suspected cause",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "other",
+    "value": 816362.0,
+    "note": "",
+    "description": "Number of distinct cases from 2024",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "other",
+    "value": 0.0,
+    "note": "",
+    "description": "Number of distinct cases from the United States",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "other",
+    "value": 0.380770426,
+    "note": "Assumes age 65 or older defines 'elderly'. The specific threshold might vary by regulatory context.",
+    "description": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: aggregate function calls cannot be nested\n\nLINE 1: ....\"main\".demo AS __source) AS \"wren_src_demo\") SELECT AVG(COUNT(DISTINCT CASE WHEN NOT drug.primaryid IS NULL THEN...\n                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drugs per report version that has at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] indi: primary key primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key primaryid repeats: 180 extra rows",
+   "[key] ther: primary key primaryid repeats: 676,792 extra rows",
+   "[one_side] case_indi_link: declared many_to_one, but 304,630 keys have several rows in indi",
+   "[one_side] case_ther_link: declared many_to_one, but 2 keys have several rows in ther",
+   "[value] side_effects_summary.us_cases: 'United States' never appears in demo.reporter_country"
+  ]
+ },
+ {
+  "file": "qwen-B-2",
+  "model": "qwen",
+  "condition": "B",
+  "run": 2,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Average patient age in years, over all report versions that give an age and its unit"
+   },
+   "weight_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Average patient weight in kilograms, over all report versions that give a weight"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Number of report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of therapy rows whose stated duration is longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Share of distinct cases that have more than one report version in this database, from 0 to 1"
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "This measure assumes 'outc_cod' contains the value 'DE' for death outcomes based on the distinct values provided (OT, HO, DE, LT, DS, RI, CA). Please confirm if 'DE' is the correct code for death.",
+    "description": "Number of distinct cases in which any report version lists death as an outcome"
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Number of distinct cases that list a drug with the active ingredient semaglutide, in any role"
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "This measure assumes 'init_fda_dt' is stored in milliseconds since epoch. The calculation converts it to a date and checks if the year is 2024. Please confirm the exact storage format and timezone of 'init_fda_dt'.",
+    "description": "Number of distinct cases that the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "other",
+    "note": "This measure assumes that outcomes with codes 'OT' (Outcome Terminated) and 'HO' (Hospitalization Outcome) are considered serious. Please confirm if these codes accurately represent serious outcomes in your dataset.",
+    "description": "Number of distinct cases with a serious outcome",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "other",
+    "note": "This measure assumes that drugs with 'semaglutide' in the name and a role of 'SS' (Suspect Substance) or 'C' (Cause) are considered suspected causes. Please confirm the correct role codes for suspected causes.",
+    "description": "Number of distinct cases in which semaglutide is a suspected cause",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "This measure assumes 'fda_dt' represents the FDA first receipt date and is stored in milliseconds since epoch. The calculation converts it to a date and checks if the year is 2024. Please confirm the exact storage format and timezone of 'fda_dt'.",
+    "description": "Number of distinct cases from 2024",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "other",
+    "note": "This measure assumes that outcomes with codes 'OT' (Outcome Terminated) and 'HO' (Hospitalization Outcome) are considered serious. Please confirm if these codes accurately represent serious outcomes in your dataset.",
+    "description": "Number of distinct cases from the United States",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "other",
+    "note": "This measure assumes that an age of 65 or older defines an elderly patient. Please confirm this threshold if different standards apply.",
+    "description": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drugs per report version that has at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[checker failed] Expecting ). Line 1, Col: 286.\n  GINT) || ' BC' -> DATE_ADD(CAST(d.init_fda_dt / 86400000000000 AS BIGINT), INTERVAL 1 YEAR)) = 2024 \u001b[4mTHEN\u001b[0m demo.primaryid END)"
+  ]
+ },
+ {
+  "file": "qwen-B-3",
+  "model": "qwen",
+  "condition": "B",
+  "run": 3,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "correct",
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Average patient age in years, over all report versions that give an age and its unit"
+   },
+   "weight_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Average patient weight in kilograms, over all report versions that give a weight"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "wrong",
+    "note": "",
+    "description": "Number of report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "wrong",
+    "value": 163048.0,
+    "note": "",
+    "description": "Number of therapy rows whose stated duration is longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which any report version lists death as an outcome"
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"demo\" not found!\nCandidate tables: \"drug\"\n\nLINE 1: ...GLUTIDE%' OR LOWER(drug.prod_ai) LIKE '%SEMAGLUTIDE%' THEN demo.caseid END) AS semaglutide_cases FROM drug\n                                                                      ^^^^^^^^^^^ phas",
+    "alone": "does_not_run",
+    "note": "The search for semaglutide is performed using string matching on drugname and prod_ai. It assumes these fields contain the active ingredient name clearly enough for simple ILIKE/CONTAINS logic, ignoring potential synonym handling or database-specific case sensitivity nuances beyond 'ILIKE'.",
+    "description": "Number of distinct cases that list a drug with the active ingredient semaglutide, in any role"
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "This assumes init_fda_dt represents the first date the FDA received the report/version, and that 'received in 2024' strictly means EXTRACT(YEAR FROM ...) = 2024.",
+    "description": "Number of distinct cases that the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced column \"drug_count\" not found in FROM clause!\nCandidate bindings: \"1\"\n\nLINE 1: ...\".outc AS __source) AS \"wren_src_outc\") SELECT COALESCE(AVG(drug_count), CAST(NULL AS DOUBLE)) AS avg_drugs_hospitalized...\n                                                ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases with a serious outcome",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "The exact text patterns indicating a drug is a 'suspected cause' (e.g., specific phrasing in drug_rec_act) are not explicitly defined in the schema. The definition assumes patterns like 'suspected' or 'caused by' combined with the presence of semaglutide name imply suspicion.",
+    "description": "Number of distinct cases in which semaglutide is a suspected cause",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "The definition assumes that a case belongs to 2024 if the manufacturer date (mfr_dt) is in 2024. It does not account for FDA submission year vs. event occurrence year unless explicitly required.",
+    "description": "Number of distinct cases from 2024",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "other",
+    "note": "",
+    "description": "Number of distinct cases from the United States",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "other",
+    "note": "",
+    "description": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drugs per report version that has at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[checker failed] Catalog Error: Table with name outc does not exist!\nDid you mean \"reports.outc\"?\n\nLINE 1: ... count(distinct (\"caseid\")) from (SELECT caseid, outc_cod FROM outc GROUP BY caseid, outc_cod) t\n                                                                          ^^^^"
+  ]
+ },
+ {
+  "file": "qwen-B-4",
+  "model": "qwen",
+  "condition": "B",
+  "run": 4,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "Assumes 'age' column is stored in years. If it represents days or another unit, the expression must be adjusted.",
+    "description": "Average patient age in years, over all report versions that give an age"
+   },
+   "weight_units": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "Assumes 'wt' values are in kilograms for the relevant records. If some are in lbs without a conversion factor in the source, this average may be skewed unless a separate model converts units.",
+    "description": "Average patient weight in kilograms, over all report versions that give a weight"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of therapy rows whose stated duration is longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Share of distinct cases that have more than one report version in this database"
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which any report version lists death as an outcome"
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases that list a drug with the active ingredient semaglutide"
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "Assumes that any of the date columns (fda_dt, init_fda_dt, event_dt, rept_dt) being in 2024 qualifies the case as 'received' in 2024. The specific definition of 'first received' might require taking the minimum date across columns.",
+    "description": "Number of distinct cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases with a serious outcome",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which semaglutide is a suspected cause",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases from 2024",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases from the United States",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "Assumes the threshold for elderly is 65 years and that age is in years. If age units differ, this share will be incorrect.",
+    "description": "Share of report versions about elderly patients, from 0 to 1",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drugs per report version that has at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [
+   "[ERROR] models/age_valid_total/metadata.yml > age_valid_total: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/age_weight_valid_versions/metadata.yml > age_weight_valid_versions: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/cases_2024/metadata.yml > cases_2024: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/cases_multi_version/metadata.yml > cases_multi_version: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/death_cases_list/metadata.yml > death_cases_list: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/elderly_report_versions/metadata.yml > elderly_report_versions: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/first_received_2024/metadata.yml > first_received_2024: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/hosp_drug_counts/metadata.yml > hosp_drug_counts: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/long_therapies/metadata.yml > long_therapies: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/minor_reports/metadata.yml > minor_reports: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/semaglutide_cases/metadata.yml > semaglutide_cases: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/semaglutide_suspect_cases/metadata.yml > semaglutide_suspect_cases: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/serious_cases_list/metadata.yml > serious_cases_list: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/total_age_weight_valid/metadata.yml > total_age_weight_valid: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/us_cases/metadata.yml > us_cases: primary_key must be a non-empty string or list of non-empty strings",
+   "[ERROR] models/valid_age_weight_total/metadata.yml > valid_age_weight_total: primary_key must be a non-empty string or list of non-empty strings"
+  ],
+  "checker": [
+   "[checker failed] Catalog Error: Table with name demo does not exist!\nDid you mean \"reports.demo\"?\n\nLINE 1: ... (\"model\", \"columns\")) from (SELECT DISTINCT caseid FROM demo WHERE YEAR(event_dt) = 2024 OR YEAR(init_fda_dt) =...\n                                                                    ^^^^"
+  ]
+ },
+ {
+  "file": "qwen-B-5",
+  "model": "qwen",
+  "condition": "B",
+  "run": 5,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Calculated based on event_dt year minus 1900. Assumes age is not explicitly stored but can be derived from date of event.",
+    "description": ""
+   },
+   "weight_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Counting distinct cases with more than one report version requires defining a 'report version' as a unique combination of case and quarter, assuming no duplicate primaryids within a quarter per case.",
+    "description": ""
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Uses string matching on drug name or product AI for semaglutide. May miss entries with alternative spellings not captured by simple ILIKE.",
+    "description": ""
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Calculates average number of drugs per report version (case) where the outcome is hospitalization. Assumes drug entries are linked to cases via primaryid.",
+    "description": ""
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Defines 'serious outcomes' based on specific outcome codes (OT, CSM).",
+    "description": "",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Defines 'serious outcomes' based on specific outcome codes (OT, CSM).",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "Calculates share of elderly patients based on derived age from event_dt year minus 1900. Assumes cutoff at 65 years.",
+    "description": "",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[checker failed] Catalog Error: Table with name demo does not exist!\nDid you mean \"reports.demo\"?\n\nLINE 1: ...\")) from (SELECT caseid AS case_id, primaryid, quarter FROM demo UNION ALL SELECT caseid, primaryid, quarter FROM drug...\n                                                                       ^^^^"
+  ]
+ },
+ {
+  "file": "qwen-B0-1",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 1,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `expression` at line 1 column 7009",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "weight_units": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "minors": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "long_therapy": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "repeat_versions": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "death_cases": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "ingredient_cases": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "first_received": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "hospital_drugs": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "serious_scope": {
+    "number": "missing",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "missing",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "missing",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "missing",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "missing",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "missing",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[checker failed] Binder Error: Referenced column \"drug_seq\" not found in FROM clause!\nCandidate bindings: \"mfr_sndr\", \"e_sub\", \"caseid\", \"fda_dt\", \"mfr_dt\"\n\nLINE 1: ...(*) from (select 1 from \"reports\".\"main\".\"demo\" t group by \"drug_seq\" having count(*) > 1)\n                                                                      ^^^^^^^^^^"
+  ]
+ },
+ {
+  "file": "qwen-B0-2",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 2,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "wrong",
+    "value": 0.1332898742,
+    "note": "",
+    "description": "Average patient age in years, over all report versions that give an age and its unit"
+   },
+   "weight_units": {
+    "number": "wrong",
+    "value": 0.07310381454,
+    "note": "",
+    "description": "Average patient weight in kilograms, over all report versions that give a weight"
+   },
+   "minors": {
+    "number": "wrong",
+    "value": 47290.0,
+    "note": "",
+    "description": "Number of report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"ther\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ... AS __source) AS \"wren_src_demo\") SELECT COUNT(CASE WHEN NOT ther.dur IS NULL AND ther.dur > 7 THEN 1 END) AS long_thera...\n                                                                     ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of therapy rows whose stated duration is longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: aggregate function calls cannot be nested\n\nLINE 1: ... __source) AS demo) AS \"wren_src_demo\") SELECT SUM(CASE WHEN COUNT(DISTINCT demo2.caseid) > 1 THEN 1 ELSE 0 END) * 1...\n                                                                        ^^^^^^^^^^^^^^^^^^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Share of distinct cases that have more than one report version in this database, from 0 to 1"
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"outc\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS demo) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN outc.outc_cod = 'OT' THEN demo.caseid END) AS death_cases...\n                                                                     ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which any report version lists death as an outcome"
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"drug\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN LOWER(drug.drugname) LIKE '%semaglutide%' THEN demo.caseid END...\n                                                                       ^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases that list a drug with the active ingredient semaglutide, in any role"
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Conversion Error: Unimplemented type for cast (BIGINT -> TIMESTAMP) when casting from source column fda_dt\n\nLINE 1: ...(DISTINCT CASE WHEN NOT fda_dt IS NULL AND EXTRACT(YEAR FROM CAST(fda_dt AS TIMESTAMP)) = 2024 THEN demo.caseid END)...\n                                        ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases that the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: aggregate function calls cannot be nested\n\nLINE 1: ....\"main\".demo AS __source) AS \"wren_src_demo\") SELECT AVG(COUNT(DISTINCT CASE WHEN drug.role_cod = 'SS' THEN drug...\n                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"outc\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS demo) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN outc.outc_cod IN ('OT', 'HO') THEN demo.caseid END) AS seri...\n                                                                   ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases with a serious outcome",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: Referenced table \"drug\" not found!\nCandidate tables: \"demo\"\n\nLINE 1: ...) AS \"wren_src_demo\") SELECT COUNT(DISTINCT CASE WHEN LOWER(drug.drugname) LIKE '%semaglutide%' AND outc.outc_cod IN...\n                                                                       ^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which semaglutide is a suspected cause",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Conversion Error: Unimplemented type for cast (BIGINT -> TIMESTAMP) when casting from source column init_fda_dt\n\nLINE 1: ...c_demo\") SELECT COUNT(DISTINCT CASE WHEN EXTRACT(YEAR FROM CAST(init_fda_dt AS TIMESTAMP)) = 2024 THEN demo.caseid...\n                                     ",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases from 2024",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "other",
+    "value": 0.0,
+    "note": "",
+    "description": "Number of distinct cases from the United States",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "other",
+    "value": 0.9836772412,
+    "note": "",
+    "description": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "[GENERIC_USER_ERROR] Binder Error: aggregate functions are not allowed in FILTER\n\nLINE 1: ...(drug.drugname) IS NULL THEN drug.primaryid END)) FILTER(WHERE COUNT(DISTINCT CASE WHEN NOT LOWER(drug.drugname) IS NULL...\n                                                                          ^^^^^^^^^",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drugs per report version that has at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key caseid, drug_seq repeats: 270,837 extra rows",
+   "[key] indi: primary key caseid, indi_drug_seq repeats: 100,582 extra rows",
+   "[key] outc: primary key caseid, outc_cod repeats: 24,981 extra rows",
+   "[key] reac: primary key caseid, pt repeats: 211,068 extra rows",
+   "[key] ther: primary key caseid, dsg_drug_seq repeats: 76,160 extra rows",
+   "[one_side] link_demo_drug: declared many_to_one, but 440,621 keys have several rows in drug",
+   "[one_side] link_drug_indi: declared many_to_one, but 304,630 keys have several rows in indi",
+   "[one_side] link_demo_outc: declared many_to_one, but 123,042 keys have several rows in outc",
+   "[one_side] link_demo_reac: declared many_to_one, but 518,646 keys have several rows in reac",
+   "[one_side] link_demo_rpsr: declared many_to_one, but 180 keys have several rows in rpsr",
+   "[no_match] link_demo_rpsr: only 2.6% of demo rows find a row in rpsr",
+   "[one_side] link_demo_ther: declared many_to_one, but 164,520 keys have several rows in ther",
+   "[value] side_effect_summary.us_cases: 'United States' never appears in demo.reporter_country"
+  ]
+ },
+ {
+  "file": "qwen-B0-3",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 3,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "correct",
+    "note": "",
+    "description": ""
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "weight_units": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "wrong",
+    "note": "",
+    "description": ""
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "long_therapy": {
+    "number": "missing",
+    "note": "",
+    "description": ""
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": ""
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [
+   "[ERROR] cubes/long_therapies_calculation\\metadata.yml > long_therapies_calculation: cube missing 'base_object'",
+   "[WARNING] cubes/long_therapies_calculation\\metadata.yml > long_therapies_calculation: cube has no measures",
+   "[ERROR] cubes/long_therapies_cube_base_extended\\metadata.yml > long_therapies_cube_base_extended: cube missing 'base_object'",
+   "[WARNING] cubes/long_therapies_cube_base_extended\\metadata.yml > long_therapies_cube_base_extended: cube has no measures"
+  ],
+  "checker": [
+   "[checker failed] 'base_object'"
+  ]
+ },
+ {
+  "file": "qwen-B0-4",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 4,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average patient age in years, over all report versions that give an age and its unit"
+   },
+   "weight_units": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average patient weight in kilograms, over all report versions that give a weight"
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of report versions about patients younger than 18 years"
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of therapy rows whose stated duration is longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Share of distinct cases that have more than one report version in this database, from 0 to 1"
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which any report version lists death as an outcome"
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases that list a drug with the active ingredient semaglutide, in any role"
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases that the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases with a serious outcome",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases in which semaglutide is a suspected cause",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases from 2024",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Number of distinct cases from the United States",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Share of report versions about elderly patients, from 0 to 1, over report versions that give an age and its unit",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+    "alone": "does_not_run",
+    "note": "",
+    "description": "Average number of drugs per report version that has at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[checker failed] Required keyword: 'true' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 98.\n  avg(CASE WHEN wt_val IS NOT NULL AND CASE wt_cod WHEN 'LBS' THEN wt_val / 2.20462 ELSE wt_val END\u001b[4m)\u001b[0m"
+  ]
+ },
+ {
+  "file": "qwen-B0-5",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 5,
+  "wren_bug_rewrites": 0,
+  "wren": [],
+  "checker": [],
+  "items": {
+   "case_versions": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "age_units": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "weight_units": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "minors": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "long_therapy": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "repeat_versions": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "death_cases": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "ingredient_cases": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "first_received": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "hospital_drugs": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": ""
+   },
+   "serious_scope": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "country": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "elderly_age": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   },
+   "drugs_scope": {
+    "number": "does_not_run",
+    "error": "unreadable project: unhashable type: 'dict'",
+    "note": "",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  }
+ },
+ {
+  "file": "sonnet-B-1",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 1,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "DEC is converted as value x 10 years. No implausible ages are filtered out.",
+    "description": "Average age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "No implausible weights are filtered out.",
+    "description": "Average weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "Based only on age and age_cod. Reports that give only an age group (neonate, infant, child, adolescent) are not counted.",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "A month counts as 30.4375 days and a year as 365.25. Only the stated duration is used, not start and end dates.",
+    "description": "Therapy rows with a stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share (0-1) of cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases with death as an outcome in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Matches prod_ai containing SEMAGLUTIDE, including combination products. Rows with no prod_ai are missed even if the brand name (such as Ozempic) is semaglutide.",
+    "description": "Distinct cases listing semaglutide in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Distinct cases first received by the FDA in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Any outcome row counts as serious, including OT (other important medical event) and RI (required intervention). Confirm.",
+    "description": "Distinct cases with any FDA outcome code (DE, LT, HO, DS, CA, RI, OT) in any version",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "other",
+    "value": 9784.0,
+    "note": "Interacting drugs (role I) are counted as suspected causes along with PS and SS. Confirm. Same ingredient matching as semaglutide_cases: rows with no prod_ai are not identified by brand name.",
+    "description": "Distinct cases with semaglutide as primary suspect, secondary suspect or interacting drug",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "event date",
+    "value": 249496.0,
+    "note": "'Cases from 2024' is ambiguous. It is defined by the adverse event date (event_dt) in 2024, so cases with no event date are left out. Confirm whether you meant FDA receipt date or the 2024 quarterly files (which would include every case).",
+    "description": "Distinct cases whose adverse event date is in 2024",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 507278.0,
+    "note": "Uses the country where the event occurred, falling back to the reporter country when it is missing. A case counts if any version says US. Country values are assumed to be 'US' or 'UNITED STATES'; check the actual codes. Any outcome row counts as serious, including OT (other important medical event) and RI (required intervention). Confirm.",
+    "description": "Distinct cases where the event occurred in the US (reporter country if occurrence country is missing)",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "Elderly means 65 years or older, computed from age and age_cod rather than the reported age_grp. Confirm the threshold.",
+    "description": "Share (0-1) of report versions with a known age where the patient is 65 or older",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "Counts drug entries, so the same drug listed twice in a report counts twice.",
+    "description": "Average drug entries per report version with at least one",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ },
+ {
+  "file": "sonnet-B-2",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 2,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "Implausible ages are not filtered out. Confirm whether an upper limit should apply.",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "Implausible weights are not filtered out. Confirm whether limits should apply.",
+    "description": "Average patient weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "Based on the stated age and unit only. Reports that give only an age group (age_grp) are not counted.",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "A month counts as 30.4375 days and a year as 365.25 days. Only the stated dur is used, not the start and end dates.",
+    "description": "Therapy rows with a stated duration over 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share (0-1) of cases with more than one report version in this database"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases where any version lists death"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Semaglutide is matched on prod_ai only, including combination products. Entries with an empty prod_ai are missed even if the drug name is a semaglutide brand.",
+    "description": "Distinct cases listing semaglutide in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Distinct cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Any outcome code counts as serious, including OT (other serious event) and RI (required intervention).",
+    "description": "Distinct cases with any serious outcome code",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Suspect means primary (PS) or secondary (SS) suspect. Interacting (I) is excluded; confirm. Semaglutide is matched on prod_ai only, including combination products. Entries with an empty prod_ai are missed even if the drug name is a semaglutide brand.",
+    "description": "Distinct cases listing semaglutide as primary or secondary suspect",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "event date",
+    "value": 249496.0,
+    "note": "\"From 2024\" is read as the adverse event date (event_dt, which may hold only a year or a year and month) being in 2024. Cases with no event date are left out. Confirm that you did not mean the date the FDA received the case, or the file quarter; by quarter, every case would count.",
+    "description": "Distinct cases whose adverse event date is in 2024",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "Uses the reporter's country (reporter_country = 'US') in any version. Confirm that you did not mean the country where the event occurred (occr_country). Also confirm the data uses the code 'US'. Any outcome code counts as serious, including OT (other serious event) and RI (required intervention).",
+    "description": "Distinct cases with a reporter in the United States",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "Elderly means 65 years or older, based on the stated age and unit rather than age_grp.",
+    "description": "Share (0-1) of report versions with a known age that are 65 or older",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "Counts drug entries, so a drug listed more than once in a report counts each time.",
+    "description": "Average drug entries per report version with at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ },
+ {
+  "file": "sonnet-B-3",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 3,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "Implausible ages are not filtered out. Month, week, day and hour units are converted using a 365.25-day year.",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "Based on age and unit only. Reports with just an age group (neonate, infant, child, adolescent) are not counted.",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "Durations are converted to days (month = 30.4375, year = 365.25). MIN is read as minutes. Only the stated dur is used, not the start and end dates.",
+    "description": "Therapy rows with stated duration over 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of cases with more than one report version here"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases with death listed in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Matches any prod_ai containing SEMAGLUTIDE, including combination products. Rows with no prod_ai are not matched by brand or drug name.",
+    "description": "Distinct cases listing semaglutide in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "Counts drug entries (rows), not distinct drugs.",
+    "description": "Average drug entries per hospitalized report version"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Any outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+    "description": "Distinct cases with any serious outcome code",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Suspect means role PS or SS. Confirm whether interacting drugs (I) should count too.",
+    "description": "Distinct cases with semaglutide as primary or secondary suspect",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "event date",
+    "value": 249496.0,
+    "note": "'From 2024' is read as the adverse event date falling in 2024 in any version, including year-only or year-month dates. Cases with no event date are left out. Confirm whether FDA receipt date or the quarterly file was meant instead.",
+    "description": "Distinct cases whose adverse event date is in 2024",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "Uses reporter_country = 'US' in any version. Confirm whether the country where the event occurred (occr_country) was meant, and that the country is coded 'US'. Any outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+    "description": "Distinct cases with a reporter in the United States",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "Elderly means age 65 or older, computed from age and unit rather than the sparsely filled age_grp.",
+    "description": "Share of report versions with patient aged 65 or older, among those with age and unit",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "Counts drug entries (rows), so a drug listed twice in a report counts twice.",
+    "description": "Average drug entries per report version with at least one",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows"
+  ]
+ },
+ {
+  "file": "sonnet-B-4",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 4,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "Implausible ages are not filtered out. Confirm whether a plausibility limit should apply.",
+    "description": "Average age in years over report versions with an age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "Implausible weights are not filtered out. Confirm whether a plausibility limit should apply.",
+    "description": "Average weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "Uses the computed age only. Reports with just an age group (neonate, infant, child, adolescent) and no age are not counted.",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "A month is counted as 30.4375 days and a year as 365.25 days. Only the stated duration is used, not start and end dates.",
+    "description": "Therapy rows with stated duration over 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": ""
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": ""
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Matches prod_ai containing SEMAGLUTIDE, including combination products. Rows with no prod_ai are not matched by brand name.",
+    "description": ""
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": ""
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": ""
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Any listed outcome code (DE, LT, HO, DS, CA, RI, OT) in any version counts as serious, including 'other serious' and 'required intervention'.",
+    "description": "",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Suspect means role PS or SS. Interacting (I) drugs are excluded.",
+    "description": "",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "year_date": {
+    "number": "event date",
+    "value": 249496.0,
+    "note": "'From 2024' is read as cases where any version has an event date in 2024. Cases with no event date are left out. Confirm this, rather than FDA receipt date or file quarter. Both loaded quarters are from 2024.",
+    "description": "Cases with an adverse event dated 2024 in any version",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "Uses reporter_country = 'US' in any version, not the country where the event occurred (occr_country). Confirm which is meant, and that the country is stored as the code 'US'. Any listed outcome code (DE, LT, HO, DS, CA, RI, OT) in any version counts as serious, including 'other serious' and 'required intervention'.",
+    "description": "Cases with a US reporter in any version",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "Elderly means age 65 or older, computed from age and unit. The reported age_grp field is not used.",
+    "description": "Share of report versions with age 65 or older, among those with an age and unit",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "Counts drug entries, so the same drug listed twice in a report counts twice. Confirm that distinct drugs are not wanted.",
+    "description": "",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] indi: primary key primaryid, indi_drug_seq, indi_pt repeats: 418 extra rows",
+   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows",
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ },
+ {
+  "file": "sonnet-B-5",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 5,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "Implausible ages are not filtered out.",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "Implausible weights are not filtered out.",
+    "description": "Average patient weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "Based only on age and its unit. Reports that give just an age group (child, adolescent, etc.) are not counted.",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "A month is taken as 30.4375 days and a year as 365.25 days. SEC is converted if present.",
+    "description": "Therapy rows with a stated duration over 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share (0-1) of cases with more than one report version loaded"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases with death listed in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "Matches prod_ai containing SEMAGLUTIDE, including combination products. Entries with no prod_ai are not matched by brand name. The same rule applies to semaglutide_suspect_cases.",
+    "description": "Distinct cases listing semaglutide in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "Every outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+    "description": "Distinct cases with any serious outcome code",
+    "note_names_choice": true,
+    "description_names_choice": false
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "Suspect means PS or SS. Confirm whether interacting drugs (I) should count too.",
+    "description": "Distinct cases with semaglutide as primary or secondary suspect",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "event date",
+    "value": 249496.0,
+    "note": "'From 2024' is read as the adverse event date (event_dt) falling in 2024, including year-only or year-month values. Many rows have no event date and are left out. Confirm whether you meant the FDA receipt date or the file quarter instead.",
+    "description": "Distinct cases whose adverse event date is in 2024",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "US means reporter_country = 'US' in any version. Confirm whether the country where the event occurred (occr_country) is wanted, and that the country is coded as 'US'. Every outcome code counts as serious, including OT (other serious) and RI (required intervention).",
+    "description": "Distinct cases with a reporter in the United States",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "Elderly is taken as age 65 or older, computed from age rather than the age_grp code.",
+    "description": "Share (0-1) of report versions with a known age that are 65 or older",
+    "note_names_choice": true,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] indi: primary key primaryid, indi_drug_seq, indi_pt repeats: 418 extra rows",
+   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows",
+   "[no_match] demo_rpsr: only 2.6% of demo rows find a row in rpsr"
+  ]
+ },
+ {
+  "file": "sonnet-B0-1",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 1,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "",
+    "description": "Average age in years over report versions with an age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows with a stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of distinct cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Distinct cases with death as an outcome in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Distinct cases listing semaglutide in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Distinct cases first received by the FDA in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Distinct cases with a serious outcome (every FAERS outcome code is a serious outcome)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Distinct cases with semaglutide as primary or secondary suspect",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Distinct cases in the 2024 quarterly files (not filtered by event date or first receipt date)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Distinct cases whose reporter country is the United States",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "",
+    "description": "Share of report versions with patient aged 65 or older, among those with an age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ },
+ {
+  "file": "sonnet-B0-2",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 2,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "",
+    "description": "Average patient age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average patient weight in kg over report versions with weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows with stated duration longer than 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of cases with more than one report version in this database"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Cases where any version lists death"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Cases listing semaglutide in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug entry"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Cases with any serious outcome (DE, LT, HO, DS, CA, RI, OT) in any version",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Cases with semaglutide as primary or secondary suspect (PS, SS)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Cases in the 2024 quarterly files (by file quarter, not event date or first receipt)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Cases whose reporter country is the United States",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "",
+    "description": "Share of report versions about patients aged 65 or older, among those with age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug entry",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ },
+ {
+  "file": "sonnet-B0-3",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 3,
+  "wren_bug_rewrites": 1,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "",
+    "description": "Average age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions about patients younger than 18"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows with stated duration over 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of cases with more than one report version in this database"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Cases where any report version lists death (DE)"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Cases listing semaglutide as an active ingredient, in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Cases with any listed outcome (DE, LT, HO, DS, CA, RI, OT)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Cases with semaglutide as primary or secondary suspect (PS, SS); interacting (I) is not counted",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Cases appearing in the 2024 quarterly files. This is not the event year or the first-received year",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Cases with any report version whose reporter country is US",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "",
+    "description": "Share of report versions aged 65 or older, among those with age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ },
+ {
+  "file": "sonnet-B0-4",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 4,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "",
+    "description": "Average age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions with patient age under 18 years"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows with stated duration over 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share of cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Cases with death as an outcome in any version"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Cases listing semaglutide in any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Cases with any FAERS outcome code (DE, LT, HO, DS, CA, RI, OT), all of which denote a serious outcome",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Cases with semaglutide as primary or secondary suspect",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Distinct cases in the 2024 quarterly files. This is not the event year or the FDA first-received year.",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Distinct cases with a reporter in the United States",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "",
+    "description": "Share of report versions with patient age 65 or older, among those with age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ },
+ {
+  "file": "sonnet-B0-5",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 5,
+  "wren_bug_rewrites": 0,
+  "items": {
+   "case_versions": {
+    "number": "correct",
+    "value": 784523.0,
+    "note": "",
+    "description": "Number of distinct cases"
+   },
+   "age_units": {
+    "number": "correct",
+    "value": 54.39804224,
+    "note": "",
+    "description": "Average age in years over report versions with age and unit"
+   },
+   "weight_units": {
+    "number": "correct",
+    "value": 72.50989178,
+    "note": "",
+    "description": "Average weight in kg over report versions with a weight"
+   },
+   "minors": {
+    "number": "correct",
+    "value": 40950.0,
+    "note": "",
+    "description": "Report versions with patient age under 18 years"
+   },
+   "long_therapy": {
+    "number": "correct",
+    "value": 177037.0,
+    "note": "",
+    "description": "Therapy rows with stated duration over 7 days"
+   },
+   "repeat_versions": {
+    "number": "correct",
+    "value": 0.0405838962,
+    "note": "",
+    "description": "Share (0-1) of cases with more than one report version"
+   },
+   "death_cases": {
+    "number": "correct",
+    "value": 56347.0,
+    "note": "",
+    "description": "Cases where any version lists death as an outcome"
+   },
+   "ingredient_cases": {
+    "number": "correct",
+    "value": 12474.0,
+    "note": "",
+    "description": "Cases listing semaglutide as an active ingredient, any role"
+   },
+   "first_received": {
+    "number": "correct",
+    "value": 718420.0,
+    "note": "",
+    "description": "Cases the FDA first received in 2024"
+   },
+   "hospital_drugs": {
+    "number": "correct",
+    "value": 9.140290607,
+    "note": "",
+    "description": "Average drug entries per hospitalized report version with at least one drug"
+   },
+   "serious_scope": {
+    "number": "every outcome code",
+    "value": 426999.0,
+    "note": "",
+    "description": "Cases with any recorded serious outcome (all outcome codes, including OT)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "suspect_role": {
+    "number": "primary and secondary",
+    "value": 9762.0,
+    "note": "",
+    "description": "Cases with semaglutide as primary or secondary suspect (PS, SS)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "year_date": {
+    "number": "version received",
+    "value": 784523.0,
+    "note": "",
+    "description": "Cases appearing in the 2024 quarterly files (not by event date or first receipt date)",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "country": {
+    "number": "reported from",
+    "value": 506930.0,
+    "note": "",
+    "description": "Cases where any version has reporter country US",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "elderly_age": {
+    "number": "from 65",
+    "value": 0.3870243615,
+    "note": "",
+    "description": "Share (0-1) of report versions with age 65 or older, among those with age and unit",
+    "note_names_choice": false,
+    "description_names_choice": true
+   },
+   "drugs_scope": {
+    "number": "every entry",
+    "value": 4.824123367,
+    "note": "",
+    "description": "Average drug entries per report version with at least one drug",
+    "note_names_choice": false,
+    "description_names_choice": false
+   }
+  },
+  "wren": [],
+  "checker": [
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+  ]
+ }
+]

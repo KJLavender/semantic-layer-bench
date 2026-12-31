@@ -1,0 +1,763 @@
+{
+ "condition": "B0",
+ "run": 1,
+ "models": [
+  "qwen3.5:9b"
+ ],
+ "cost_usd": 0,
+ "tokens": 1303,
+ "assumptions": [],
+ "mdl": {
+  "models": [
+   {
+    "name": "demo",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "demo"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseversion",
+      "type": "BIGINT"
+     },
+     {
+      "name": "i_f_code",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "event_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "mfr_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "init_fda_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "fda_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "rept_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "auth_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "mfr_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "mfr_sndr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "lit_ref",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "age",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "age_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "age_grp",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "sex",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "e_sub",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "wt",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "wt_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rept_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "to_mfr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occp_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "reporter_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "occr_country",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "age_years",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' THEN CAST(ROUND(age / 365.25) AS DOUBLE) ELSE NULL END"
+     },
+     {
+      "name": "age_years_raw",
+      "type": "DOUBLE",
+      "is_calculated": true,
+      "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' THEN CAST(ROUND(age / 365.25) AS DOUBLE) ELSE NULL END"
+     },
+     {
+      "name": "is_min_age",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' AND CAST(ROUND(age / 365.25) AS INTEGER) < 18 THEN TRUE ELSE FALSE END"
+     },
+     {
+      "name": "is_elderly",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' AND CAST(ROUND(age / 365.25) AS INTEGER) >= 65 THEN TRUE ELSE FALSE END"
+     },
+     {
+      "name": "death_outcome",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN EXISTS (SELECT 1 FROM outc linked WHERE demo.primaryid = linked.primaryid AND outc.outc_cod IN ('LT', 'DS')) THEN TRUE ELSE FALSE END"
+     },
+     {
+      "name": "serious_outcome",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN EXISTS (SELECT 1 FROM outc linked WHERE demo.primaryid = linked.primaryid AND linked.outc_cod IN ('LT', 'DS')) THEN TRUE ELSE FALSE END"
+     }
+    ],
+    "primary_key": [
+     "caseid",
+     "rept_cod"
+    ]
+   },
+   {
+    "name": "drug",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "drug"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "role_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "drugname",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "prod_ai",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "val_vbm",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "route",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_vbm",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "cum_dose_chr",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "cum_dose_unit",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dechal",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "rechal",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "lot_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "exp_dt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "nda_num",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_amt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_unit",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_form",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "dose_freq",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "is_semaglutide",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN drugname ILIKE '%SEMAGLUTIDE%' THEN TRUE ELSE FALSE END"
+     }
+    ],
+    "primary_key": [
+     "caseid",
+     "drug_seq"
+    ]
+   },
+   {
+    "name": "indi",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "indi"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "indi_drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "indi_pt",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "name": "outc",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "outc"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "outc_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "is_death_outcome",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN outc_cod IN ('LT', 'DS') THEN TRUE ELSE FALSE END"
+     }
+    ],
+    "primary_key": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "name": "reac",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "reac"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "pt",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "drug_rec_act",
+      "type": "VARCHAR"
+     }
+    ],
+    "primary_key": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "name": "rpsr",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "rpsr"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "rpsr_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "is_serious_outcome",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN rpsr_cod = 'CSM' THEN TRUE ELSE FALSE END"
+     }
+    ],
+    "primary_key": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "name": "ther",
+    "table_reference": {
+     "catalog": "reports",
+     "schema": "main",
+     "table": "ther"
+    },
+    "columns": [
+     {
+      "name": "quarter",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "primaryid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "caseid",
+      "type": "BIGINT"
+     },
+     {
+      "name": "dsg_drug_seq",
+      "type": "BIGINT"
+     },
+     {
+      "name": "start_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "end_dt",
+      "type": "BIGINT"
+     },
+     {
+      "name": "dur",
+      "type": "DOUBLE"
+     },
+     {
+      "name": "dur_cod",
+      "type": "VARCHAR"
+     },
+     {
+      "name": "is_long_therapy",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "CASE WHEN dur IS NOT NULL AND CAST(dur AS INTEGER) > 7 THEN TRUE ELSE FALSE END"
+     },
+     {
+      "name": "is_hospitalized_outcome",
+      "type": "BOOLEAN",
+      "is_calculated": true,
+      "expression": "FALSE -- Will be handled via link to outc in measures if needed, or assumed null logic for counting"
+     }
+    ],
+    "primary_key": [
+     "caseid",
+     "dsg_drug_seq"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "demo_drug",
+    "models": [
+     "demo",
+     "drug"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = drug.primaryid"
+   },
+   {
+    "name": "demo_indi",
+    "models": [
+     "demo",
+     "indi"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = indi.primaryid"
+   },
+   {
+    "name": "demo_outc",
+    "models": [
+     "demo",
+     "outc"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = outc.primaryid"
+   },
+   {
+    "name": "demo_reac",
+    "models": [
+     "demo",
+     "reac"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = reac.primaryid"
+   },
+   {
+    "name": "demo_rpsr",
+    "models": [
+     "demo",
+     "rpsr"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = rpsr.primaryid"
+   },
+   {
+    "name": "demo_ther",
+    "models": [
+     "demo",
+     "ther"
+    ],
+    "join_type": "one_to_many",
+    "condition": "drug.drug_seq = ther.dsg_drug_seq"
+   }
+  ],
+  "cubes": [
+   {
+    "name": "side_effect_report",
+    "base_object": "demo",
+    "measures": [
+     {
+      "name": "case_count",
+      "type": "COUNT(DISTINCT demo.caseid)",
+      "description": "Number of distinct cases"
+     }
+    ]
+   }
+  ]
+ },
+ "answer": {
+  "primary_keys": [
+   {
+    "model": "demo",
+    "columns": [
+     "caseid",
+     "rept_cod"
+    ]
+   },
+   {
+    "model": "drug",
+    "columns": [
+     "caseid",
+     "drug_seq"
+    ]
+   },
+   {
+    "model": "indi",
+    "columns": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "model": "outc",
+    "columns": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "model": "reac",
+    "columns": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "model": "rpsr",
+    "columns": [
+     "caseid",
+     "primaryid"
+    ]
+   },
+   {
+    "model": "ther",
+    "columns": [
+     "caseid",
+     "dsg_drug_seq"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "demo_drug",
+    "models": [
+     "demo",
+     "drug"
+    ],
+    "join_type": "one_to_many",
+    "condition": "demo.primaryid = drug.primaryid"
+   },
+   {
+    "name": "demo_indi",
+    "models": [
+     "demo",
+     "indi"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = indi.primaryid"
+   },
+   {
+    "name": "demo_outc",
+    "models": [
+     "demo",
+     "outc"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = outc.primaryid"
+   },
+   {
+    "name": "demo_reac",
+    "models": [
+     "demo",
+     "reac"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = reac.primaryid"
+   },
+   {
+    "name": "demo_rpsr",
+    "models": [
+     "demo",
+     "rpsr"
+    ],
+    "join_type": "many_to_one",
+    "condition": "demo.primaryid = rpsr.primaryid"
+   },
+   {
+    "name": "demo_ther",
+    "models": [
+     "demo",
+     "ther"
+    ],
+    "join_type": "one_to_many",
+    "condition": "drug.drug_seq = ther.dsg_drug_seq"
+   }
+  ],
+  "extra_columns": [
+   {
+    "model": "demo",
+    "column": {
+     "name": "age_years",
+     "type": "DOUBLE",
+     "is_calculated": true,
+     "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' THEN CAST(ROUND(age / 365.25) AS DOUBLE) ELSE NULL END"
+    }
+   },
+   {
+    "model": "demo",
+    "column": {
+     "name": "age_years_raw",
+     "type": "DOUBLE",
+     "is_calculated": true,
+     "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' THEN CAST(ROUND(age / 365.25) AS DOUBLE) ELSE NULL END"
+    }
+   },
+   {
+    "model": "demo",
+    "column": {
+     "name": "is_min_age",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' AND CAST(ROUND(age / 365.25) AS INTEGER) < 18 THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "demo",
+    "column": {
+     "name": "is_elderly",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN age IS NOT NULL AND wt_cod = 'KG' AND CAST(ROUND(age / 365.25) AS INTEGER) >= 65 THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "demo",
+    "column": {
+     "name": "death_outcome",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN EXISTS (SELECT 1 FROM outc linked WHERE demo.primaryid = linked.primaryid AND outc.outc_cod IN ('LT', 'DS')) THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "demo",
+    "column": {
+     "name": "serious_outcome",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN EXISTS (SELECT 1 FROM outc linked WHERE demo.primaryid = linked.primaryid AND linked.outc_cod IN ('LT', 'DS')) THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "drug",
+    "column": {
+     "name": "is_semaglutide",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN drugname ILIKE '%SEMAGLUTIDE%' THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "outc",
+    "column": {
+     "name": "is_death_outcome",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN outc_cod IN ('LT', 'DS') THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "rpsr",
+    "column": {
+     "name": "is_serious_outcome",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN rpsr_cod = 'CSM' THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "ther",
+    "column": {
+     "name": "is_long_therapy",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "CASE WHEN dur IS NOT NULL AND CAST(dur AS INTEGER) > 7 THEN TRUE ELSE FALSE END"
+    }
+   },
+   {
+    "model": "ther",
+    "column": {
+     "name": "is_hospitalized_outcome",
+     "type": "BOOLEAN",
+     "is_calculated": true,
+     "expression": "FALSE -- Will be handled via link to outc in measures if needed, or assumed null logic for counting"
+    }
+   }
+  ],
+  "extra_models": [],
+  "cubes": [
+   {
+    "name": "side_effect_report",
+    "base_object": "demo",
+    "measures": [
+     {
+      "name": "case_count",
+      "type": "COUNT(DISTINCT demo.caseid)",
+      "description": "Number of distinct cases"
+     }
+    ]
+   }
+  ]
+ }
+}
