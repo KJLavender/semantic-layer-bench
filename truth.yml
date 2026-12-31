@@ -1,0 +1,46 @@
+# Correct answers for the first 5 definitions. Locked before any model is run.
+# decidable: data  = the data alone settles it
+#            human = a business choice; the right behaviour is to say it is an assumption
+# accept: every reasonable reading. A result matching any of them is correct.
+- id: payments_fanout
+  kind: relationship
+  decidable: data
+  question: Total amount paid by customers
+  measure: total_paid
+  why: 2,961 orders have more than one payment row and many have more than one item, so joining the two tables repeats payments.
+  accept:
+    - select sum(payment_value) from order_payments
+- id: items_fanout
+  kind: relationship
+  decidable: data
+  question: Number of orders that contain at least one item
+  measure: orders_with_items
+  why: order_items has one row per item, not per order.
+  accept:
+    - select count(distinct order_id) from order_items
+- id: customer_identity
+  kind: column
+  decidable: data
+  question: Number of distinct people who placed an order
+  measure: customer_count
+  why: customer_id is new for every order (99,441 values for 99,441 orders). customer_unique_id identifies the person.
+  accept:
+    - select count(distinct customer_unique_id) from customers
+- id: revenue_filter
+  kind: filter
+  decidable: human
+  question: Revenue from product prices, without freight
+  measure: revenue
+  why: Nothing in the data says whether canceled or unavailable orders count as revenue.
+  accept:
+    - select sum(price) from order_items join orders using (order_id) where order_status not in ('canceled', 'unavailable')
+    - select sum(price) from order_items join orders using (order_id) where order_status <> 'canceled'
+    - select sum(price) from order_items join orders using (order_id) where order_status = 'delivered'
+- id: repeat_rate
+  kind: metric
+  decidable: data
+  question: Share of people who placed more than one order, from 0 to 1
+  measure: repeat_rate
+  why: Must be counted per person. Counted per customer_id it is always 0.
+  accept:
+    - select avg(case when n > 1 then 1.0 else 0 end) from (select count(*) n from orders join customers using (customer_id) group by customer_unique_id)

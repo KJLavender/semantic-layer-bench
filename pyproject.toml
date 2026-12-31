@@ -1,0 +1,12 @@
+[project]
+name = "semantic-layer-bench"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["wrenai==0.18.0", "duckdb", "pyyaml"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+filterwarnings = ["ignore::UserWarning"]
