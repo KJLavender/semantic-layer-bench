@@ -1,0 +1,17 @@
+# planning notes stay local
+PLAN.md
+PLANS.md
+plan.md
+*-plan.md
+*_plan.md
+plans/
+
+# dataset is downloaded, never committed (CC BY-NC-SA 4.0)
+data/
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+.env
