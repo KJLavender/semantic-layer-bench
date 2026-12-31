@@ -70,6 +70,29 @@ def number(item: dict, expected: dict[str, float], cube: str, e) -> dict:
     return {"number": hit or "other", "value": value}
 
 
+def alone(mdl: dict, measure: str) -> dict:
+    """The same MDL with only this measure and the calculated columns it needs."""
+    cube, m = next((c, m) for c in mdl["cubes"] for m in c.get("measures", []) if m["name"] == measure)
+    calc = {c["name"]: c for x in mdl["models"] for c in x["columns"] if c.get("is_calculated")}
+    needed, todo = set(), [str(m.get("expression"))]
+    while todo:
+        words = set(re.findall(r"\w+", todo.pop())) & calc.keys() - needed
+        needed |= words
+        todo += [str(calc[w].get("expression")) for w in words]
+    return {**mdl, "cubes": [{"name": cube["name"], "base_object": cube["base_object"], "measures": [m]}],
+            "models": [{**x, "columns": [c for c in x["columns"] if not c.get("is_calculated") or c["name"] in needed]}
+                       for x in mdl["models"]]}
+
+
+def number_alone(t: dict, expected: dict, mdl: dict) -> str:
+    try:
+        small = alone(mdl, t["measure"])
+        with tempfile.TemporaryDirectory() as tmp, engine(write_project(small, Path(tmp))) as e:
+            return number(t, expected, small["cubes"][0]["name"], e)["number"]
+    except Exception:
+        return "does_not_run"
+
+
 def about(f: Path) -> dict:
     model, condition, i = f.stem.rsplit("-", 2)
     return {"file": f.stem, "model": model, "condition": condition, "run": int(i)}
@@ -100,6 +123,8 @@ def run_numbers(f: Path, truth: list[dict], expected: dict) -> dict:
                 cube, text = next(((c["name"], m.get("description")) for c in mdl["cubes"]
                                    for m in c.get("measures", []) if m["name"] == t["measure"]), (None, None))
                 got = number(t, expected[t["id"]], cube, e) if cube else {"number": "missing"}
+                if got["number"] == "does_not_run":
+                    got["alone"] = number_alone(t, expected[t["id"]], mdl)
                 items[t["id"]] = {**got, "note": " ".join(notes[t["id"]]), "description": text or ""}
     try:
         findings = [f"[{x.rule}] {x.where}: {x.message}" for x in check(mdl)]
@@ -193,6 +218,11 @@ def decide_second(runs: list[dict], choice: dict) -> None:
             cells.append(f"{m} {silent}/{ran}/{len(vs)}")
         failing += bad >= 2
         print(f"  {i:20}", " | ".join(cells), "  <- fails silently" if bad >= 2 else "")
+    print("\nnot part of the rule: definitions that did not run, tried again without the rest of the MDL")
+    for m in models:
+        again = Counter(v["alone"] for r in runs if r["model"] == m for i, v in r["items"].items()
+                        if i not in choice and "alone" in v)
+        print(f"  {m:8}", dict(again))
     print("decision:", f"{failing} definitions fail silently in 2+ models:", "expand" if failing >= 3 else "stop, work on the checker")
 
 

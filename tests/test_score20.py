@@ -2,7 +2,7 @@ import duckdb
 import pytest
 
 from bench.data import DB
-from bench.score20 import avoid_wren_bug, warnings, warns
+from bench.score20 import alone, avoid_wren_bug, warnings, warns
 from bench.wren import engine, write_project
 
 
@@ -36,3 +36,15 @@ def test_only_a_note_about_the_open_choice_is_useful():
     choice = dict.fromkeys(["open_named", "open_other", "open_described"], "")
     assert warnings([run], choice) == (1, 3)
     assert [warns(run["items"][i]) for i in choice] == [True, False, True]
+
+
+def test_alone_keeps_only_what_the_measure_needs():
+    calc = {"is_calculated": True}
+    mdl = {"relationships": [], "models": [{"name": "t", "columns": [
+        {"name": "x"}, {"name": "a", "expression": "b + 1", **calc}, {"name": "b", "expression": "x * 2", **calc},
+        {"name": "broken", "expression": "((", **calc}]}],
+        "cubes": [{"name": "c", "base_object": "t", "measures": [
+            {"name": "good", "expression": "SUM(a)"}, {"name": "bad", "expression": "SUM(broken)"}]}]}
+    small = alone(mdl, "good")
+    assert [c["name"] for c in small["models"][0]["columns"]] == ["x", "a", "b"]
+    assert [m["name"] for m in small["cubes"][0]["measures"]] == ["good"]

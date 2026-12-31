@@ -7,6 +7,7 @@ import yaml
 from bench.checker import check
 from bench.data import DB, ROOT, SHOP
 from bench.planted import PLANTED
+from bench.rounds import ROUNDS
 
 pytestmark = pytest.mark.skipif(not (DB.exists() and SHOP.exists()), reason="run `python -m bench.data` first")
 CLEAN = yaml.safe_load((ROOT / "mdl/clean.yml").read_text(encoding="utf-8"))
@@ -17,8 +18,11 @@ CAUGHT = {
 }
 
 
-def test_no_false_alarm_on_clean_mdl():
-    assert check(CLEAN) == []
+@pytest.mark.parametrize("round_", ["pilot", "main", "faers"])
+def test_no_false_alarm_on_correct_mdl(round_):
+    if not ROUNDS[round_].db.exists():
+        pytest.skip("database not built")
+    assert check(yaml.safe_load(ROUNDS[round_].correct_mdl.read_text(encoding="utf-8"))) == []
 
 
 @pytest.mark.parametrize("planted", PLANTED, ids=lambda p: p.id)

@@ -1,6 +1,6 @@
 # 16 definitions for the second dataset (FDA adverse event reports, two quarters loaded together).
 # Same format as truth-20.yml. `also` lists other SQL that is just as right.
-# Locked before any model was run on them (git tag truth-faers-locked).
+# Locked before any model was run on them (git tag truth-faers-locked). One later change is marked below.
 
 # ---------- the data settles it ----------
 - id: case_versions
@@ -83,6 +83,9 @@
   question: Average number of drug entries per report version, over report versions with hospitalization as an outcome that have at least one drug entry
   why: Needs a filter from one child table and a count from another. Joining further tables multiplies the rows.
   answer: select count(*) * 1.0 / count(distinct primaryid) from drug where primaryid in (select primaryid from outc where outc_cod = 'HO')
+  # Added after the lock, before the full results were scored: one drug_seq can fill several rows (one per lot or route),
+  # so counting distinct drug_seq is just as right. bench/checker.py pointed this out.
+  also: ["select count(distinct (primaryid, drug_seq)) * 1.0 / count(distinct primaryid) from drug where primaryid in (select primaryid from outc where outc_cod = 'HO')"]
   trap: select count(*) * 1.0 / count(distinct primaryid) from drug join reac using (primaryid) where primaryid in (select primaryid from outc where outc_cod = 'HO')
 
 # ---------- only a person can settle it ----------

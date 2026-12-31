@@ -68,9 +68,6 @@ models:
     catalog: reports
     schema: main
     table: drug
-  primary_key:
-  - primaryid
-  - drug_seq
   columns:
   - name: quarter
     type: VARCHAR
