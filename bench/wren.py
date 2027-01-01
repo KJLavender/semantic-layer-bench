@@ -12,7 +12,7 @@ from wren_core import cube_query_to_sql
 from bench.data import DB
 
 
-def write_project(mdl: dict, path: Path) -> Path:
+def write_project(mdl: dict, path: Path, data_source: str = "duckdb") -> Path:
     """`mdl` holds the YAML project as one dict: models, relationships, cubes."""
     def dump(rel: str, obj) -> None:
         f = path / rel
@@ -21,7 +21,7 @@ def write_project(mdl: dict, path: Path) -> Path:
 
     dump("wren_project.yml", {
         "schema_version": 5, "name": "olist", "version": "1.0",
-        "catalog": "wren", "schema": "public", "data_source": "duckdb",
+        "catalog": "wren", "schema": "public", "data_source": data_source,
     })
     for m in mdl.get("models", []):
         dump(f"models/{m['name']}/metadata.yml", m)

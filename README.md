@@ -54,9 +54,10 @@ Each row covers 10 runs with 10 open choices, so 100 in total. When not asked, t
 - Some choices are missed even when asked. Out of 10 runs, Sonnet mentioned which date decides the year of a sale only 2 times, and whether an average number of installments should cover only credit cards 4 times.
 - When not asked, all 20 MDLs counted everyone who ever ordered as an "active" customer, and no description said that this was a choice.
 
-### 4. Two problems we were not looking for
+### 4. Problems we were not looking for
 
-- WrenAI 0.18.0 breaks correct SQL in two cases. `date_diff('second', a, b)` inside a model's `ref_sql` works in DuckDB, but WrenAI swaps the arguments and the query fails. Validation does not report it. 17 of the 60 MDLs were hit. We replaced the call with an equal one before scoring, otherwise the models would have been blamed for it. Whole-number division (`a // b`) in `ref_sql` fails too, which we met in the second dataset.
+- WrenAI changes the SQL you write in a model's `ref_sql`. It reads it in its own SQL dialect instead of the database's. Some correct DuckDB queries then fail: `date_diff` gets its arguments in the wrong places, and whole-number division (`a // b`) cannot be read. 17 of the 60 MDLs were hit by the first. We replaced such calls with equal ones before scoring, otherwise the models would have been blamed for it.
+- Others run and return a different value. `dayofweek` gives 4 instead of 3 for a Wednesday, and `2 ^ 3` gives 1 instead of 8. We found these by running 117 short DuckDB expressions with and without WrenAI: 9 came back different and 5 failed. Validation does not report it. Version 0.19.0 does the same. None of the numbers above changed because of this.
 - In the pilot, the checker found 7 MDLs by Haiku that declared `review_id` as a unique key, although 814 rows repeat. In the three queries we tried, this did not change a number.
 
 ### 5. A messier dataset, and a small local model
@@ -75,6 +76,22 @@ Each model wrote 10 MDLs with 16 numbers. For 10 of the numbers, the data settle
 - This does not show that models from other companies are worse. Qwen is much smaller, ran without its thinking mode, and had no chance to fix its errors.
 - 16 of the 20 Claude MDLs declared a unique key that is not unique, most often in the drug table. WrenAI's validation did not report any of these keys. Our checker did. The numbers we asked for were still right. We had made the same mistake in our own "correct" MDL, and the checker caught that too.
 - On the 6 open choices, both Claude models mentioned about 5 of 6 whether we asked or not. None said that "average number of drugs" could leave out drugs that were only taken alongside.
+
+### 6. The checker can now list what a person has to confirm
+
+Most of what the checker cannot decide is a choice, not a mistake. So it now also lists the choices a file has made. It asks WrenAI for the SQL behind every number and looks for five things:
+
+- some numbers leave rows out by a category, such as order status, and others do not
+- a date was picked while the same table has other dates
+- a cut-off decides what counts, such as a score of 2 or lower
+- a time is compared with a date that has no time of day, so the last day may or may not count
+- another column of the table holds the same kind of values, such as the country of the reporter and the country of the event
+
+It does not call a model and it changes nothing. We ran it on the 80 MDLs the Claude models wrote. It brought up 417 of the 600 open choices in the Olist files (70%) and 99 of 120 in the FDA files (83%). Half of the files got 7 entries or fewer, and none got more than 10.
+
+Asking the model for its assumptions finds more: 82 and 86 out of 100 on Olist. The list is for a file that is already there.
+
+Two warnings about these numbers. We wrote the five rules knowing the 16 open choices, so expect less on other projects. And 3 of the 16 can never be found this way, because they leave no trace in the SQL. An order value without freight looks like any other sum. Not every entry is an open question either: "younger than 18" is listed too, although we had asked for exactly that.
 
 ## The decision
 
@@ -102,6 +119,7 @@ uv run python -m bench.score20       # score the 60 MDLs of the main test
 uv run python -m bench.data_faers    # download the FDA data (about 135 MB)
 uv run python -m bench.score20 --round faers
 uv run python -m bench.score         # score the 36 MDLs of the pilot
+uv run python -m bench.choices_test  # which open choices the checker brings up
 uv run pytest
 ```
 
@@ -112,11 +130,21 @@ uv run python -m bench.generate --model sonnet
 uv run python -m bench.generate --round faers --model qwen   # needs Ollama with qwen3.5:9b
 ```
 
-To check an MDL, put its models, relationships and cubes in one YAML file, like `mdl/clean.yml`. For now the checker only connects to the databases in this project.
+## Check your own WrenAI project
+
+Point the checker at the project folder. It uses the connection profile you already set up with `wren profile add`.
 
 ```
-uv run python -m bench.checker mdl/clean.yml
+uv run python -m bench.checker path/to/project
+uv run python -m bench.checker path/to/project --profile other-profile
+uv run --with "wrenai[postgres]==0.18.0" python -m bench.checker path/to/project   # databases other than DuckDB need their extra
 ```
+
+It prints what the data contradicts, what a person has to confirm, and what it could not check. The exit code is 1 if the data contradicts something, 2 if only some parts could not be checked, and 0 otherwise.
+
+It only runs SELECT queries, but it reads whole tables. On a database that charges per query this costs money. We tested it on DuckDB and Postgres. Other databases go through WrenAI's own connectors and have not been tried.
+
+To try it without a project, use one of the files in this repository: `uv run python -m bench.checker mdl/clean.yml`.
 
 ## Files
 
@@ -126,6 +154,7 @@ uv run python -m bench.checker mdl/clean.yml
 - `mdl/`: a correct MDL for each set of definitions.
 - `bench/planted.py`: the 20 mistakes.
 - `bench/checker.py`: compares an MDL with the data.
+- `bench/choices.py`: lists what a person has to confirm. `bench/choices_test.py` measures it, and `results/choices.json` has every list.
 - `bench/judge.py`: asks Sonnet whether a text mentions a given choice. Every verdict is in `results/judge.json`.
 - `names.yml`: the other table and column names.
 - `results/`: every generated MDL and the scores.
@@ -138,7 +167,8 @@ uv run python -m bench.checker mdl/clean.yml
 - Four trial runs were thrown away because our prompt did not say which SQL functions WrenAI supports.
 - One answer in `truth-faers.yml` was widened after the lock, before the full results were scored: the checker showed that "drug entries" can be counted in two fair ways. The change is marked in the file. It only makes answers easier to accept.
 - The first FAERS runs were thrown away because our code dropped columns that a model added to its own new tables. All 30 were run again.
-- The checker also raises alarms that are not mistakes, for example when a formula handles a unit that never appears in the data, or when a table is only filled for a few rows.
+- The first version of the checker raised 12 false alarms on the 80 Claude MDLs, for example when a formula handled a unit that never appears in the data, or when a table was only filled for a few rows. Both kinds are fixed and the 12 are gone. What it reports on those files now is keys that repeat or do not exist, and one relationship declared the wrong way. Other projects may bring out new kinds.
+- The checker does not notice a wrong key whose numbers happen to match, such as two tables that both count from 1.
 - A pilot with 5 definitions came first. Its questions did not say whether canceled orders count, so its numbers on warnings are not reliable and are not used here.
 
 ## Data

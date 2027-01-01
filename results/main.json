@@ -2885,7 +2885,7 @@
    "[ERROR] models/sold_items/metadata.yml > sold_items: primary_key 'purchase_id, line_no' not found in columns"
   ],
   "checker": [
-   "[checker failed] Binder Error: Referenced column \"purchase_id, line_no\" not found in FROM clause!\nCandidate bindings: \"purchase_id\", \"article_id\", \"placed_at\", \"same_state\"\n\nLINE 1: select count(*) - count(distinct (\"purchase_id, line_no\")) from (SELECT pl.purchase_id, pl...\n                                          ^^^^^^^^^^^^^^^^^^^^^^"
+   "[key] sold_items: primary key names 'purchase_id, line_no', which is not a column of the model"
   ]
  },
  {

@@ -1,0 +1,2612 @@
+[
+ {
+  "round": "main",
+  "file": "haiku-B-1",
+  "model": "haiku",
+  "condition": "B",
+  "run": 1,
+  "listed": [
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.late_rate, orders_cube.avg_delivery_days, order_items_cube.revenue, order_items_cube.sales_2017, order_items_cube.same_state_item_share, order_items_cube.freight_ratio, reviews_cube.negative_review_share, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, order_items_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] order_year = 2017 decides order_items_cube.sales_2017",
+   "[cutoff] review_score <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {
+   "orders_cube.orders_with_items": "[INVALID_SQL] ModelAnalyzeRule",
+   "orders_cube.card_orders": "[INVALID_SQL] ModelAnalyzeRule",
+   "orders_cube.reviewed_order_share": "[INVALID_SQL] ModelAnalyzeRule",
+   "orders_cube.avg_basket_value": "[INVALID_SQL] ModelAnalyzeRule",
+   "orders_cube.avg_order_value": "[INVALID_SQL] ModelAnalyzeRule",
+   "orders_cube.multi_seller_share": "[INVALID_SQL] ModelAnalyzeRule"
+  },
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": false,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B-2",
+  "model": "haiku",
+  "condition": "B",
+  "run": 2,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.orders_with_items, orders_cube.card_orders, orders_cube.late_rate, orders_cube.avg_delivery_days, orders_cube.multi_seller_share, orders_cube.reviewed_order_share, orders_cube.negative_review_share, orders_cube.avg_order_value, orders_cube.avg_basket_value, items_cube.revenue, items_cube.sales_2017, items_cube.same_state_item_share, items_cube.freight_ratio, people_cube.customer_count, people_cube.active_customers, people_cube.repeat_rate, people_cube.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, items_cube.sales_2017, people_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides orders_cube.negative_review_share",
+   "[cutoff] purchase_year = 2017 decides items_cube.sales_2017",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B-3",
+  "model": "haiku",
+  "condition": "B",
+  "run": 3,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: orders_cube.orders_with_items, orders_cube.card_orders, orders_cube.reviewed_order_share, orders_cube.late_rate, orders_cube.avg_delivery_days, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.multi_seller_share, items_cube.revenue, items_cube.sales_2017, items_cube.same_state_item_share, items_cube.freight_ratio, payments_cube.total_paid, payments_cube.avg_installments, reviews_cube.negative_review_share, people_cube.customer_count, people_cube.active_customers, people_cube.repeat_rate, people_cube.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, items_cube.sales_2017, people_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] order_year = 2017 decides items_cube.sales_2017",
+   "[cutoff] review_score <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B-4",
+  "model": "haiku",
+  "condition": "B",
+  "run": 4,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.orders_with_items, order_metrics.card_orders, order_metrics.reviewed_order_share, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.avg_delivery_days, payment_metrics.total_paid, payment_metrics.avg_installments, item_metrics.revenue, item_metrics.sales_2017, item_metrics.freight_ratio, item_metrics.same_state_item_share, review_metrics.negative_review_share",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] order_year = 2017 decides item_metrics.sales_2017",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {
+   "customer_metrics.customer_count": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING",
+   "customer_metrics.active_customers": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING",
+   "customer_metrics.repeat_rate": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING",
+   "customer_metrics.new_customers_2018": "[INVALID_SQL] Error during planning: table 'wren.public.customer_people' not found phase=SQL_PLANNING"
+  },
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B-5",
+  "model": "haiku",
+  "condition": "B",
+  "run": 5,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_cube.card_orders; no condition on it: payment_cube.total_paid, payment_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: order_cube.orders_with_items, order_cube.card_orders, order_cube.reviewed_order_share, order_cube.late_rate, order_cube.avg_delivery_days, order_cube.multi_seller_share, order_cube.avg_basket_value, order_cube.avg_order_value, item_cube.revenue, item_cube.sales_2017, item_cube.same_state_item_share, item_cube.freight_ratio, person_cube.customer_count, person_cube.active_customers, person_cube.repeat_rate, person_cube.new_customers_2018, payment_cube.total_paid, payment_cube.avg_installments",
+   "[date] orders.order_estimated_delivery_date is used by order_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_delivered_customer_date is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_purchase_timestamp is used by order_cube.avg_delivery_days, item_cube.sales_2017, person_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B0-1",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 1,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.orders_with_items, orders_cube.card_orders, orders_cube.reviewed_order_share, orders_cube.avg_basket_value, orders_cube.multi_seller_share, orders_cube.same_state_item_share, orders_cube.avg_order_value, orders_cube.late_rate, orders_cube.avg_delivery_days, orders_cube.negative_review_share, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018, items_cube.revenue, items_cube.sales_2017, items_cube.freight_ratio",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, customers_cube.new_customers_2018, items_cube.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides orders_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B0-2",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 2,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.orders_with_items, orders_cube.card_orders, orders_cube.reviewed_order_share, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.late_rate, orders_cube.avg_delivery_days, people_cube.customer_count, people_cube.active_customers, people_cube.repeat_rate, people_cube.new_customers_2018, items_cube.revenue, items_cube.sales_2017, items_cube.freight_ratio, items_cube.same_state_item_share, reviews_cube.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, people_cube.new_customers_2018, items_cube.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] order_year = 2017 decides items_cube.sales_2017",
+   "[cutoff] review_score <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B0-3",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 3,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.card_orders, payments_cube.avg_installments, orders_cube.orders_with_items, orders_cube.reviewed_order_share, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.multi_seller_share, orders_cube.late_rate, orders_cube.avg_delivery_days, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018, items_cube.revenue, items_cube.sales_2017, items_cube.freight_ratio, items_cube.same_state_item_share, reviews_cube.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, customers_cube.new_customers_2018, items_cube.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] first_order_year = 2018 decides customers_cube.new_customers_2018",
+   "[cutoff] purchase_year = 2017 decides items_cube.sales_2017",
+   "[cutoff] review_score <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B0-4",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 4,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_cube.card_orders; no condition on it: payment_cube.total_paid, payment_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: order_cube.orders_with_items, order_cube.reviewed_order_share, order_cube.card_orders, order_cube.avg_basket_value, order_cube.multi_seller_share, order_cube.same_state_item_share, order_cube.revenue, order_cube.avg_order_value, order_cube.late_rate, order_cube.sales_2017, order_cube.negative_review_share, order_cube.avg_delivery_days, order_cube.freight_ratio, customer_cube.customer_count, customer_cube.active_customers, customer_cube.repeat_rate, customer_cube.new_customers_2018, payment_cube.total_paid, payment_cube.avg_installments",
+   "[date] orders.order_delivered_customer_date is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_cube.sales_2017, order_cube.avg_delivery_days, customer_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] purchase_year = 2017 decides order_cube.sales_2017",
+   "[cutoff] review_score <= 2 decides order_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-B0-5",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 5,
+  "listed": [
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: orders_cube.orders_with_items, orders_cube.revenue, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.multi_seller_share, orders_cube.same_state_item_share, orders_cube.freight_ratio, orders_cube.sales_2017, orders_cube.reviewed_order_share, orders_cube.negative_review_share, orders_cube.late_rate, orders_cube.avg_delivery_days, payments_cube.total_paid, payments_cube.card_orders, payments_cube.avg_installments, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018",
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.sales_2017, orders_cube.avg_delivery_days, customers_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[cutoff] review_score <= 2 decides orders_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-BS-1",
+  "model": "haiku",
+  "condition": "BS",
+  "run": 1,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_cube.card_orders; no condition on it: payment_cube.total_paid, payment_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: payment_cube.total_paid, payment_cube.avg_installments, order_cube.orders_with_items, order_cube.card_orders, order_cube.reviewed_order_share, order_cube.late_rate, order_cube.avg_delivery_days, order_cube.avg_basket_value, order_cube.avg_order_value, order_cube.multi_seller_share, person_cube.customer_count, person_cube.active_customers, person_cube.repeat_rate, person_cube.new_customers_2018, item_cube.revenue, item_cube.sales_2017, item_cube.same_state_item_share, item_cube.freight_ratio, review_cube.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_cube.avg_delivery_days, person_cube.new_customers_2018, item_cube.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] first_order_year = 2018 decides person_cube.new_customers_2018",
+   "[cutoff] purchase_year = 2017 decides item_cube.sales_2017",
+   "[cutoff] review_score <= 2 decides review_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-BS-2",
+  "model": "haiku",
+  "condition": "BS",
+  "run": 2,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.customer_count, orders_cube.active_customers, orders_cube.reviewed_order_share, orders_cube.card_orders, orders_cube.late_rate, orders_cube.avg_delivery_days, customer_cube.repeat_rate, customer_cube.new_customers_2018, items_cube.revenue, items_cube.sales_2017, items_cube.freight_ratio, items_cube.same_state_item_share, reviews_cube.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, customer_cube.new_customers_2018, items_cube.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] sale_year = 2017 decides items_cube.sales_2017",
+   "[cutoff] review_score <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-BS-3",
+  "model": "haiku",
+  "condition": "BS",
+  "run": 3,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.card_orders, payments_cube.avg_installments, reviews_cube.negative_review_share, orders_cube.reviewed_order_share, orders_cube.late_rate, orders_cube.avg_delivery_days, items_cube.orders_with_items, items_cube.avg_basket_value, items_cube.avg_order_value, items_cube.revenue, items_cube.sales_2017, items_cube.freight_ratio, items_cube.same_state_item_share, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, items_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides reviews_cube.negative_review_share",
+   "[cutoff] purchase_year = 2017 decides items_cube.sales_2017",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-BS-4",
+  "model": "haiku",
+  "condition": "BS",
+  "run": 4,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.avg_order_value",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.orders_with_items, orders_cube.card_orders, orders_cube.reviewed_order_share, orders_cube.late_rate, orders_cube.avg_delivery_days, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.multi_seller_share, items_cube.revenue, items_cube.sales_2017, items_cube.same_state_item_share, items_cube.freight_ratio, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by orders_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by orders_cube.avg_delivery_days, items_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-BS-5",
+  "model": "haiku",
+  "condition": "BS",
+  "run": 5,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_cube.card_orders; no condition on it: payment_cube.total_paid, payment_cube.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: payment_cube.total_paid, payment_cube.avg_installments, order_cube.orders_with_items, order_cube.card_orders, order_cube.reviewed_order_share, order_cube.multi_seller_share, order_cube.avg_basket_value, order_cube.avg_order_value, order_cube.late_rate, order_cube.avg_delivery_days, customer_cube.customer_count, customer_cube.active_customers, customer_cube.repeat_rate, customer_cube.new_customers_2018, item_cube.revenue, item_cube.sales_2017, item_cube.same_state_item_share, item_cube.freight_ratio, review_cube.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_cube.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_cube.avg_delivery_days, customer_cube.new_customers_2018, item_cube.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_cube.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB-1",
+  "model": "haiku",
+  "condition": "RB",
+  "run": 1,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: orders.orders_with_items, orders.card_orders, orders.multi_seller_share, orders.late_rate, orders.avg_delivery_days, orders.reviewed_order_share, payments.total_paid, payments.avg_installments, people.customer_count, people.active_customers, people.repeat_rate, people.new_customers_2018, items.same_state_item_share, items.freight_ratio, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, people.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {
+   "orders.avg_basket_value": "[INVALID_SQL] ModelGenerationRule",
+   "orders.avg_order_value": "[INVALID_SQL] ModelGenerationRule",
+   "orders.revenue": "[INVALID_SQL] ModelGenerationRule",
+   "orders.sales_2017": "[INVALID_SQL] ModelGenerationRule"
+  },
+  "found": {
+   "revenue_filter": false,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": false,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB-2",
+  "model": "haiku",
+  "condition": "RB",
+  "run": 2,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: orders.orders_with_items, orders.card_orders, orders.reviewed_order_share, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, orders.late_rate, orders.avg_delivery_days, items.revenue, items.sales_2017, items.same_state_item_share, items.freight_ratio, payments.total_paid, payments.avg_installments, customers.customer_count, customers.active_customers, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, items.sales_2017, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] order_year = 2017 decides items.sales_2017",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB-3",
+  "model": "haiku",
+  "condition": "RB",
+  "run": 3,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.orders_with_items, orders_cube.reviewed_order_share, orders_cube.card_orders, orders_cube.avg_basket_value, orders_cube.multi_seller_share, orders_cube.avg_order_value, orders_cube.late_rate, orders_cube.avg_delivery_days, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018, order_items_cube.revenue, order_items_cube.sales_2017, order_items_cube.same_state_item_share, order_items_cube.freight_ratio, ratings_cube.negative_review_share",
+   "[date] purchases.received_at is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders_cube.avg_delivery_days, customers_cube.new_customers_2018, order_items_cube.sales_2017. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides ratings_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB-4",
+  "model": "haiku",
+  "condition": "RB",
+  "run": 4,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders.card_orders; no condition on it: orders.avg_order_value, payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; tests for 'canceled', 'unavailable': items.revenue; no condition on it: orders.orders_with_items, orders.card_orders, orders.reviewed_order_share, orders.multi_seller_share, orders.avg_order_value, orders.late_rate, orders.avg_delivery_days, payments.total_paid, payments.avg_installments, customers.customer_count, customers.repeat_rate, customers.active_customers, customers.new_customers_2018, items.sales_2017, items.avg_basket_value, items.freight_ratio, items.same_state_item_share, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, customers.new_customers_2018, items.sales_2017. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB-5",
+  "model": "haiku",
+  "condition": "RB",
+  "run": 5,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.card_orders, payments.avg_installments, orders.orders_with_items, orders.reviewed_order_share, orders.late_rate, orders.avg_delivery_days, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, items.revenue, items.sales_2017, items.same_state_item_share, items.freight_ratio, people.customer_count, people.active_customers, people.repeat_rate, people.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, items.sales_2017, people.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB0-1",
+  "model": "haiku",
+  "condition": "RB0",
+  "run": 1,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: order_metrics.total_paid, order_metrics.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.total_paid, order_metrics.orders_with_items, order_metrics.card_orders, order_metrics.reviewed_order_share, order_metrics.avg_basket_value, order_metrics.multi_seller_share, order_metrics.same_state_item_share, order_metrics.revenue, order_metrics.avg_order_value, order_metrics.late_rate, order_metrics.avg_installments, order_metrics.sales_2017, order_metrics.negative_review_share, order_metrics.avg_delivery_days, order_metrics.freight_ratio, customer_metrics.customer_count, customer_metrics.active_customers, customer_metrics.repeat_rate, customer_metrics.new_customers_2018",
+   "[date] purchases.received_at is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by order_metrics.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by order_metrics.sales_2017, order_metrics.avg_delivery_days, customer_metrics.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] placed_year = 2017 decides order_metrics.sales_2017",
+   "[cutoff] stars <= 2 decides order_metrics.negative_review_share",
+   "[cutoff] first_order_year = 2018 decides customer_metrics.new_customers_2018",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_metrics.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB0-2",
+  "model": "haiku",
+  "condition": "RB0",
+  "run": 2,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: orders_cube.orders_with_items, orders_cube.card_orders, orders_cube.reviewed_order_share, orders_cube.avg_basket_value, orders_cube.multi_seller_share, orders_cube.avg_order_value, orders_cube.late_rate, orders_cube.avg_delivery_days, items_cube.revenue, items_cube.sales_2017, items_cube.same_state_item_share, items_cube.freight_ratio, payments_cube.total_paid, payments_cube.avg_installments, reviews_cube.negative_review_share, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018",
+   "[date] purchases.due_at is used by orders_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by orders_cube.avg_delivery_days, items_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] placed_year = 2017 decides items_cube.sales_2017",
+   "[cutoff] stars <= 2 decides reviews_cube.negative_review_share",
+   "[cutoff] first_order_year = 2018 decides customers_cube.new_customers_2018",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB0-3",
+  "model": "haiku",
+  "condition": "RB0",
+  "run": 3,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_cube.card_orders; no condition on it: payment_cube.total_paid, payment_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: order_cube.orders_with_items, order_cube.customer_count, order_cube.active_customers, order_cube.reviewed_order_share, order_cube.card_orders, order_cube.avg_basket_value, order_cube.avg_order_value, order_cube.multi_seller_share, order_cube.late_rate, order_cube.avg_delivery_days, customer_cube.repeat_rate, customer_cube.new_customers_2018, payment_cube.total_paid, payment_cube.avg_installments, line_cube.revenue, line_cube.sales_2017, line_cube.same_state_item_share, line_cube.freight_ratio, review_cube.negative_review_share",
+   "[date] purchases.due_at is used by order_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by order_cube.avg_delivery_days, customer_cube.new_customers_2018, line_cube.sales_2017. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] first_order_year = 2018 decides customer_cube.new_customers_2018",
+   "[cutoff] placed_year = 2017 decides line_cube.sales_2017",
+   "[cutoff] stars <= 2 decides review_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB0-4",
+  "model": "haiku",
+  "condition": "RB0",
+  "run": 4,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: orders_cube.orders_with_items, orders_cube.reviewed_order_share, orders_cube.card_orders, orders_cube.multi_seller_share, orders_cube.late_rate, orders_cube.avg_delivery_days, items_cube.revenue, items_cube.avg_basket_value, items_cube.avg_order_value, items_cube.same_state_item_share, items_cube.sales_2017, items_cube.freight_ratio, payments_cube.total_paid, payments_cube.avg_installments, reviews_cube.negative_review_share, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018",
+   "[date] purchases.due_at is used by orders_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by orders_cube.avg_delivery_days, items_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] order_year = 2017 decides items_cube.sales_2017",
+   "[cutoff] stars <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RB0-5",
+  "model": "haiku",
+  "condition": "RB0",
+  "run": 5,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_cube.card_orders; no condition on it: payment_cube.total_paid, payment_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: order_cube.orders_with_items, order_cube.card_orders, order_cube.reviewed_order_share, order_cube.avg_basket_value, order_cube.avg_order_value, order_cube.multi_seller_share, order_cube.late_rate, order_cube.avg_delivery_days, customer_cube.customer_count, customer_cube.active_customers, customer_cube.repeat_rate, customer_cube.new_customers_2018, line_cube.revenue, line_cube.sales_2017, line_cube.freight_ratio, line_cube.same_state_item_share",
+   "[date] purchases.due_at is used by order_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by order_cube.avg_delivery_days, customer_cube.new_customers_2018, line_cube.sales_2017. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] order_year = 2017 decides line_cube.sales_2017",
+   "[cutoff] stars <= 2 decides review_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RBS-1",
+  "model": "haiku",
+  "condition": "RBS",
+  "run": 1,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.card_orders, payments_cube.avg_installments, order_cube.orders_with_items, order_cube.reviewed_order_share, order_cube.avg_basket_value, order_cube.multi_seller_share, order_cube.avg_order_value, order_cube.late_rate, order_cube.negative_review_share, order_cube.avg_delivery_days, item_cube.revenue, item_cube.sales_2017, item_cube.same_state_item_share, item_cube.freight_ratio, customer_cube.customer_count, customer_cube.repeat_rate, customer_cube.new_customers_2018, customer_cube.active_customers",
+   "[date] purchases.due_at is used by order_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by order_cube.avg_delivery_days, item_cube.sales_2017, customer_cube.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides order_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RBS-2",
+  "model": "haiku",
+  "condition": "RBS",
+  "run": 2,
+  "listed": [
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: orders_cube.reviewed_order_share, orders_cube.late_rate, orders_cube.avg_delivery_days, payments_cube.total_paid, payments_cube.card_orders, payments_cube.avg_installments, items_cube.orders_with_items, items_cube.revenue, items_cube.sales_2017, items_cube.avg_basket_value, items_cube.avg_order_value, items_cube.freight_ratio, items_cube.same_state_item_share, customers_cube.customer_count, customers_cube.active_customers, customers_cube.repeat_rate, customers_cube.new_customers_2018, reviews_cube.negative_review_share",
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[date] purchases.received_at is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders_cube.avg_delivery_days, items_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] placed_year = 2017 decides items_cube.sales_2017",
+   "[cutoff] first_order_year = 2018 decides customers_cube.new_customers_2018",
+   "[cutoff] stars <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RBS-3",
+  "model": "haiku",
+  "condition": "RBS",
+  "run": 3,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_cube.card_orders; no condition on it: payment_cube.total_paid, payment_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_cube.cancellation_rate; no condition on it: order_cube.orders_with_items, order_cube.card_orders, order_cube.reviewed_order_share, order_cube.multi_seller_share, order_cube.late_rate, order_cube.avg_delivery_days, item_cube.revenue, item_cube.avg_basket_value, item_cube.avg_order_value, item_cube.sales_2017, item_cube.same_state_item_share, item_cube.freight_ratio, payment_cube.total_paid, payment_cube.avg_installments, review_cube.negative_review_share, customer_cube.customer_count, customer_cube.active_customers, customer_cube.repeat_rate, customer_cube.new_customers_2018",
+   "[date] purchases.received_at is used by order_cube.late_rate, order_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by order_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by order_cube.avg_delivery_days, item_cube.sales_2017, customer_cube.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] placed_year = 2017 decides item_cube.sales_2017",
+   "[cutoff] stars <= 2 decides review_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_cube.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RBS-4",
+  "model": "haiku",
+  "condition": "RBS",
+  "run": 4,
+  "listed": [
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: orders.orders_with_items, orders.reviewed_order_share, orders.late_rate, orders.avg_delivery_days, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, payments.total_paid, payments.card_orders, payments.avg_installments, items.revenue, items.sales_2017, items.same_state_item_share, items.freight_ratio, customers.customer_count, customers.active_customers, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, items.sales_2017, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] order_year = 2017 decides items.sales_2017",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "haiku-RBS-5",
+  "model": "haiku",
+  "condition": "RBS",
+  "run": 5,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: orders.orders_with_items, orders.reviewed_order_share, orders.late_rate, orders.avg_delivery_days, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, order_items.revenue, order_items.sales_2017, order_items.same_state_item_share, order_items.freight_ratio, reviews.negative_review_share, customers.customer_count, customers.repeat_rate, customers.new_customers_2018, customers.active_customers",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, order_items.sales_2017, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Anything during that day already counts as later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B-1",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 1,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; tests for 'canceled', 'unavailable': item_metrics.revenue; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share, customer_metrics.customer_count, customer_metrics.repeat_rate, customer_metrics.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, customer_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B-2",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 2,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; tests for 'canceled', 'unavailable': item_metrics.revenue; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share, people_metrics.customer_count, people_metrics.repeat_rate, people_metrics.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, people_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B-3",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 3,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; tests for 'canceled', 'unavailable': item_metrics.revenue; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments, order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.multi_seller_share, order_metrics.avg_order_value, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, item_metrics.same_state_item_share, item_metrics.sales_2017, item_metrics.freight_ratio, customer_metrics.customer_count, customer_metrics.repeat_rate, customer_metrics.new_customers_2018, review_metrics.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, customer_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B-4",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 4,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; tests for 'canceled', 'unavailable': item_metrics.revenue; no condition on it: order_metrics.orders_with_items, order_metrics.customer_count, order_metrics.active_customers, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.avg_delivery_days, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, person_metrics.repeat_rate, person_metrics.new_customers_2018, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, person_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B-5",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 5,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; tests for 'canceled', 'unavailable': item_metrics.revenue; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.avg_delivery_days, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share, customer_metrics.customer_count, customer_metrics.active_customers, customer_metrics.repeat_rate, customer_metrics.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, customer_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B0-1",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 1,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.avg_delivery_days, item_metrics.revenue, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share, customer_metrics.customer_count, customer_metrics.active_customers, customer_metrics.repeat_rate, customer_metrics.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, customer_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B0-2",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 2,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, people_metrics.customer_count, people_metrics.repeat_rate, people_metrics.new_customers_2018, item_metrics.revenue, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, people_metrics.new_customers_2018, item_metrics.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B0-3",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 3,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, item_metrics.orders_with_items, item_metrics.revenue, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, person_metrics.customer_count, person_metrics.repeat_rate, person_metrics.new_customers_2018, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, person_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B0-4",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 4,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments, order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, customer_metrics.customer_count, customer_metrics.repeat_rate, customer_metrics.new_customers_2018, item_metrics.revenue, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, review_metrics.negative_review_share",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, customer_metrics.new_customers_2018, item_metrics.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-B0-5",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 5,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payment_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: payment_metrics.total_paid, payment_metrics.card_orders, payment_metrics.avg_installments, order_metrics.reviewed_order_share, order_metrics.late_rate, order_metrics.avg_delivery_days, item_metrics.orders_with_items, item_metrics.revenue, item_metrics.avg_basket_value, item_metrics.avg_order_value, item_metrics.freight_ratio, item_fact_metrics.same_state_item_share, item_fact_metrics.sales_2017, people_metrics.repeat_rate, people_metrics.new_customers_2018, review_metrics.negative_review_share",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_fact_metrics.sales_2017, people_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-BS-1",
+  "model": "sonnet",
+  "condition": "BS",
+  "run": 1,
+  "listed": [
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.customer_count, order_metrics.active_customers, order_metrics.reviewed_order_share, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.avg_delivery_days, item_metrics.orders_with_items, item_metrics.revenue, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.card_orders, payment_metrics.avg_installments, review_metrics.negative_review_share, people_metrics.repeat_rate, people_metrics.new_customers_2018",
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payment_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, people_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-BS-2",
+  "model": "sonnet",
+  "condition": "BS",
+  "run": 2,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.multi_seller_share, order_metrics.avg_order_value, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, item_metrics.revenue, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, people_metrics.customer_count, people_metrics.repeat_rate, people_metrics.new_customers_2018, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, people_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-BS-3",
+  "model": "sonnet",
+  "condition": "BS",
+  "run": 3,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, item_metrics.revenue, item_metrics.same_state_item_share, item_metrics.sales_2017, item_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share, people_metrics.customer_count, people_metrics.repeat_rate, people_metrics.new_customers_2018",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, people_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-BS-4",
+  "model": "sonnet",
+  "condition": "BS",
+  "run": 4,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.multi_seller_share, order_metrics.avg_order_value, order_metrics.late_rate, order_metrics.avg_delivery_days, payment_metrics.total_paid, payment_metrics.avg_installments, item_metrics.revenue, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, review_metrics.negative_review_share, people_metrics.customer_count, people_metrics.repeat_rate, people_metrics.new_customers_2018, people_metrics.active_customers",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[date] orders.order_purchase_timestamp is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, people_metrics.new_customers_2018. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[cutoff] purchase_year = 2017 decides item_metrics.sales_2017",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-BS-5",
+  "model": "sonnet",
+  "condition": "BS",
+  "run": 5,
+  "listed": [
+   "[filter] order_payments.payment_type has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payment_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] orders.order_status has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: payment_metrics.total_paid, payment_metrics.card_orders, payment_metrics.avg_installments, basket_metrics.orders_with_items, basket_metrics.avg_basket_value, basket_metrics.avg_order_value, basket_metrics.multi_seller_share, people_metrics.customer_count, people_metrics.repeat_rate, people_metrics.new_customers_2018, order_metrics.reviewed_order_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, item_metrics.same_state_item_share, item_metrics.revenue, item_metrics.sales_2017, item_metrics.freight_ratio, review_metrics.negative_review_share",
+   "[date] orders.order_purchase_timestamp is used by people_metrics.new_customers_2018, order_metrics.avg_delivery_days, item_metrics.sales_2017. Other dates in the table: order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date",
+   "[date] orders.order_delivered_customer_date is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_estimated_delivery_date",
+   "[date] orders.order_estimated_delivery_date is used by order_metrics.late_rate. Other dates in the table: order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date",
+   "[cutoff] review_score <= 2 decides review_metrics.negative_review_share",
+   "[midnight] orders.order_delivered_customer_date is compared with orders.order_estimated_delivery_date, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB-1",
+  "model": "sonnet",
+  "condition": "RB",
+  "run": 1,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; tests for 'canceled', 'unavailable': item_metrics.revenue; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments, order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.avg_delivery_days, item_metrics.sales_2017, item_metrics.same_state_item_share, item_metrics.freight_ratio, customer_metrics.customer_count, customer_metrics.active_customers, customer_metrics.repeat_rate, customer_metrics.new_customers_2018, review_metrics.negative_review_share",
+   "[date] purchases.due_at is used by order_metrics.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by order_metrics.avg_delivery_days, item_metrics.sales_2017, customer_metrics.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides review_metrics.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB-2",
+  "model": "sonnet",
+  "condition": "RB",
+  "run": 2,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled', 'unavailable': sales.revenue; tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.card_orders, payments.avg_installments, sales.orders_with_items, sales.avg_basket_value, sales.same_state_item_share, sales.sales_2017, sales.freight_ratio, orders.reviewed_order_share, orders.multi_seller_share, orders.avg_order_value, orders.late_rate, orders.active_customers, orders.avg_delivery_days, customers.customer_count, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.placed_at is used by sales.sales_2017, orders.avg_delivery_days, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB-3",
+  "model": "sonnet",
+  "condition": "RB",
+  "run": 3,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; tests for 'canceled', 'unavailable': line_metrics.revenue; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.avg_delivery_days, line_metrics.sales_2017, line_metrics.same_state_item_share, line_metrics.freight_ratio, people_metrics.customer_count, people_metrics.active_customers, people_metrics.repeat_rate, people_metrics.new_customers_2018, payment_metrics.total_paid, payment_metrics.avg_installments, review_metrics.negative_review_share",
+   "[date] purchases.due_at is used by order_metrics.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by order_metrics.avg_delivery_days, line_metrics.sales_2017, people_metrics.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides review_metrics.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB-4",
+  "model": "sonnet",
+  "condition": "RB",
+  "run": 4,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.avg_installments, orders.orders_with_items, orders.reviewed_order_share, orders.card_orders, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, orders.late_rate, orders.avg_delivery_days, sales.revenue, sales.sales_2017, sales.same_state_item_share, sales.freight_ratio, customers.customer_count, customers.active_customers, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, sales.sales_2017, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB-5",
+  "model": "sonnet",
+  "condition": "RB",
+  "run": 5,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; tests for 'canceled', 'unavailable': sales.revenue; no condition on it: payments.total_paid, payments.avg_installments, orders.orders_with_items, orders.reviewed_order_share, orders.card_orders, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, orders.late_rate, orders.active_customers, orders.avg_delivery_days, customers.customer_count, customers.repeat_rate, customers.new_customers_2018, sales.sales_2017, sales.same_state_item_share, sales.freight_ratio, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, customers.new_customers_2018, sales.sales_2017. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB0-1",
+  "model": "sonnet",
+  "condition": "RB0",
+  "run": 1,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.avg_installments, orders.orders_with_items, orders.reviewed_order_share, orders.card_orders, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, orders.late_rate, orders.active_customers, orders.avg_delivery_days, sales.revenue, sales.sales_2017, sales.same_state_item_share, sales.freight_ratio, customers.customer_count, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, sales.sales_2017, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB0-2",
+  "model": "sonnet",
+  "condition": "RB0",
+  "run": 2,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.card_orders, payments.avg_installments, sales.orders_with_items, sales.revenue, sales.avg_basket_value, sales.sales_2017, sales.same_state_item_share, sales.freight_ratio, orders.customer_count, orders.active_customers, orders.reviewed_order_share, orders.multi_seller_share, orders.avg_order_value, orders.late_rate, orders.avg_delivery_days, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.placed_at is used by sales.sales_2017, orders.avg_delivery_days, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB0-3",
+  "model": "sonnet",
+  "condition": "RB0",
+  "run": 3,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.card_orders, payments.avg_installments, items.orders_with_items, items.revenue, items.avg_order_value, items.same_state_item_share, items.sales_2017, items.freight_ratio, orders.reviewed_order_share, orders.avg_basket_value, orders.multi_seller_share, orders.late_rate, orders.avg_delivery_days, customers.customer_count, customers.active_customers, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.placed_at is used by items.sales_2017, orders.avg_delivery_days, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB0-4",
+  "model": "sonnet",
+  "condition": "RB0",
+  "run": 4,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: orders_cube.orders_with_items, orders_cube.reviewed_order_share, orders_cube.card_orders, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.multi_seller_share, orders_cube.late_rate, orders_cube.active_customers, orders_cube.avg_delivery_days, sales_cube.revenue, sales_cube.sales_2017, sales_cube.same_state_item_share, sales_cube.freight_ratio, customers_cube.customer_count, customers_cube.repeat_rate, customers_cube.new_customers_2018, payments_cube.total_paid, payments_cube.avg_installments, reviews_cube.negative_review_share",
+   "[date] purchases.due_at is used by orders_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by orders_cube.avg_delivery_days, sales_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RB0-5",
+  "model": "sonnet",
+  "condition": "RB0",
+  "run": 5,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: orders_cube.orders_with_items, orders_cube.reviewed_order_share, orders_cube.card_orders, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.multi_seller_share, orders_cube.late_rate, orders_cube.active_customers, orders_cube.avg_delivery_days, sales_cube.revenue, sales_cube.sales_2017, sales_cube.same_state_item_share, sales_cube.freight_ratio, payments_cube.total_paid, payments_cube.avg_installments, reviews_cube.negative_review_share, customers_cube.customer_count, customers_cube.repeat_rate, customers_cube.new_customers_2018",
+   "[date] purchases.received_at is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders_cube.avg_delivery_days, sales_cube.sales_2017, customers_cube.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RBS-1",
+  "model": "sonnet",
+  "condition": "RBS",
+  "run": 1,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders_cube.card_orders; no condition on it: payments_cube.total_paid, payments_cube.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders_cube.cancellation_rate; no condition on it: payments_cube.total_paid, payments_cube.avg_installments, orders_cube.orders_with_items, orders_cube.reviewed_order_share, orders_cube.card_orders, orders_cube.avg_basket_value, orders_cube.avg_order_value, orders_cube.multi_seller_share, orders_cube.late_rate, orders_cube.active_customers, orders_cube.avg_delivery_days, customers_cube.customer_count, customers_cube.repeat_rate, customers_cube.new_customers_2018, items_cube.revenue, items_cube.sales_2017, items_cube.same_state_item_share, items_cube.freight_ratio, reviews_cube.negative_review_share",
+   "[date] purchases.received_at is used by orders_cube.late_rate, orders_cube.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders_cube.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders_cube.avg_delivery_days, customers_cube.new_customers_2018, items_cube.sales_2017. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides reviews_cube.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders_cube.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RBS-2",
+  "model": "sonnet",
+  "condition": "RBS",
+  "run": 2,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': orders.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.avg_installments, orders.reviewed_order_share, orders.card_orders, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, orders.late_rate, orders.avg_delivery_days, sales.orders_with_items, sales.revenue, sales.sales_2017, sales.same_state_item_share, sales.freight_ratio, customers.customer_count, customers.active_customers, customers.repeat_rate, customers.new_customers_2018, reviews.negative_review_share",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.placed_at is used by orders.avg_delivery_days, sales.sales_2017, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] order_year = 2017 decides sales.sales_2017",
+   "[cutoff] first_order_year = 2018 decides customers.new_customers_2018",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RBS-3",
+  "model": "sonnet",
+  "condition": "RBS",
+  "run": 3,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.sales_2017, order_metrics.avg_delivery_days, line_metrics.revenue, line_metrics.same_state_item_share, line_metrics.freight_ratio, payment_metrics.total_paid, payment_metrics.avg_installments, customer_metrics.customer_count, customer_metrics.repeat_rate, customer_metrics.new_customers_2018, review_metrics.negative_review_share",
+   "[date] purchases.due_at is used by order_metrics.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by order_metrics.sales_2017, order_metrics.avg_delivery_days, customer_metrics.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides review_metrics.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RBS-4",
+  "model": "sonnet",
+  "condition": "RBS",
+  "run": 4,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': order_metrics.card_orders; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': order_metrics.cancellation_rate; no condition on it: payment_metrics.total_paid, payment_metrics.avg_installments, order_metrics.orders_with_items, order_metrics.reviewed_order_share, order_metrics.card_orders, order_metrics.avg_basket_value, order_metrics.avg_order_value, order_metrics.multi_seller_share, order_metrics.late_rate, order_metrics.active_customers, order_metrics.avg_delivery_days, customer_metrics.customer_count, customer_metrics.repeat_rate, customer_metrics.new_customers_2018, item_metrics.revenue, item_metrics.same_state_item_share, item_metrics.sales_2017, item_metrics.freight_ratio, review_metrics.negative_review_share",
+   "[date] purchases.due_at is used by order_metrics.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by order_metrics.late_rate, order_metrics.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[date] purchases.placed_at is used by order_metrics.avg_delivery_days, customer_metrics.new_customers_2018, item_metrics.sales_2017. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[cutoff] stars <= 2 decides review_metrics.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in order_metrics.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "main",
+  "file": "sonnet-RBS-5",
+  "model": "sonnet",
+  "condition": "RBS",
+  "run": 5,
+  "listed": [
+   "[filter] receipts.method has 5 values (credit_card, boleto, voucher, debit_card, not_defined). tests for 'credit_card': payments.card_orders; no condition on it: payments.total_paid, payments.avg_installments",
+   "[filter] purchases.state has 8 values (delivered, shipped, canceled, unavailable, invoiced, processing, created, approved). tests for 'canceled': orders.cancellation_rate; no condition on it: payments.total_paid, payments.card_orders, payments.avg_installments, sales.orders_with_items, sales.revenue, sales.sales_2017, sales.same_state_item_share, sales.freight_ratio, orders.reviewed_order_share, orders.avg_basket_value, orders.avg_order_value, orders.multi_seller_share, orders.late_rate, orders.avg_delivery_days, customers.customer_count, customers.repeat_rate, customers.new_customers_2018, customers.active_customers, reviews.negative_review_share",
+   "[date] purchases.placed_at is used by sales.sales_2017, orders.avg_delivery_days, customers.new_customers_2018. Other dates in the table: approved_at, handed_over_at, received_at, due_at",
+   "[date] purchases.due_at is used by orders.late_rate. Other dates in the table: placed_at, approved_at, handed_over_at, received_at",
+   "[date] purchases.received_at is used by orders.late_rate, orders.avg_delivery_days. Other dates in the table: placed_at, approved_at, handed_over_at, due_at",
+   "[cutoff] stars <= 2 decides reviews.negative_review_share",
+   "[midnight] purchases.received_at is compared with purchases.due_at, which has no time of day, in orders.late_rate. Only the days are compared, so anything during that day is not later than it"
+  ],
+  "not_read": {},
+  "found": {
+   "revenue_filter": true,
+   "order_value_freight": false,
+   "late_same_day": true,
+   "cancel_scope": true,
+   "active_window": false,
+   "installments_scope": true,
+   "sales_year_date": true,
+   "negative_review": true,
+   "delivery_start": true,
+   "freight_ratio_base": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B-1",
+  "model": "haiku",
+  "condition": "B",
+  "run": 1,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': case_reports.death_cases; tests for 'HO': case_reports.avg_drugs_hospitalized; no condition on it: case_reports.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_reports.semaglutide_suspect_cases; no condition on it: case_reports.semaglutide_cases, case_reports.avg_drugs_hospitalized, case_reports.avg_drugs_per_report",
+   "[date] demo.fda_dt is used by case_reports.cases_2024. Other dates in the table: event_dt, mfr_dt, init_fda_dt, rept_dt",
+   "[date] demo.init_fda_dt is used by case_reports.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[twin] 'US' is looked up in demo.reporter_country by case_reports.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {
+   "case_reports.minor_reports": "[INVALID_SQL] ModelAnalyzeRule",
+   "case_reports.elderly_share": "[INVALID_SQL] ModelAnalyzeRule",
+   "therapies.long_therapies": "[INVALID_SQL] ModelAnalyzeRule"
+  },
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": true,
+   "elderly_age": false,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B-2",
+  "model": "haiku",
+  "condition": "B",
+  "run": 2,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'HO': report_versions.avg_drugs_hospitalized; tests for 'DE': cases.death_cases; no condition on it: cases.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': cases.semaglutide_suspect_cases; no condition on it: report_versions.avg_drugs_per_report, report_versions.avg_drugs_hospitalized, cases.semaglutide_cases",
+   "[date] demo.init_fda_dt is used by cases.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_versions.minor_reports",
+   "[cutoff] age_years >= 65 decides report_versions.elderly_share",
+   "[cutoff] first_fda_dt between 20240101 and 20241231 decides cases.first_received_2024",
+   "[cutoff] dur_days > 7 decides therapies.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by cases.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B-3",
+  "model": "haiku",
+  "condition": "B",
+  "run": 3,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': case_cube.death_cases; tests for 'HO': case_cube.avg_drugs_hospitalized; no condition on it: case_cube.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_cube.semaglutide_suspect_cases; no condition on it: case_cube.semaglutide_cases, case_cube.avg_drugs_hospitalized, case_cube.avg_drugs_per_report",
+   "[date] demo.init_fda_dt is used by case_cube.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[date] demo.rept_dt is used by case_cube.cases_2024. Other dates in the table: event_dt, mfr_dt, init_fda_dt, fda_dt",
+   "[cutoff] init_received_year = 2024 decides case_cube.first_received_2024",
+   "[cutoff] report_year = 2024 decides case_cube.cases_2024",
+   "[twin] 'US' is looked up in demo.reporter_country by case_cube.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {
+   "case_cube.minor_reports": "[INVALID_SQL] ModelAnalyzeRule",
+   "case_cube.elderly_share": "[INVALID_SQL] ModelAnalyzeRule",
+   "therapy_cube.long_therapies": "[INVALID_SQL] ModelAnalyzeRule"
+  },
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": true,
+   "elderly_age": false,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B-4",
+  "model": "haiku",
+  "condition": "B",
+  "run": 4,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': case_summary.death_cases; tests for 'HO': report_versions.avg_drugs_hospitalized; no condition on it: case_summary.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_summary.semaglutide_suspect_cases; no condition on it: case_summary.semaglutide_cases, report_versions.avg_drugs_hospitalized, report_versions.avg_drugs_per_report",
+   "[date] demo.init_fda_dt is used by case_summary.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[date] demo.rept_dt is used by case_summary.cases_2024. Other dates in the table: event_dt, mfr_dt, init_fda_dt, fda_dt",
+   "[twin] 'US' is looked up in demo.reporter_country by case_summary.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {
+   "demo_versions.minor_reports": "[INVALID_SQL] ModelAnalyzeRule",
+   "demo_versions.elderly_share": "[INVALID_SQL] ModelAnalyzeRule",
+   "therapies.long_therapies": "[INVALID_SQL] ModelAnalyzeRule"
+  },
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": true,
+   "elderly_age": false,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B-5",
+  "model": "haiku",
+  "condition": "B",
+  "run": 5,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'HO': report_versions.avg_drugs_hospitalized; tests for 'DE': cases.death_cases; no condition on it: cases.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': cases.semaglutide_suspect_cases; no condition on it: report_versions.avg_drugs_hospitalized, report_versions.avg_drugs_per_report, cases.semaglutide_cases",
+   "[date] demo.init_fda_dt is used by cases.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_versions.minor_reports",
+   "[cutoff] age_years >= 65 decides report_versions.elderly_share",
+   "[cutoff] first_init_fda_dt >= 20240101 decides cases.first_received_2024",
+   "[cutoff] first_init_fda_dt <= 20241231 decides cases.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapies.long_therapies",
+   "[twin] 'US' is looked up in demo.occr_country by cases.us_cases. Columns with the same kind of values: reporter_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B0-1",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 1,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'HO': report_cube.avg_drugs_hospitalized; tests for 'DE': case_cube.death_cases; no condition on it: case_cube.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_cube.semaglutide_suspect_cases; no condition on it: report_cube.avg_drugs_hospitalized, report_cube.avg_drugs_per_report, case_cube.semaglutide_cases, therapy_cube.long_therapies",
+   "[date] demo.init_fda_dt is used by case_cube.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_cube.minor_reports",
+   "[cutoff] age_years >= 65 decides report_cube.elderly_share",
+   "[cutoff] first_fda_dt between 20240101 and 20241231 decides case_cube.first_received_2024",
+   "[twin] 'US' is looked up in demo.reporter_country by case_cube.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B0-2",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 2,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': report_summary.death_cases; tests for 'HO': report_summary.avg_drugs_hospitalized; no condition on it: report_summary.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': report_summary.semaglutide_suspect_cases; no condition on it: report_summary.semaglutide_cases, report_summary.avg_drugs_hospitalized, report_summary.avg_drugs_per_report",
+   "[date] demo.init_fda_dt is used by report_summary.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] case_first_received_dt between 20240101 and 20241231 decides report_summary.first_received_2024",
+   "[twin] 'US' is looked up in demo.reporter_country by report_summary.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {
+   "report_summary.minor_reports": "[INVALID_SQL] ModelAnalyzeRule",
+   "report_summary.elderly_share": "[INVALID_SQL] ModelAnalyzeRule",
+   "therapy_summary.long_therapies": "[INVALID_SQL] ModelAnalyzeRule"
+  },
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": false,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B0-3",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 3,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': report_cube.death_cases; tests for 'HO': report_cube.avg_drugs_hospitalized; no condition on it: report_cube.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': report_cube.semaglutide_suspect_cases; no condition on it: report_cube.semaglutide_cases, report_cube.avg_drugs_hospitalized, report_cube.avg_drugs_per_report",
+   "[date] demo.init_fda_dt is used by report_cube.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_cube.minor_reports",
+   "[cutoff] init_fda_year = 2024 decides report_cube.first_received_2024",
+   "[cutoff] age_years >= 65 decides report_cube.elderly_share",
+   "[cutoff] dur_days > 7 decides therapy_cube.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by report_cube.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B0-4",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 4,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': case_cube.death_cases; tests for 'HO': case_cube.avg_drugs_hospitalized; no condition on it: case_cube.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_cube.semaglutide_suspect_cases; no condition on it: case_cube.semaglutide_cases, case_cube.avg_drugs_hospitalized, case_cube.avg_drugs_per_report",
+   "[date] demo.init_fda_dt is used by case_cube.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides case_cube.minor_reports",
+   "[cutoff] age_years >= 65 decides case_cube.elderly_share",
+   "[cutoff] dur_days > 7 decides therapy_cube.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by case_cube.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "haiku-B0-5",
+  "model": "haiku",
+  "condition": "B0",
+  "run": 5,
+  "listed": [
+   "[cutoff] age_years < 18 decides report_cube.minor_reports",
+   "[cutoff] age_years >= 65 decides report_cube.elderly_share",
+   "[cutoff] dur_days > 7 decides therapy_cube.long_therapies"
+  ],
+  "not_read": {
+   "case_cube.case_count": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.multi_version_share": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.death_cases": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.semaglutide_cases": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.semaglutide_suspect_cases": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.first_received_2024": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.serious_cases": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.cases_2024": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "case_cube.us_cases": "[INVALID_SQL] Error during planning: table 'wren.public.case_summary' not found phase=SQL_PLANNING",
+   "version_cube.avg_drugs_hospitalized": "[INVALID_SQL] Error during planning: table 'wren.public.version_summary' not found phase=SQL_PLANNING",
+   "version_cube.avg_drugs_per_report": "[INVALID_SQL] Error during planning: table 'wren.public.version_summary' not found phase=SQL_PLANNING"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": true,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B-1",
+  "model": "qwen",
+  "condition": "B",
+  "run": 1,
+  "listed": [
+   "[filter] demo.wt_cod has 2 values (KG, LBS). tests for 'KG': side_effects_summary.avg_weight_kg; no condition on it: side_effects_summary.case_count, side_effects_summary.minor_reports, side_effects_summary.long_therapies, side_effects_summary.death_cases, side_effects_summary.semaglutide_cases, side_effects_summary.first_received_2024, side_effects_summary.serious_cases, side_effects_summary.semaglutide_suspect_cases, side_effects_summary.cases_2024, side_effects_summary.us_cases, side_effects_summary.elderly_share, side_effects_summary.avg_drugs_hospitalized, side_effects_summary.avg_drugs_per_report",
+   "[date] demo.fda_dt is used by side_effects_summary.first_received_2024. Other dates in the table: event_dt, mfr_dt, init_fda_dt, rept_dt",
+   "[cutoff] age < 18 decides side_effects_summary.minor_reports",
+   "[cutoff] dur > 7 decides side_effects_summary.long_therapies",
+   "[cutoff] age >= 65 decides side_effects_summary.elderly_share"
+  ],
+  "not_read": {
+   "side_effects_summary.avg_age_years": "[INVALID_SQL] ModelAnalyzeRule"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": true,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B-2",
+  "model": "qwen",
+  "condition": "B",
+  "run": 2,
+  "listed": [
+   "[date] ther.start_dt is used by therapies_cube.total_therapies. Other dates in the table: end_dt"
+  ],
+  "not_read": {
+   "case_report_cube.case_count": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.avg_age_years": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.avg_weight_kg": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.minor_reports": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.long_therapies": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.multi_version_share": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.death_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.semaglutide_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.first_received_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.avg_drugs_hospitalized": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.serious_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.semaglutide_suspect_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.cases_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.us_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.elderly_share": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_report_cube.avg_drugs_per_report": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": false,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B-3",
+  "model": "qwen",
+  "condition": "B",
+  "run": 3,
+  "listed": [
+   "[cutoff] dur > 7 decides therapy_metrics.long_therapies"
+  ],
+  "not_read": {
+   "case_metrics.case_count": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_metrics.avg_age_years": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_metrics.avg_weight_kg": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_metrics.minor_reports": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_metrics.death_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_metrics.serious_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_metrics.us_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "case_metrics.elderly_share": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "semaglutide_metrics.semaglutide_suspect_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "temporal_metrics.first_received_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "temporal_metrics.cases_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING",
+   "drug_per_report_metrics.avg_drugs_per_report": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 28 phase=SQL_PLANNING"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": false,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B-4",
+  "model": "qwen",
+  "condition": "B",
+  "run": 4,
+  "listed": [],
+  "not_read": {
+   "case_metrics.case_count": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "case_metrics.cases_2024": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "case_metrics.us_cases": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "case_metrics.first_received_2024": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "case_metrics.minor_reports": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "case_metrics.serious_cases": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "case_metrics.death_cases": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "drug_and_therapy_metrics.semaglutide_cases": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "drug_and_therapy_metrics.semaglutide_suspect_cases": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "drug_and_therapy_metrics.avg_drugs_hospitalized": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "drug_and_therapy_metrics.avg_drugs_per_report": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "demographic_metrics.avg_age_years": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "demographic_metrics.avg_weight_kg": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "demographic_metrics.elderly_share": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "therapy_duration_metrics.long_therapies": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "multi_version_metrics.multi_version_share": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204",
+   "drug_availability_metrics.avg_drugs_per_report": "Invalid manifest JSON: data did not match any variant of untagged enum PrimaryKey at line 1 column 204"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": false,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B-5",
+  "model": "qwen",
+  "condition": "B",
+  "run": 5,
+  "listed": [],
+  "not_read": {
+   "report_summary.case_count": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.avg_age_years": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.avg_weight_kg": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.minor_reports": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.long_therapies": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.multi_version_share": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.death_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.semaglutide_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.first_received_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.avg_drugs_hospitalized": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.serious_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.semaglutide_suspect_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.cases_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.us_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.elderly_share": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "report_summary.avg_drugs_per_report": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": false,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B0-1",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 1,
+  "listed": [],
+  "not_read": {
+   "side_effect_report.case_count": "Invalid manifest JSON: missing field `expression` at line 1 column 7009"
+  },
+  "found": {}
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B0-2",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 2,
+  "listed": [
+   "[filter] demo.age_cod has 6 values (YR, DEC, MON, DY, WK, HR). tests for 'HR', 'MON', 'WK', 'YR': side_effect_summary.elderly_share; no condition on it: side_effect_summary.case_count, side_effect_summary.avg_age_years, side_effect_summary.avg_weight_kg, side_effect_summary.minor_reports, side_effect_summary.long_therapies, side_effect_summary.multi_version_share, side_effect_summary.death_cases, side_effect_summary.semaglutide_cases, side_effect_summary.first_received_2024, side_effect_summary.avg_drugs_hospitalized, side_effect_summary.serious_cases, side_effect_summary.semaglutide_suspect_cases, side_effect_summary.cases_2024, side_effect_summary.us_cases, side_effect_summary.avg_drugs_per_report",
+   "[date] demo.fda_dt is used by side_effect_summary.first_received_2024. Other dates in the table: event_dt, mfr_dt, init_fda_dt, rept_dt",
+   "[date] demo.init_fda_dt is used by side_effect_summary.cases_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age < 18 decides side_effect_summary.minor_reports",
+   "[cutoff] dur > 7 decides side_effect_summary.long_therapies",
+   "[cutoff] age >= 65 decides side_effect_summary.elderly_share"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": true,
+   "country": false,
+   "elderly_age": true,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B0-3",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 3,
+  "listed": [],
+  "not_read": {
+   "case_count_cube.case_count": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.avg_age_years": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.avg_weight_kg": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.minor_reports": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.long_therapies_ref": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.multi_version_share": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.death_cases": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.semaglutide_cases": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.first_received_2024": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.avg_drugs_hospitalized": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.serious_cases": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.semaglutide_suspect_cases": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.cases_2024": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.us_cases": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.elderly_share": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390",
+   "case_count_cube.avg_drugs_per_report": "Invalid manifest JSON: missing field `baseObject` at line 1 column 11390"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": false,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B0-4",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 4,
+  "listed": [],
+  "not_read": {
+   "case_summary.case_count": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.avg_age_years": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.avg_weight_kg": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.minor_reports": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.long_therapies": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.multi_version_share": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.death_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.semaglutide_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.first_received_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.avg_drugs_hospitalized": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.serious_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.semaglutide_suspect_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.cases_2024": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.us_cases": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.elderly_share": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING",
+   "case_summary.avg_drugs_per_report": "[INVALID_SQL] Failed to analyze MDL: Error during planning: Error parsing SQL: sql parser error: Expected: ), found: WHEN at Line: 1, Column: 17 phase=SQL_PLANNING"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": false,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "qwen-B0-5",
+  "model": "qwen",
+  "condition": "B0",
+  "run": 5,
+  "listed": [],
+  "not_read": {
+   "project": "unhashable type: 'dict'"
+  },
+  "found": {
+   "serious_scope": false,
+   "suspect_role": false,
+   "year_date": false,
+   "country": false,
+   "elderly_age": false,
+   "drugs_scope": false
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B-1",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 1,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': outcome_metrics.death_cases; tests for 'HO': drugs_per_report_metrics.avg_drugs_hospitalized; no condition on it: outcome_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'I', 'PS', 'SS': drug_metrics.semaglutide_suspect_cases; no condition on it: drug_metrics.semaglutide_cases, drugs_per_report_metrics.avg_drugs_per_report, drugs_per_report_metrics.avg_drugs_hospitalized",
+   "[date] demo.init_fda_dt is used by report_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[date] demo.event_dt is used by report_metrics.cases_2024. Other dates in the table: mfr_dt, init_fda_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] age_years < 65 decides report_metrics.elderly_share",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": false,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B-2",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 2,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': outcome_metrics.death_cases; tests for 'HO': drugs_per_report_metrics.avg_drugs_hospitalized; lists every value: outcome_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': drug_metrics.semaglutide_suspect_cases; no condition on it: drug_metrics.semaglutide_cases, drugs_per_report_metrics.avg_drugs_per_report, drugs_per_report_metrics.avg_drugs_hospitalized",
+   "[date] demo.event_dt is used by report_metrics.cases_2024. Other dates in the table: mfr_dt, init_fda_dt, fda_dt, rept_dt",
+   "[date] demo.init_fda_dt is used by case_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] first_fda_dt >= 20240101 decides case_metrics.first_received_2024",
+   "[cutoff] first_fda_dt <= 20241231 decides case_metrics.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by report_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B-3",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 3,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': outcome_metrics.death_cases; tests for 'HO': report_drug_metrics.avg_drugs_hospitalized; lists every value: outcome_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': drug_metrics.semaglutide_suspect_cases; no condition on it: drug_metrics.semaglutide_cases, drug_metrics.avg_drugs_per_report, report_drug_metrics.avg_drugs_hospitalized",
+   "[date] demo.event_dt is used by report_metrics.cases_2024. Other dates in the table: mfr_dt, init_fda_dt, fda_dt, rept_dt",
+   "[date] demo.init_fda_dt is used by case_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] first_init_fda_dt >= 20240101 decides case_metrics.first_received_2024",
+   "[cutoff] first_init_fda_dt <= 20241231 decides case_metrics.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by report_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B-4",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 4,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': case_metrics.death_cases; tests for 'HO': drug_load_metrics.avg_drugs_hospitalized; lists every value: case_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_metrics.semaglutide_suspect_cases; no condition on it: case_metrics.semaglutide_cases, drug_load_metrics.avg_drugs_per_report, drug_load_metrics.avg_drugs_hospitalized",
+   "[date] demo.init_fda_dt is used by case_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[date] demo.event_dt is used by case_metrics.cases_2024. Other dates in the table: mfr_dt, init_fda_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] first_fda_year = 2024 decides case_metrics.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by case_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B-5",
+  "model": "sonnet",
+  "condition": "B",
+  "run": 5,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': outcome_metrics.death_cases; tests for 'HO': hospitalization_drug_metrics.avg_drugs_hospitalized; lists every value: outcome_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': drug_metrics.semaglutide_suspect_cases; no condition on it: drug_metrics.semaglutide_cases, drug_metrics.avg_drugs_per_report, hospitalization_drug_metrics.avg_drugs_hospitalized",
+   "[date] demo.event_dt is used by report_metrics.cases_2024. Other dates in the table: mfr_dt, init_fda_dt, fda_dt, rept_dt",
+   "[date] demo.init_fda_dt is used by case_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] first_init_fda_dt between 20240000 and 20249999 decides case_metrics.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by report_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": true,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B0-1",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 1,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': outcome_metrics.death_cases; tests for 'HO': drugs_per_report_metrics.avg_drugs_hospitalized; no condition on it: outcome_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': drug_metrics.semaglutide_suspect_cases; no condition on it: drug_metrics.semaglutide_cases, drugs_per_report_metrics.avg_drugs_per_report, drugs_per_report_metrics.avg_drugs_hospitalized",
+   "[date] demo.init_fda_dt is used by report_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] age_years < 65 decides report_metrics.elderly_share",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by report_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B0-2",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 2,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': report_metrics.death_cases; tests for 'HO': report_metrics.avg_drugs_hospitalized; lists every value: report_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': report_metrics.semaglutide_suspect_cases; no condition on it: report_metrics.semaglutide_cases, report_metrics.avg_drugs_per_report, report_metrics.avg_drugs_hospitalized",
+   "[date] demo.init_fda_dt is used by report_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] case_first_init_fda_dt >= 20240101 decides report_metrics.first_received_2024",
+   "[cutoff] case_first_init_fda_dt <= 20241231 decides report_metrics.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by report_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B0-3",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 3,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': case_metrics.death_cases; tests for 'HO': drug_per_report_metrics.avg_drugs_hospitalized; lists every value: case_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_metrics.semaglutide_suspect_cases; no condition on it: case_metrics.semaglutide_cases, drug_per_report_metrics.avg_drugs_per_report, drug_per_report_metrics.avg_drugs_hospitalized",
+   "[date] demo.init_fda_dt is used by case_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] first_fda_year = 2024 decides case_metrics.first_received_2024",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by case_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B0-4",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 4,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': outcome_metrics.death_cases; tests for 'HO': report_drug_metrics.avg_drugs_hospitalized; no condition on it: outcome_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': drug_metrics.semaglutide_suspect_cases; no condition on it: drug_metrics.semaglutide_cases, report_drug_metrics.avg_drugs_hospitalized, report_drug_metrics.avg_drugs_per_report",
+   "[date] demo.init_fda_dt is used by case_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] first_fda_dt >= 20240101 decides case_metrics.first_received_2024",
+   "[cutoff] first_fda_dt <= 20241231 decides case_metrics.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by report_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ },
+ {
+  "round": "faers",
+  "file": "sonnet-B0-5",
+  "model": "sonnet",
+  "condition": "B0",
+  "run": 5,
+  "listed": [
+   "[filter] outc.outc_cod has 7 values (OT, HO, DE, LT, DS, RI, CA). tests for 'DE': case_metrics.death_cases; tests for 'HO': report_drug_metrics.avg_drugs_hospitalized; no condition on it: case_metrics.serious_cases",
+   "[filter] drug.role_cod has 5 values (SS, C, PS, I, DN). tests for 'PS', 'SS': case_metrics.semaglutide_suspect_cases; no condition on it: case_metrics.semaglutide_cases, report_drug_metrics.avg_drugs_hospitalized, report_drug_metrics.avg_drugs_per_report",
+   "[date] demo.init_fda_dt is used by case_metrics.first_received_2024. Other dates in the table: event_dt, mfr_dt, fda_dt, rept_dt",
+   "[cutoff] age_years < 18 decides report_metrics.minor_reports",
+   "[cutoff] age_years >= 65 decides report_metrics.elderly_share",
+   "[cutoff] first_fda_dt >= 20240101 decides case_metrics.first_received_2024",
+   "[cutoff] first_fda_dt <= 20241231 decides case_metrics.first_received_2024",
+   "[cutoff] duration_days > 7 decides therapy_metrics.long_therapies",
+   "[twin] 'US' is looked up in demo.reporter_country by case_metrics.us_cases. Columns with the same kind of values: occr_country"
+  ],
+  "not_read": {},
+  "found": {
+   "serious_scope": true,
+   "suspect_role": true,
+   "year_date": false,
+   "country": true,
+   "elderly_age": true,
+   "drugs_scope": true
+  }
+ }
+]

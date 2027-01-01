@@ -495,8 +495,7 @@
    "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
    "[key] indi: primary key primaryid, indi_drug_seq repeats: 5,113 extra rows",
    "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows",
-   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows",
-   "[no_match] demo_rpsr: only 2.6% of demo rows find a row in rpsr"
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
   ]
  },
  {
@@ -741,8 +740,7 @@
   "checker": [
    "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
    "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows",
-   "[one_side] drug_ther: declared one_to_many, but 20,965 keys have several rows in drug",
-   "[no_match] drug_ther: only 28.0% of drug rows find a row in ther"
+   "[one_side] drug_ther: declared one_to_many, but 20,965 keys have several rows in drug"
   ]
  },
  {
@@ -865,9 +863,7 @@
    }
   },
   "wren": [],
-  "checker": [
-   "[no_match] demo_rpsr: only 2.6% of demo rows find a row in rpsr"
-  ]
+  "checker": []
  },
  {
   "file": "haiku-B0-3",
@@ -1264,7 +1260,7 @@
    },
    "age_units": {
     "number": "does_not_run",
-    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: Invalid function 'age'.\nDid you mean 'abs'? phase=SQL_PLANNING",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: Invalid function 'age'.\nDid you mean 'range'? phase=SQL_PLANNING",
     "alone": "does_not_run",
     "note": "Assumes 'age' in the demo table is recorded in years. If it represents a different unit or requires conversion, the calculation will be inaccurate.",
     "description": "Average patient age in years, over all report versions that give an age and its unit"
@@ -1520,7 +1516,13 @@
   },
   "wren": [],
   "checker": [
-   "[checker failed] Expecting ). Line 1, Col: 286.\n  GINT) || ' BC' -> DATE_ADD(CAST(d.init_fda_dt / 86400000000000 AS BIGINT), INTERVAL 1 YEAR)) = 2024 \u001b[4mTHEN\u001b[0m demo.primaryid END)"
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] indi: primary key primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key primaryid repeats: 180 extra rows",
+   "[key] ther: primary key primaryid repeats: 676,792 extra rows",
+   "[unchecked] case_report_cube.first_received_2024: Expecting ). Line 1, Col: 286."
   ]
  },
  {
@@ -1654,7 +1656,17 @@
   },
   "wren": [],
   "checker": [
-   "[checker failed] Catalog Error: Table with name outc does not exist!\nDid you mean \"reports.outc\"?\n\nLINE 1: ... count(distinct (\"caseid\")) from (SELECT caseid, outc_cod FROM outc GROUP BY caseid, outc_cod) t\n                                                                          ^^^^"
+   "[key] drug: primary key primaryid repeats: 3,121,869 extra rows",
+   "[key] indi: primary key primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key primaryid repeats: 180 extra rows",
+   "[key] ther: primary key primaryid repeats: 676,792 extra rows",
+   "[unchecked] outcomes_aggregated: Catalog Error: Table with name outc does not exist!",
+   "[one_side] case_drug_outc: declared many_to_one, but 123,042 keys have several rows in outc",
+   "[one_side] case_drug_reac: declared many_to_one, but 518,646 keys have several rows in reac",
+   "[one_side] case_drug_ther: declared many_to_one, but 164,520 keys have several rows in ther",
+   "[unchecked] case_metrics.serious_cases: Expecting ). Line 1, Col: 142."
   ]
  },
  {
@@ -1808,7 +1820,48 @@
    "[ERROR] models/valid_age_weight_total/metadata.yml > valid_age_weight_total: primary_key must be a non-empty string or list of non-empty strings"
   ],
   "checker": [
-   "[checker failed] Catalog Error: Table with name demo does not exist!\nDid you mean \"reports.demo\"?\n\nLINE 1: ... (\"model\", \"columns\")) from (SELECT DISTINCT caseid FROM demo WHERE YEAR(event_dt) = 2024 OR YEAR(init_fda_dt) =...\n                                                                    ^^^^"
+   "[key] drug: primary key primaryid repeats: 3,121,869 extra rows",
+   "[key] indi: primary key primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key primaryid repeats: 180 extra rows",
+   "[key] ther: primary key primaryid repeats: 676,792 extra rows",
+   "[key] cases_2024: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] cases_2024: Catalog Error: Table with name demo does not exist!",
+   "[key] us_cases: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] us_cases: Catalog Error: Table with name demo does not exist!",
+   "[key] semaglutide_cases: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] semaglutide_cases: Catalog Error: Table with name drug does not exist!",
+   "[key] first_received_2024: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] first_received_2024: Catalog Error: Table with name demo does not exist!",
+   "[key] serious_cases_list: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] serious_cases_list: Catalog Error: Table with name demo does not exist!",
+   "[key] death_cases_list: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] death_cases_list: Catalog Error: Table with name demo does not exist!",
+   "[key] semaglutide_suspect_cases: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] semaglutide_suspect_cases: Catalog Error: Table with name demo does not exist!",
+   "[key] long_therapies: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] long_therapies: Catalog Error: Table with name demo does not exist!",
+   "[key] minor_reports: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] minor_reports: Catalog Error: Table with name demo does not exist!",
+   "[key] hosp_drug_counts: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] hosp_drug_counts: Catalog Error: Table with name demo does not exist!",
+   "[key] cases_multi_version: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] cases_multi_version: Catalog Error: Table with name demo does not exist!",
+   "[key] elderly_report_versions: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] elderly_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[key] age_weight_valid_versions: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] age_weight_valid_versions: Catalog Error: Table with name demo does not exist!",
+   "[key] total_age_weight_valid: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] total_age_weight_valid: Catalog Error: Table with name demo does not exist!",
+   "[key] age_valid_total: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] age_valid_total: Catalog Error: Table with name demo does not exist!",
+   "[key] valid_age_weight_total: primary key names 'model, columns', which is not a column of the model",
+   "[unchecked] valid_age_weight_total: Catalog Error: Table with name demo does not exist!",
+   "[one_side] case_drug_indi: declared one_to_many, but 440,621 keys have several rows in drug",
+   "[one_side] case_ther: declared one_to_many, but 1,838 keys have several rows in drug",
+   "[value] case_metrics.us_cases: 'United States' never appears in demo.reporter_country",
+   "[value] case_metrics.us_cases: 'United States' never appears in demo.occr_country"
   ]
  },
  {
@@ -1945,7 +1998,29 @@
   },
   "wren": [],
   "checker": [
-   "[checker failed] Catalog Error: Table with name demo does not exist!\nDid you mean \"reports.demo\"?\n\nLINE 1: ...\")) from (SELECT caseid AS case_id, primaryid, quarter FROM demo UNION ALL SELECT caseid, primaryid, quarter FROM drug...\n                                                                       ^^^^"
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
+   "[key] indi: primary key primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key primaryid repeats: 180 extra rows",
+   "[key] ther: primary key primaryid repeats: 676,792 extra rows",
+   "[unchecked] cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] cases_report_versions: Catalog Error: Table with name indi does not exist!",
+   "[unchecked] drug_cases: Catalog Error: Table with name drug does not exist!",
+   "[unchecked] therapy_cases: Catalog Error: Table with name ther does not exist!",
+   "[unchecked] demo_to_cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] drug_to_cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] indi_to_cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] outc_to_cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] reac_to_cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] rpsr_to_cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] ther_to_cases_report_versions: Catalog Error: Table with name demo does not exist!",
+   "[unchecked] demo.is_age_known: Expecting ). Line 1, Col: 113.",
+   "[unchecked] report_summary.avg_age_years: Expected AS after CAST. Line 1, Col: 77.",
+   "[unchecked] report_summary.minor_reports: Expected AS after CAST. Line 1, Col: 87.",
+   "[unchecked] report_summary.first_received_2024: Required keyword: 'true' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 57.",
+   "[unchecked] report_summary.cases_2024: Required keyword: 'true' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 57.",
+   "[unchecked] report_summary.elderly_share: Expected AS after CAST. Line 1, Col: 92."
   ]
  },
  {
@@ -2052,7 +2127,20 @@
   },
   "wren": [],
   "checker": [
-   "[checker failed] Binder Error: Referenced column \"drug_seq\" not found in FROM clause!\nCandidate bindings: \"mfr_sndr\", \"e_sub\", \"caseid\", \"fda_dt\", \"mfr_dt\"\n\nLINE 1: ...(*) from (select 1 from \"reports\".\"main\".\"demo\" t group by \"drug_seq\" having count(*) > 1)\n                                                                      ^^^^^^^^^^"
+   "[key] demo: primary key caseid, rept_cod repeats: 30,449 extra rows",
+   "[key] drug: primary key caseid, drug_seq repeats: 270,837 extra rows",
+   "[key] indi: primary key caseid, primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key caseid, primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key caseid, primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key caseid, primaryid repeats: 180 extra rows",
+   "[key] ther: primary key caseid, dsg_drug_seq repeats: 76,160 extra rows",
+   "[one_side] demo_indi: declared many_to_one, but 304,630 keys have several rows in indi",
+   "[one_side] demo_outc: declared many_to_one, but 123,042 keys have several rows in outc",
+   "[one_side] demo_reac: declared many_to_one, but 518,646 keys have several rows in reac",
+   "[one_side] demo_rpsr: declared many_to_one, but 180 keys have several rows in rpsr",
+   "[no_match] demo_rpsr: only 2.6% of demo rows find a row in rpsr",
+   "[unchecked] demo_ther: demo.drug_seq is not a stored column",
+   "[unchecked] side_effect_report.case_count: No expression was parsed from ''"
   ]
  },
  {
@@ -2335,7 +2423,20 @@
    "[WARNING] cubes/long_therapies_cube_base_extended\\metadata.yml > long_therapies_cube_base_extended: cube has no measures"
   ],
   "checker": [
-   "[checker failed] 'base_object'"
+   "[key] drug: primary key primaryid repeats: 3,121,869 extra rows",
+   "[key] indi: primary key primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key primaryid repeats: 180 extra rows",
+   "[key] ther: primary key primaryid repeats: 676,792 extra rows",
+   "[key] case_count_cube_base: primary key primaryid repeats: 57,478,829 extra rows",
+   "[key] case_count_cube_base_with_reac: primary key primaryid repeats: 175,349,517 extra rows",
+   "[key] case_count_cube_base_with_ther_duration: primary key primaryid repeats: 57,478,829 extra rows",
+   "[one_side] demo_to_drug: declared many_to_one, but 440,621 keys have several rows in drug",
+   "[one_side] demo_to_indi: declared many_to_one, but 304,630 keys have several rows in indi",
+   "[one_side] demo_to_outc: declared many_to_one, but 123,042 keys have several rows in outc",
+   "[one_side] demo_to_reac: declared many_to_one, but 518,646 keys have several rows in reac",
+   "[one_side] demo_to_ther: declared many_to_one, but 164,520 keys have several rows in ther"
   ]
  },
  {
@@ -2472,7 +2573,31 @@
   },
   "wren": [],
   "checker": [
-   "[checker failed] Required keyword: 'true' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 98.\n  avg(CASE WHEN wt_val IS NOT NULL AND CASE wt_cod WHEN 'LBS' THEN wt_val / 2.20462 ELSE wt_val END\u001b[4m)\u001b[0m"
+   "[key] drug: primary key primaryid repeats: 3,121,869 extra rows",
+   "[key] indi: primary key primaryid repeats: 1,629,051 extra rows",
+   "[key] outc: primary key primaryid repeats: 151,749 extra rows",
+   "[key] reac: primary key primaryid repeats: 2,088,109 extra rows",
+   "[key] rpsr: primary key primaryid repeats: 180 extra rows",
+   "[key] ther: primary key primaryid repeats: 676,792 extra rows",
+   "[one_side] case_indi: declared one_to_one, but 304,630 keys have several rows in indi",
+   "[one_side] case_rpsr: declared one_to_one, but 180 keys have several rows in rpsr",
+   "[value] outc.is_serious: 'CSM' never appears in outc.outc_cod",
+   "[value] outc.is_serious: 'HP' never appears in outc.outc_cod",
+   "[value] outc.is_serious: 'FN' never appears in outc.outc_cod",
+   "[unchecked] case_summary.avg_weight_kg: Required keyword: 'true' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 98.",
+   "[unchecked] case_summary.minor_reports: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.long_therapies: Expecting ). Line 1, Col: 37.",
+   "[unchecked] case_summary.multi_version_share: Expecting ). Line 1, Col: 34.",
+   "[unchecked] case_summary.death_cases: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.semaglutide_cases: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.first_received_2024: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.avg_drugs_hospitalized: Expecting ). Line 1, Col: 36.",
+   "[unchecked] case_summary.serious_cases: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.semaglutide_suspect_cases: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.cases_2024: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.us_cases: Expecting ). Line 1, Col: 26.",
+   "[unchecked] case_summary.elderly_share: Expecting ). Line 1, Col: 34.",
+   "[unchecked] case_summary.avg_drugs_per_report: Expecting ). Line 1, Col: 36."
   ]
  },
  {
@@ -2711,9 +2836,7 @@
    }
   },
   "wren": [],
-  "checker": [
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
-  ]
+  "checker": []
  },
  {
   "file": "sonnet-B-2",
@@ -2832,9 +2955,7 @@
    }
   },
   "wren": [],
-  "checker": [
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
-  ]
+  "checker": []
  },
  {
   "file": "sonnet-B-3",
@@ -3078,8 +3199,7 @@
   "checker": [
    "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
    "[key] indi: primary key primaryid, indi_drug_seq, indi_pt repeats: 418 extra rows",
-   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows",
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows"
   ]
  },
  {
@@ -3202,8 +3322,7 @@
   "checker": [
    "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
    "[key] indi: primary key primaryid, indi_drug_seq, indi_pt repeats: 418 extra rows",
-   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows",
-   "[no_match] demo_rpsr: only 2.6% of demo rows find a row in rpsr"
+   "[key] reac: primary key primaryid, pt repeats: 39,150 extra rows"
   ]
  },
  {
@@ -3324,8 +3443,7 @@
   },
   "wren": [],
   "checker": [
-   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows"
   ]
  },
  {
@@ -3446,8 +3564,7 @@
   },
   "wren": [],
   "checker": [
-   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows"
   ]
  },
  {
@@ -3567,9 +3684,7 @@
    }
   },
   "wren": [],
-  "checker": [
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
-  ]
+  "checker": []
  },
  {
   "file": "sonnet-B0-4",
@@ -3689,8 +3804,7 @@
   },
   "wren": [],
   "checker": [
-   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows"
   ]
  },
  {
@@ -3811,8 +3925,7 @@
   },
   "wren": [],
   "checker": [
-   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
-   "[value] ther.duration_days: 'SEC' never appears in ther.dur_cod"
+   "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows"
   ]
  }
 ]

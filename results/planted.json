@@ -142,7 +142,7 @@
       "wrong": "13589636.01",
       "wren": [],
       "checker": [
-        "[value] item_kpi.revenue: 'cancelled' never appears in orders.order_status"
+        "[value] item_kpi.revenue: 'cancelled' never appears in orders.order_status, but 'canceled' does"
       ]
     },
     {
@@ -154,7 +154,7 @@
       "wrong": "0",
       "wren": [],
       "checker": [
-        "[value] order_kpi.delivered_orders: 'Delivered' never appears in orders.order_status"
+        "[value] order_kpi.delivered_orders: 'Delivered' never appears in orders.order_status, but 'delivered' does"
       ]
     },
     {
