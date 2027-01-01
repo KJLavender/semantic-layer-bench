@@ -57,7 +57,8 @@ Each row covers 10 runs with 10 open choices, so 100 in total. When not asked, t
 ### 4. Problems we were not looking for
 
 - WrenAI changes the SQL you write in a model's `ref_sql`. It reads it in its own SQL dialect instead of the database's. Some correct DuckDB queries then fail: `date_diff` gets its arguments in the wrong places, and whole-number division (`a // b`) cannot be read. 17 of the 60 MDLs were hit by the first. We replaced such calls with equal ones before scoring, otherwise the models would have been blamed for it.
-- Others run and return a different value. `dayofweek` gives 4 instead of 3 for a Wednesday, and `2 ^ 3` gives 1 instead of 8. We found these by running 117 short DuckDB expressions with and without WrenAI: 9 came back different and 5 failed. Validation does not report it. Version 0.19.0 does the same. None of the numbers above changed because of this.
+- Others run and return a different value. `dayofweek` gives 4 instead of 3 for a Wednesday, and `2 ^ 3` gives 1 instead of 8. We found these by running 117 short DuckDB expressions with and without WrenAI: 9 came back different and 5 failed. Validation does not report it. Version 0.19.0 does the same. None of the numbers above changed because of this. We [reported it to WrenAI](https://github.com/Canner/WrenAI/issues/2997).
+- The checker now looks for this. It compares every `ref_sql` with and without WrenAI and reports when the rows differ or the query fails. It found the same 14 of the 117 expressions. On the 60 MDLs as the models wrote them, before we replaced anything, it found the 17 with `date_diff` and raised no false alarm.
 - In the pilot, the checker found 7 MDLs by Haiku that declared `review_id` as a unique key, although 814 rows repeat. In the three queries we tried, this did not change a number.
 
 ### 5. A messier dataset, and a small local model
@@ -140,9 +141,9 @@ uv run python -m bench.checker path/to/project --profile other-profile
 uv run --with "wrenai[postgres]==0.18.0" python -m bench.checker path/to/project   # databases other than DuckDB need their extra
 ```
 
-It prints what the data contradicts, what a person has to confirm, and what it could not check. The exit code is 1 if the data contradicts something, 2 if only some parts could not be checked, and 0 otherwise.
+It prints what is wrong, what a person has to confirm, and what it could not check. Wrong means that the data contradicts the file, or that WrenAI changes what a `ref_sql` returns. The exit code is 1 if something is wrong, 2 if only some parts could not be checked, and 0 otherwise.
 
-It only runs SELECT queries, but it reads whole tables. On a database that charges per query this costs money. We tested it on DuckDB and Postgres. Other databases go through WrenAI's own connectors and have not been tried.
+It only runs SELECT queries, but it reads whole tables, and it may run each `ref_sql` several times. On a database that charges per query this costs money. We tested it on DuckDB and Postgres. Other databases go through WrenAI's own connectors and have not been tried.
 
 To try it without a project, use one of the files in this repository: `uv run python -m bench.checker mdl/clean.yml`.
 
@@ -154,6 +155,7 @@ To try it without a project, use one of the files in this repository: `uv run py
 - `mdl/`: a correct MDL for each set of definitions.
 - `bench/planted.py`: the 20 mistakes.
 - `bench/checker.py`: compares an MDL with the data.
+- `bench/rewrite.py`: compares each `ref_sql` with and without WrenAI.
 - `bench/choices.py`: lists what a person has to confirm. `bench/choices_test.py` measures it, and `results/choices.json` has every list.
 - `bench/judge.py`: asks Sonnet whether a text mentions a given choice. Every verdict is in `results/judge.json`.
 - `names.yml`: the other table and column names.
@@ -168,6 +170,7 @@ To try it without a project, use one of the files in this repository: `uv run py
 - One answer in `truth-faers.yml` was widened after the lock, before the full results were scored: the checker showed that "drug entries" can be counted in two fair ways. The change is marked in the file. It only makes answers easier to accept.
 - The first FAERS runs were thrown away because our code dropped columns that a model added to its own new tables. All 30 were run again.
 - The first version of the checker raised 12 false alarms on the 80 Claude MDLs, for example when a formula handled a unit that never appears in the data, or when a table was only filled for a few rows. Both kinds are fixed and the 12 are gone. What it reports on those files now is keys that repeat or do not exist, and one relationship declared the wrong way. Other projects may bring out new kinds.
+- The comparison with and without WrenAI covers `ref_sql` only, not the expressions of calculated columns and measures. If a `ref_sql` returns other rows each time it runs, the checker says that it cannot compare it. This happened with one of the Claude files.
 - The checker does not notice a wrong key whose numbers happen to match, such as two tables that both count from 1.
 - A pilot with 5 definitions came first. Its questions did not say whether canceled orders count, so its numbers on warnings are not reliable and are not used here.
 

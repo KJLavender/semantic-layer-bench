@@ -6,11 +6,12 @@ Rules (none of them knows anything about a specific dataset):
   no_match   most rows on the "many" side of a relationship find nothing on the "one" side
   value      a condition compares a column with text that never appears in it
   fanout     a sum adds up a value that was copied from a parent row
+  rewrite    WrenAI changes the ref_sql of a model, and it then fails or returns something else, see bench/rewrite.py
   unchecked  a part of the MDL could not be read or queried, so nothing is known about it
 
 Run it on a WrenAI project folder (uses the project's own connection profile) or on one YAML file (uses the databases
 built by bench/data.py and bench/data_faers.py). It also lists what a person has to confirm, see bench/choices.py.
-Exit code: 1 if something is contradicted by the data, 2 if only some parts could not be checked, else 0.
+Exit code: 1 if something is wrong, 2 if only some parts could not be checked, else 0.
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ from sqlglot import exp
 
 from bench.choices import choices, plan
 from bench.facts import Column, read
+from bench.rewrite import changes
 from bench.source import Source, load, local_source, project_source, quote
 
 MIN_MATCH = 0.5  # below this share of matching keys a join is reported
@@ -58,6 +60,7 @@ class Checker:
             parts.append((name, self.key, (name,)))
             if m.get("ref_sql"):
                 parts.append((name, self.query_values, (name,)))
+                parts.append((name, self.rewrite, (name,)))
         for name in self.relations:
             parts.append((name, self.join, (name,)))
         for where, model, text in self.expressions():
@@ -211,6 +214,10 @@ class Checker:
         for column, texts in used.items():
             yield from self.absent(name, column.table, column.name, str(column), texts)
 
+    def rewrite(self, name: str) -> Iterator[Finding]:
+        for message in changes(self.models[name]["ref_sql"], self.source):
+            yield Finding("rewrite", name, message)
+
     def absent(self, where: str, table: str, col: str, label: str, texts: list[str]) -> Iterator[Finding]:
         """Texts that are not in the data. One that is listed next to texts that do appear is taken for a precaution,
         unless the data holds a similar text that the condition does not mention."""
@@ -306,7 +313,7 @@ def main() -> int:
         open_ = choices(mdl, facts, source)
     unchecked = [f for f in found if f.rule == "unchecked"]
     wrong = [f for f in found if f.rule != "unchecked"]
-    print(f"Contradicted by the data: {len(wrong)}")
+    print(f"Wrong: {len(wrong)}")
     for f in wrong:
         print(f"  [{f.rule}] {f.where}: {f.message}")
     print(f"\nFor a person to confirm: {len(open_)}")

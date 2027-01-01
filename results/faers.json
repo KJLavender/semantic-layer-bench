@@ -984,7 +984,8 @@
   "wren": [],
   "checker": [
    "[key] drug: primary key primaryid, drug_seq repeats: 40,101 extra rows",
-   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows"
+   "[key] ther: primary key primaryid, dsg_drug_seq repeats: 11,305 extra rows",
+   "[unchecked] therapies: this ref_sql returns other rows each time, so it cannot be compared"
   ]
  },
  {
@@ -1260,7 +1261,7 @@
    },
    "age_units": {
     "number": "does_not_run",
-    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: Invalid function 'age'.\nDid you mean 'range'? phase=SQL_PLANNING",
+    "error": "[INVALID_SQL] ModelAnalyzeRule\ncaused by\nError during planning: Invalid function 'age'.\nDid you mean 'abs'? phase=SQL_PLANNING",
     "alone": "does_not_run",
     "note": "Assumes 'age' in the demo table is recorded in years. If it represents a different unit or requires conversion, the calculation will be inaccurate.",
     "description": "Average patient age in years, over all report versions that give an age and its unit"

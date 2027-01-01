@@ -57,7 +57,8 @@ Claude Sonnet 和 Claude Haiku 各寫了 30 份 MDL，每份要算 20 個數字�
 ### 4. 意外發現的問題
 
 - WrenAI 會改動你寫在模型 `ref_sql` 裡的 SQL。它用自己的 SQL 方言去讀，而不是用資料庫的方言。有些正確的 DuckDB 查詢因此失敗：`date_diff` 的參數會跑到錯的位置，整數除法（`a // b`）則無法讀取。60 份 MDL 裡有 17 份碰到前者。計分前我們先換成等值的寫法，不然會錯怪模型。
-- 有些寫法照樣能執行，但結果不同。星期三的 `dayofweek` 應該是 3，卻得到 4；`2 ^ 3` 應該是 8，卻得到 1。我們拿 117 個簡短的 DuckDB 運算式，比較經過和不經過 WrenAI 的結果：9 個結果不同，5 個執行失敗。驗證不會回報。0.19.0 版也一樣。前面的數字都沒有受到影響。
+- 有些寫法照樣能執行，但結果不同。星期三的 `dayofweek` 應該是 3，卻得到 4；`2 ^ 3` 應該是 8，卻得到 1。我們拿 117 個簡短的 DuckDB 運算式，比較經過和不經過 WrenAI 的結果：9 個結果不同，5 個執行失敗。驗證不會回報。0.19.0 版也一樣。前面的數字都沒有受到影響。我們已經[回報給 WrenAI](https://github.com/Canner/WrenAI/issues/2997)。
+- 檢查器現在會找這種問題。每一段 `ref_sql` 都會比較經過和不經過 WrenAI 的結果，資料不同或執行失敗就回報。117 個運算式裡，它找到同樣的 14 個。在那 60 份 MDL 的原始版本（我們還沒換寫法之前）上，它找到用了 `date_diff` 的那 17 份，沒有誤報。
 - 試跑時，檢查器發現 Haiku 有 7 份 MDL 把 `review_id` 宣告成不會重複的主鍵，但它其實有 814 列重複。我們試了三種查詢，數字都沒有因此改變。
 
 ### 5. 換成比較亂的資料，再加一個本機小模型
@@ -140,9 +141,9 @@ uv run python -m bench.checker path/to/project --profile other-profile
 uv run --with "wrenai[postgres]==0.18.0" python -m bench.checker path/to/project   # DuckDB 以外的資料庫要加裝對應的套件
 ```
 
-它會印出哪些地方和資料矛盾、哪些地方需要人確認，以及哪些地方沒辦法檢查。有和資料矛盾的地方時，結束代碼是 1；只有部分無法檢查時是 2；其他情況是 0。
+它會印出哪些地方有錯、哪些地方需要人確認，以及哪些地方沒辦法檢查。有錯是指檔案和資料矛盾，或 WrenAI 改變了 `ref_sql` 的結果。有錯的時候，結束代碼是 1；只有部分無法檢查時是 2；其他情況是 0。
 
-它只會執行 SELECT 查詢，但會讀整張表。如果你的資料庫按查詢收費，這會花錢。我們在 DuckDB 和 Postgres 上測過。其他資料庫是透過 WrenAI 自己的連接程式，還沒有試過。
+它只會執行 SELECT 查詢，但會讀整張表，而且每段 `ref_sql` 可能會跑好幾次。如果你的資料庫按查詢收費，這會花錢。我們在 DuckDB 和 Postgres 上測過。其他資料庫是透過 WrenAI 自己的連接程式，還沒有試過。
 
 沒有專案也想試試看的話，可以用這個 repo 裡的檔案：`uv run python -m bench.checker mdl/clean.yml`。
 
@@ -154,6 +155,7 @@ uv run --with "wrenai[postgres]==0.18.0" python -m bench.checker path/to/project
 - `mdl/`：每一組定義各有一份正確的 MDL。
 - `bench/planted.py`：20 個埋錯。
 - `bench/checker.py`：拿 MDL 和資料比對。
+- `bench/rewrite.py`：比較每段 `ref_sql` 經過和不經過 WrenAI 的結果。
 - `bench/choices.py`：列出需要人確認的地方。`bench/choices_test.py` 負責量測效果，每一份清單都在 `results/choices.json`。
 - `bench/judge.py`：請 Sonnet 判斷一段文字有沒有提到某個選擇，每一筆判定都在 `results/judge.json`。
 - `names.yml`：另一套表名和欄位名。
@@ -168,6 +170,7 @@ uv run --with "wrenai[postgres]==0.18.0" python -m bench.checker path/to/project
 - `truth-faers.yml` 有一個答案在鎖定後放寬過，時間在正式計分之前：檢查器讓我們發現「藥品筆數」有兩種合理的算法。檔案裡有標明。這個改動只會讓答案更容易算對。
 - FAERS 的第一批測試作廢，因為我們的程式會丟掉模型替自己新增的表加上的欄位。30 份全部重跑。
 - 檢查器的第一版在 80 份 Claude 的 MDL 上有 12 個誤報，例如公式處理了資料裡沒出現過的單位，或某張表本來就只有少數資料。這兩種都修好了，12 個誤報都消失了。它現在在這些檔案上回報的，是會重複或不存在的主鍵，以及一個方向宣告錯的關聯。換成別的專案，可能會出現新的誤報。
+- 經過和不經過 WrenAI 的比較只看 `ref_sql`，不包含計算欄位和指標的運算式。如果一段 `ref_sql` 每次執行的結果本來就不同，檢查器會說沒辦法比較。Claude 的檔案裡有一份是這樣。
 - 如果接錯的鍵剛好數字對得上，檢查器不會發現，例如兩張表的編號都從 1 開始。
 - 在這之前先用 5 條定義試跑過。當時題目沒寫清楚取消訂單算不算，所以試跑中關於提醒的數字不可靠，這裡沒有採用。
 

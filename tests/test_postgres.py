@@ -13,6 +13,7 @@ from bench.checker import check
 from bench.choices import choices, plan
 from bench.data import DB, ROOT
 from bench.planted import PLANTED
+from bench.rewrite import changes
 from bench.source import Source, local_source
 
 pgserver = pytest.importorskip("pgserver")
@@ -69,3 +70,13 @@ def test_same_findings(postgres, local, planted):
     broken = copy.deepcopy(mdl("clean.yml"))
     planted.change(broken)
     assert check(broken, postgres) == check(broken, local)
+
+
+@pytest.mark.parametrize("sql, expected", [
+    ("select 2 ^ 3 as v", "only in the database: 8, only through WrenAI: 1"),
+    ("select order_id, extract(dow from order_purchase_timestamp) as d from main.orders", None),
+    ("select order_status as \"Status\", avg(extract(hour from order_purchase_timestamp)) as h from main.orders group by 1", None),
+])
+def test_rewritten_ref_sql(postgres, sql, expected):
+    found = changes(sql, postgres)
+    assert (len(found) == 1 and expected in found[0]) if expected else found == []
